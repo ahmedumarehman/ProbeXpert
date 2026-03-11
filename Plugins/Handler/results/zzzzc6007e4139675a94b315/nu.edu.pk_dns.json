@@ -1,0 +1,33 @@
+[
+    {
+        "Domain": "nu.edu.pk",
+        "Dns_Records": {
+            "A": [
+                "203.124.44.78"
+            ],
+            "AAAA": [],
+            "MX": [
+                "aspmx2.googlemail.com. 10",
+                "aspmx4.googlemail.com. 10",
+                "alt2.aspmx.l.google.com. 5",
+                "aspmx5.googlemail.com. 10",
+                "aspmx3.googlemail.com. 10",
+                "aspmx.l.google.com. 0",
+                "alt1.aspmx.l.google.com. 5"
+            ],
+            "NS": [
+                "n1.comsats.net.pk.",
+                "n2.comsats.net.pk."
+            ],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [
+                "n1.comsats.net.pk. hosting.comsats.net.pk. 2025022001 10800 3600 604800 86400"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 4.6,
+        "Health_Status": "Medium severity"
+    }
+]

@@ -1,0 +1,43 @@
+{
+    "Overall Average Risk Factor (%)": 11.550000000000002,
+    "Total Vulnerabilities": 1,
+    "Average Vulnerability Time (AVT)": 1.0,
+    "IP Variables": [
+        {
+            "IP": "101.50.87.160",
+            "Hostname": "shifa.com.pk",
+            "POE": 0.375,
+            "POP": 1.0
+        }
+    ],
+    "Vulnerability Variables": [
+        {
+            "CVE": "CVE-1999-0524",
+            "TR": 1.0,
+            "EP": 0.1,
+            "CVSS": 2.1,
+            "Published": "1997-08-01T04:00:00.000",
+            "Last Modified": "2024-11-20T23:28:56.657",
+            "Vuln Status": "Modified",
+            "Description": "ICMP information such as (1) netmask and (2) timestamp is allowed from arbitrary hosts."
+        }
+    ],
+    "Risk Factors": [
+        {
+            "IP": "101.50.87.160",
+            "Port": null,
+            "CVE": "CVE-1999-0524",
+            "Risk Factor": 0.11550000000000002,
+            "Risk Level": "Low"
+        }
+    ],
+    "IP Risk Table": [
+        {
+            "IP": "101.50.87.160",
+            "Hostname": "shifa.com.pk",
+            "Vulnerability Count": 2,
+            "Average Risk Factor (%)": 11.550000000000002,
+            "Risk Level": "Low"
+        }
+    ]
+}

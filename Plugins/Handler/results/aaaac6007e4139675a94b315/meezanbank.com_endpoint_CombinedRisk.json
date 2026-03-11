@@ -1,0 +1,22 @@
+{
+    "Overall Average Risk Factor (%)": 0.0,
+    "Total Vulnerabilities": 0,
+    "Average Vulnerability Time (AVT)": 0.0,
+    "IP Variables": [
+        {
+            "IP": "104.18.1.183",
+            "Hostname": "meezanbank.com",
+            "POE": 0.0,
+            "POP": 1.0
+        },
+        {
+            "IP": "104.18.0.183",
+            "Hostname": "meezanbank.com",
+            "POE": 0.0,
+            "POP": 1.0
+        }
+    ],
+    "Vulnerability Variables": [],
+    "Risk Factors": [],
+    "IP Risk Table": []
+}

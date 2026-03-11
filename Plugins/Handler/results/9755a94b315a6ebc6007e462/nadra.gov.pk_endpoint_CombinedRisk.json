@@ -1,0 +1,63 @@
+{
+    "Overall Average Risk Factor (%)": 11.550000000000002,
+    "Total Vulnerabilities": 1,
+    "Average Vulnerability Time (AVT)": 1.0,
+    "IP Variables": [
+        {
+            "IP": "23.196.14.81",
+            "Hostname": "a23-196-14-81.deploy.static.akamaitechnologies.com",
+            "POE": 0.375,
+            "POP": 1.0
+        },
+        {
+            "IP": "23.196.14.115",
+            "Hostname": "a23-196-14-115.deploy.static.akamaitechnologies.com",
+            "POE": 0.375,
+            "POP": 1.0
+        }
+    ],
+    "Vulnerability Variables": [
+        {
+            "CVE": "CVE-1999-0524",
+            "TR": 1.0,
+            "EP": 0.1,
+            "CVSS": 2.1,
+            "Published": "1997-08-01T04:00:00.000",
+            "Last Modified": "2024-11-20T23:28:56.657",
+            "Vuln Status": "Modified",
+            "Description": "ICMP information such as (1) netmask and (2) timestamp is allowed from arbitrary hosts."
+        }
+    ],
+    "Risk Factors": [
+        {
+            "IP": "23.196.14.81",
+            "Port": null,
+            "CVE": "CVE-1999-0524",
+            "Risk Factor": 0.11550000000000002,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "23.196.14.115",
+            "Port": null,
+            "CVE": "CVE-1999-0524",
+            "Risk Factor": 0.11550000000000002,
+            "Risk Level": "Low"
+        }
+    ],
+    "IP Risk Table": [
+        {
+            "IP": "23.196.14.81",
+            "Hostname": "nadra.gov.pk",
+            "Vulnerability Count": 2,
+            "Average Risk Factor (%)": 11.550000000000002,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "23.196.14.115",
+            "Hostname": "a23-196-14-115.deploy.static.akamaitechnologies.com",
+            "Vulnerability Count": 2,
+            "Average Risk Factor (%)": 11.550000000000002,
+            "Risk Level": "Low"
+        }
+    ]
+}

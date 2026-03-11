@@ -1,0 +1,35 @@
+[
+    {
+        "Domain": "shifa.com.pk",
+        "IP": "101.50.87.160",
+        "Risk_Factor": 0.5,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 1,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "101.50.87.160",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": null,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "ntl-50-87-160.nayatel.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

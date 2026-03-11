@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+requests
+dnspython
+pydantic
+python-dotenv
+python-nmap
+argparse

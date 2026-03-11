@@ -1,0 +1,35 @@
+[
+    {
+        "Domain": "nadra.gov.pk",
+        "IP": "23.193.114.80",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "Malicious Votes": 0,
+            "Suspicious Votes": 0
+        },
+        "AbuseIPDB": {
+            "IP Address": "23.193.114.80",
+            "Is Public": true,
+            "IP Version": 4,
+            "Is Whitelisted": null,
+            "Abuse Confidence Score": 0,
+            "Country Code": "IN",
+            "Country Name": "India",
+            "Usage Type": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-193-114-80.deploy.static.akamaitechnologies.com"
+            ],
+            "Is TOR": false,
+            "Total Reports": 0,
+            "Number of Distinct Users": 0,
+            "Last Reported At": null,
+            "Detailed Reports": []
+        },
+        "Stat Data": null,
+        "Line Chart": null,
+        "Bar Chart": []
+    }
+]

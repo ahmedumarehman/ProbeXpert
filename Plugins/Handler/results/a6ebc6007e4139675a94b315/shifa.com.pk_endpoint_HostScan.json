@@ -1,0 +1,30 @@
+[
+    {
+        "Affected Software/OS": "",
+        "BIDs": "",
+        "CERTs": "",
+        "CVEs": "",
+        "CVSS": "0.0",
+        "Hostname": "",
+        "IP": "      101.50.87.160",
+        "Impact": "",
+        "NVT Name": "Ping Host",
+        "NVT OID": "1.3.6.1.4.1.25623.1.0.100315",
+        "Other References": "",
+        "Port": "",
+        "Port Protocol": "",
+        "Product Detection Result": "",
+        "QoD": "80",
+        "Result ID": "336273a6-8f2f-4fcb-9df3-7b23db44d08a",
+        "Severity": "Log",
+        "Solution": "",
+        "Solution Type": "",
+        "Specific Result": "Host is alive, Methods used: ICMP ping via Boreas Host Alive Scanner\n",
+        "Summary": "This detection determines whether a remote host is\n  alive by getting a response when sending a request.",
+        "Task ID": "d6f1ffab-699a-4d3c-b558-8ba9b67b9c42",
+        "Task Name": "a6ebc6007e4139675a94b315.4",
+        "Timestamp": "2025-03-15T19:30:50Z",
+        "Vulnerability Detection Method": "Note: If the Boreas Host Alive Scanner is enabled (which is\n  the default in recent and supported versions of the Greenbone software stack) this VT is only used\n  for reporting if a host has been found as alive (if 'Report about reachable Hosts' has been\n  enabled in the script preferences). No actual determination if a host is alive takes place in this\n  case. Please see the reference for more information.\n\n  Several methods can be configured for detecting whether a host is alive:\n\n  - An ICMP message is sent to the host and a response is taken as alive sign.\n\n  - An ARP request is sent and a response is taken as alive sign.\n\n  - A number of typical TCP services are tried and their presence is taken as alive sign.\n\n  None of the methods is failsafe. It depends on network and/or host configurations\n  whether they succeed or not. Both, false positives and false negatives, can occur.\n  Therefore the methods are configurable.\n\n  If you select to consider the hosts as alive, this can cause considerable timeouts\n  and therefore a long scan duration in case the hosts are in fact not available.\nDetails:\nPing Host\n(OID: 1.3.6.1.4.1.25623.1.0.100315)\nVersion used: 2025-03-05T05:38:53Z\n",
+        "Vulnerability Insight": "The detection methods might fail for the following\n  reasons:\n\n  - ICMP: This might be disabled for an environment and would then cause false negatives\n  as hosts are believed to be dead that actually are alive. In contrast it is also\n  possible that a Firewall between the scanner and the target host is answering to the\n  ICMP message and thus hosts are believed to be alive that actually are dead.\n\n  - TCP ping: Similar to the ICMP case a Firewall between the scanner and the target might\n  answer to the sent probes and thus hosts are believed to be alive that actually are\n  dead."
+    }
+]

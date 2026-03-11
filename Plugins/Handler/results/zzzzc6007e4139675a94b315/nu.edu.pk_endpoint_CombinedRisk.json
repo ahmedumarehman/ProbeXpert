@@ -1,0 +1,548 @@
+{
+    "Overall Average Risk Factor (%)": 22.19830508474577,
+    "Total Vulnerabilities": 13,
+    "Average Vulnerability Time (AVT)": 1.0,
+    "IP Variables": [
+        {
+            "IP": "203.124.44.78",
+            "Hostname": "nu.edu.pk",
+            "POE": 0.375,
+            "POP": 1.0
+        }
+    ],
+    "Vulnerability Variables": [
+        {
+            "CVE": "CVE-1999-0524",
+            "TR": 1.0,
+            "EP": 0.1,
+            "CVSS": 2.1,
+            "Published": "1997-08-01T04:00:00.000",
+            "Last Modified": "2024-11-20T23:28:56.657",
+            "Vuln Status": "Modified",
+            "Description": "ICMP information such as (1) netmask and (2) timestamp is allowed from arbitrary hosts."
+        },
+        {
+            "CVE": "CVE-2014-3566",
+            "TR": 1.0,
+            "EP": 0.1,
+            "CVSS": 3.4,
+            "Published": "2014-10-15T00:55:02.137",
+            "Last Modified": "2024-11-27T20:15:18.447",
+            "Vuln Status": "Modified",
+            "Description": "The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other products, uses nondeterministic CBC padding, which makes it easier for man-in-the-middle attackers to obtain cleartext data via a padding-oracle attack, aka the \"POODLE\" issue."
+        },
+        {
+            "CVE": "CVE-2015-2808",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 5.0,
+            "Published": "2015-04-01T02:00:35.097",
+            "Last Modified": "2024-11-21T02:28:07.190",
+            "Vuln Status": "Modified",
+            "Description": "The RC4 algorithm, as used in the TLS protocol and SSL protocol, does not properly combine state data with key data during the initialization phase, which makes it easier for remote attackers to conduct plaintext-recovery attacks against the initial bytes of a stream by sniffing network traffic that occasionally relies on keys affected by the Invariance Weakness, and then using a brute-force approach involving LSB values, aka the \"Bar Mitzvah\" issue."
+        },
+        {
+            "CVE": "CVE-2020-12872",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 5.5,
+            "Published": "2020-05-15T19:15:12.087",
+            "Last Modified": "2024-11-21T05:00:27.543",
+            "Vuln Status": "Modified",
+            "Description": "yaws_config.erl in Yaws through 2.0.2 and/or 2.0.7 loads obsolete TLS ciphers, as demonstrated by ones that allow Sweet32 attacks, if running on an Erlang/OTP virtual machine with a version less than 21.0."
+        },
+        {
+            "CVE": "CVE-2011-3389",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2011-09-06T19:55:03.197",
+            "Last Modified": "2024-11-21T01:30:25.357",
+            "Vuln Status": "Modified",
+            "Description": "The SSL protocol, as used in certain configurations in Microsoft Windows and Microsoft Internet Explorer, Mozilla Firefox, Google Chrome, Opera, and other products, encrypts data by using CBC mode with chained initialization vectors, which allows man-in-the-middle attackers to obtain plaintext HTTP headers via a blockwise chosen-boundary attack (BCBA) on an HTTPS session, in conjunction with JavaScript code that uses (1) the HTML5 WebSocket API, (2) the Java URLConnection API, or (3) the Silverlight WebClient API, aka a \"BEAST\" attack."
+        },
+        {
+            "CVE": "CVE-2011-1473",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 5.0,
+            "Published": "2012-06-16T21:55:02.437",
+            "Last Modified": "2024-11-21T01:26:23.790",
+            "Vuln Status": "Modified",
+            "Description": "OpenSSL before 0.9.8l, and 0.9.8m through 1.x, does not properly restrict client-initiated renegotiation within the SSL and TLS protocols, which might make it easier for remote attackers to cause a denial of service (CPU consumption) by performing many renegotiations within a single connection, a different vulnerability than CVE-2011-5094.  NOTE: it can also be argued that it is the responsibility of server deployments, not a security library, to prevent or limit renegotiation when it is inappropriate within a specific environment"
+        },
+        {
+            "CVE": "CVE-2015-4000",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2015-05-21T00:59:00.087",
+            "Last Modified": "2024-11-21T02:30:14.667",
+            "Vuln Status": "Modified",
+            "Description": "The TLS protocol 1.2 and earlier, when a DHE_EXPORT ciphersuite is enabled on a server but not on a client, does not properly convey a DHE_EXPORT choice, which allows man-in-the-middle attackers to conduct cipher-downgrade attacks by rewriting a ClientHello with DHE replaced by DHE_EXPORT and then rewriting a ServerHello with DHE_EXPORT replaced by DHE, aka the \"Logjam\" issue."
+        },
+        {
+            "CVE": "CVE-2015-0204",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2015-01-09T02:59:10.287",
+            "Last Modified": "2024-11-21T02:22:32.127",
+            "Vuln Status": "Modified",
+            "Description": "The ssl3_get_key_exchange function in s3_clnt.c in OpenSSL before 0.9.8zd, 1.0.0 before 1.0.0p, and 1.0.1 before 1.0.1k allows remote SSL servers to conduct RSA-to-EXPORT_RSA downgrade attacks and facilitate brute-force decryption by offering a weak ephemeral RSA key in a noncompliant role, related to the \"FREAK\" issue.  NOTE: the scope of this CVE is only client code based on OpenSSL, not EXPORT_RSA issues associated with servers or other TLS implementations."
+        },
+        {
+            "CVE": "CVE-2016-2183",
+            "TR": 1.0,
+            "EP": 1.0,
+            "CVSS": 7.5,
+            "Published": "2016-09-01T00:59:00.137",
+            "Last Modified": "2024-11-21T02:47:59.090",
+            "Vuln Status": "Modified",
+            "Description": "The DES and Triple DES ciphers, as used in the TLS, SSH, and IPSec protocols and other protocols and products, have a birthday bound of approximately four billion blocks, which makes it easier for remote attackers to obtain cleartext data via a birthday attack against a long-duration encrypted session, as demonstrated by an HTTPS session using Triple DES in CBC mode, aka a \"Sweet32\" attack."
+        },
+        {
+            "CVE": "CVE-2013-2566",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2013-03-15T21:55:01.047",
+            "Last Modified": "2024-11-21T01:51:57.627",
+            "Vuln Status": "Modified",
+            "Description": "The RC4 algorithm, as used in the TLS protocol and SSL protocol, has many single-byte biases, which makes it easier for remote attackers to conduct plaintext-recovery attacks via statistical analysis of ciphertext in a large number of sessions that use the same plaintext."
+        },
+        {
+            "CVE": "CVE-2011-5094",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2012-06-16T21:55:02.500",
+            "Last Modified": "2024-11-21T01:33:37.247",
+            "Vuln Status": "Modified",
+            "Description": "Mozilla Network Security Services (NSS) 3.x, with certain settings of the SSL_ENABLE_RENEGOTIATION option, does not properly restrict client-initiated renegotiation within the SSL and TLS protocols, which might make it easier for remote attackers to cause a denial of service (CPU consumption) by performing many renegotiations within a single connection, a different vulnerability than CVE-2011-1473.  NOTE: it can also be argued that it is the responsibility of server deployments, not a security library, to prevent or limit renegotiation when it is inappropriate within a specific environment"
+        },
+        {
+            "CVE": "CVE-2016-0800",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2016-03-01T20:59:00.253",
+            "Last Modified": "2024-11-21T02:42:24.747",
+            "Vuln Status": "Modified",
+            "Description": "The SSLv2 protocol, as used in OpenSSL before 1.0.1s and 1.0.2 before 1.0.2g and other products, requires a server to send a ServerVerify message before establishing that a client possesses certain plaintext RSA data, which makes it easier for remote attackers to decrypt TLS ciphertext data by leveraging a Bleichenbacher RSA padding oracle, aka a \"DROWN\" attack."
+        },
+        {
+            "CVE": "CVE-2016-6329",
+            "TR": 1.0,
+            "EP": 0.5,
+            "CVSS": 4.3,
+            "Published": "2017-01-31T22:59:00.377",
+            "Last Modified": "2024-11-21T02:55:54.787",
+            "Vuln Status": "Modified",
+            "Description": "OpenVPN, when using a 64-bit block cipher, makes it easier for remote attackers to obtain cleartext data via a birthday attack against a long-duration encrypted session, as demonstrated by an HTTP-over-OpenVPN session using Blowfish in CBC mode, aka a \"Sweet32\" attack."
+        }
+    ],
+    "Risk Factors": [
+        {
+            "IP": "203.124.44.78",
+            "Port": null,
+            "CVE": "CVE-1999-0524",
+            "Risk Factor": 0.11550000000000002,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 993,
+            "CVE": "CVE-2016-0800",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 993,
+            "CVE": "CVE-2014-3566",
+            "Risk Factor": 0.187,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2016-0800",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2014-3566",
+            "Risk Factor": 0.187,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2016-0800",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2014-3566",
+            "Risk Factor": 0.187,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2016-0800",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2014-3566",
+            "Risk Factor": 0.187,
+            "Risk Level": "Low"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 2569,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 2569,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 21,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 21,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 993,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 993,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2011-3389",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2015-0204",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2011-1473",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2011-5094",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2011-1473",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2011-5094",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2016-2183",
+            "Risk Factor": 0.75,
+            "Risk Level": "High"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2016-6329",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2020-12872",
+            "Risk Factor": 0.41250000000000003,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2016-2183",
+            "Risk Factor": 0.75,
+            "Risk Level": "High"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2016-6329",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2020-12872",
+            "Risk Factor": 0.41250000000000003,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 143,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 110,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 2569,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 2569,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 2569,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 443,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 8443,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 995,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 21,
+            "CVE": "CVE-2013-2566",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 21,
+            "CVE": "CVE-2015-2808",
+            "Risk Factor": 0.375,
+            "Risk Level": "Medium"
+        },
+        {
+            "IP": "203.124.44.78",
+            "Port": 21,
+            "CVE": "CVE-2015-4000",
+            "Risk Factor": 0.3225,
+            "Risk Level": "Medium"
+        }
+    ],
+    "IP Risk Table": [
+        {
+            "IP": "203.124.44.78",
+            "Hostname": "nu.edu.pk",
+            "Vulnerability Count": 60,
+            "Average Risk Factor (%)": 32.49166666666668,
+            "Risk Level": "Medium"
+        }
+    ]
+}

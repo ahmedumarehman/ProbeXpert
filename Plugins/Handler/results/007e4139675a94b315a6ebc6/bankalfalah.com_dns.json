@@ -1,0 +1,33 @@
+[
+    {
+        "Domain": "bankalfalah.com",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [
+                "bankalfalah-com.mail.protection.outlook.com. 0"
+            ],
+            "NS": [
+                "ns2-02.azure-dns.net.",
+                "ns4-02.azure-dns.info.",
+                "ns1-02.azure-dns.com.",
+                "ns3-02.azure-dns.org."
+            ],
+            "TXT": [
+                "\"o3a3o123uthg50r5h861bbrsiv\"",
+                "\"v=spf1 ip4:103.232.225.122 ip4:202.59.254.122 ip4:103.232.225.121 ip4:103.232.225.123 ip4:103.55.136.121 ip4:103.55.136.122 ip4:202.59.254.137 ip4:202.59.254.101 ip4:202.59.254.134 ip4:103.55.137.101 ip4:103.55.137.121 ip4:103.55.137.123 ip4:103.55.137.13\" \"7 include:spf.protection.outlook.com -all\"",
+                "\"MS=ms26815328\"",
+                "\"bafwsprod.azurewebsites.net\"",
+                "\"r3ki8vcadqbjsc14fkv807mocl\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "ns1-02.azure-dns.com. azuredns-hostmaster.microsoft.com. 1 3600 300 2419200 300"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 4.6,
+        "Health_Status": "Medium severity"
+    }
+]

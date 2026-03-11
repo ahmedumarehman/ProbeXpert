@@ -1,0 +1,36 @@
+[
+    {
+        "Domain": "shifa.com.pk",
+        "Dns_Records": {
+            "A": [
+                "101.50.87.160"
+            ],
+            "AAAA": [],
+            "MX": [
+                "mta.nayatel.com. 0",
+                "mta3.nayatel.com. 0",
+                "mta1.nayatel.com. 0",
+                "mta2.nayatel.com. 5"
+            ],
+            "NS": [
+                "ns.nayatel.com.",
+                "ns3.nayatel.com."
+            ],
+            "TXT": [
+                "\"263z1lkwqvyt1nb6wbv0xgcpsn2xsclp\"",
+                "\"_yijbd6elxfdmk7u6feyjl4wpo57l1uv\"",
+                "\"v=spf1 +a +mx +ip4:203.82.48.218 +a:smtp4.nayatel.com +ip4:101.50.107.140 +ip4:115.186.165.253 +ip4:115.186.154.0/24 +ip4:203.82.48.0/24 +ip4:115.186.182.89/32 +a:smtp1.nayatel.com +a:spf.shifa.com.pk +ip4:203.99.62.0/24 +ip4:58.65.169.166/32 +ip4:115.186\" \".188.0/24 ~all\"",
+                "\"MS=57788E2E619E232479FAF64021605E0EB742C8A2\"",
+                "\"795wzp0s404cx8n2qxym7djww8wtgg36\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "ns.nayatel.com. cpanel.nayatel.com. 2025031000 3600 1800 1209600 86400"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 4.0,
+        "Health_Status": "Medium severity"
+    }
+]

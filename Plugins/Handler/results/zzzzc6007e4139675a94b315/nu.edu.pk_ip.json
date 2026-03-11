@@ -1,0 +1,33 @@
+[
+    {
+        "Domain": "nu.edu.pk",
+        "IP": "203.124.44.78",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "203.124.44.78",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": null,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "University/College/School",
+            "ISP": "COMSATS (Commission on Science and Technology",
+            "Domain": "comsats.net.pk",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

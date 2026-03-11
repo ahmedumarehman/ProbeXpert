@@ -1,0 +1,33 @@
+[
+    {
+        "Domain": "www.bankalfalah.com",
+        "IP": "20.101.192.56",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "20.101.192.56",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": null,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "NL",
+            "CountryName": "Netherlands",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Microsoft Corporation",
+            "Domain": "microsoft.com",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

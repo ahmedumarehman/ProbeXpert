@@ -1,0 +1,31 @@
+[
+    {
+        "Domain": "meezanbank.com",
+        "Dns_Records": {
+            "A": [
+                "104.18.1.183",
+                "104.18.0.183"
+            ],
+            "AAAA": [],
+            "MX": [
+                "mail1.meezanbank.com. 10",
+                "mail2.meezanbank.com. 10"
+            ],
+            "NS": [
+                "cosmin.ns.cloudflare.com.",
+                "sunny.ns.cloudflare.com."
+            ],
+            "TXT": [
+                "\"v=spf1 mx ip4:58.27.222.198 ip4:58.27.133.85 ip4:103.157.214.40 ip4:202.142.174.105 ip4:202.125.136.50 ip4:110.93.222.137 ip4:195.42.242.103 ip4:195.42.242.104 ip4:110.93.216.1 -all\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "cosmin.ns.cloudflare.com. dns.cloudflare.com. 2367793029 10000 2400 604800 1800"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 3.1,
+        "Health_Status": "Good"
+    }
+]
