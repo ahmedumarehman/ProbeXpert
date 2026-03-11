@@ -1,0 +1,307 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Container,
+  Row,
+  Col,
+  Form,
+  Button,
+  Modal,
+  Alert,
+  Card,
+  Badge,
+  InputGroup,
+  Dropdown
+} from 'react-bootstrap';
+import axios from 'axios';
+import Cookies from 'js-cookie';
+import { Link } from 'react-router-dom';
+import { FaSearch, FaFilter, FaDownload, FaPlus, FaChartLine, FaShieldAlt, FaBuilding } from 'react-icons/fa';
+import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
+import 'react-circular-progressbar/dist/styles.css';
+import './Companies.css';
+
+function Companies() {
+  const [companies, setCompanies] = useState([]);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [searchInput, setSearchInput] = useState('');
+  const [newCompanyDomain, setNewCompanyDomain] = useState('');
+  const [error, setError] = useState('');
+  const [scanPrompt, setScanPrompt] = useState('');
+  const [filterStatus, setFilterStatus] = useState('all');
+
+  // Fetch companies (targets) from API
+  const fetchCompanies = async () => {
+    try {
+      const token = Cookies.get('token');
+      const res = await axios.get('http://localhost:8000/api/v1/targets', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setCompanies(res.data.data || []);
+    } catch (err) {
+      console.error('Error fetching companies:', err);
+    }
+  };
+
+  useEffect(() => {
+    fetchCompanies();
+  }, []);
+
+  // Handle the Add Company flow
+  const handleAddCompany = async () => {
+    setError('');
+    setScanPrompt('');
+    try {
+      const token = Cookies.get('token');
+      const res = await axios.post(
+        'http://localhost:8000/api/v1/targets',
+        {
+          domain: newCompanyDomain,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      // On success, close modal, clear inputs and refresh the companies list
+      setShowAddModal(false);
+      setNewCompanyDomain('');
+      fetchCompanies();
+    } catch (err) {
+      // If target already exists, backend returns 409 with a scanUrl
+      if (err.response && err.response.status === 409) {
+        setScanPrompt(err.response.data.scanUrl);
+      } else {
+        setError(err.response?.data?.error || 'Failed to add company');
+      }
+    }
+  };
+
+  // Compute summary stats dynamically
+  const totalVendors = companies.length;
+  const monitoredVendors = companies.length;
+  const maxVendorsAllowed = 10;
+  const openSlots = maxVendorsAllowed - totalVendors;
+
+  const getRiskColor = (risk) => {
+    if (risk >= 70) return '#dc3545';
+    if (risk >= 30) return '#ffc107';
+    return '#28a745';
+  };
+
+  const filteredCompanies = companies.filter((c) => {
+    const matchesSearch = c.domainOrIP.toLowerCase().includes(searchInput.toLowerCase());
+    const matchesFilter = filterStatus === 'all' || 
+      (filterStatus === 'high-risk' && c.riskFactors?.overall >= 70) ||
+      (filterStatus === 'medium-risk' && c.riskFactors?.overall >= 30 && c.riskFactors?.overall < 70) ||
+      (filterStatus === 'low-risk' && c.riskFactors?.overall < 30);
+    return matchesSearch && matchesFilter;
+  });
+
+  return (
+    <Container fluid className="companies-container">
+      <Row className="mb-4">
+        <Col>
+          <h2 className="mt-4 mb-3">Companies Dashboard</h2>
+        </Col>
+      </Row>
+
+      {/* Stats Cards */}
+      <Row className="mb-4">
+        <Col md={3}>
+          <Card className="stats-card">
+            <Card.Body>
+              <div className="d-flex align-items-center">
+                <div className="stats-icon">
+                  <FaBuilding />
+                </div>
+                <div>
+                  <h6 className="mb-0">Total Vendors</h6>
+                  <h3 className="mb-0">{totalVendors}</h3>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={3}>
+          <Card className="stats-card">
+            <Card.Body>
+              <div className="d-flex align-items-center">
+                <div className="stats-icon">
+                  <FaShieldAlt />
+                </div>
+                <div>
+                  <h6 className="mb-0">Monitored</h6>
+                  <h3 className="mb-0">{monitoredVendors}</h3>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={3}>
+          <Card className="stats-card">
+            <Card.Body>
+              <div className="d-flex align-items-center">
+                <div className="stats-icon">
+                  <FaChartLine />
+                </div>
+                <div>
+                  <h6 className="mb-0">Open Slots</h6>
+                  <h3 className="mb-0">{openSlots > 0 ? openSlots : 0}</h3>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={3}>
+          <Card className="stats-card">
+            <Card.Body>
+              <div className="d-flex align-items-center">
+                <div className="stats-icon">
+                  <FaPlus />
+                </div>
+                <div>
+                  <Button variant="primary" onClick={() => setShowAddModal(true)}>
+                    Add Company
+                  </Button>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* Search and Filter Section */}
+      <Card className="mb-4">
+        <Card.Body>
+          <Row className="align-items-center">
+            <Col md={4}>
+              <InputGroup>
+                <InputGroup.Text>
+                  <FaSearch />
+                </InputGroup.Text>
+                <Form.Control
+                  type="text"
+                  placeholder="Search companies..."
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                />
+              </InputGroup>
+            </Col>
+            <Col md={4}>
+              <Dropdown>
+                <Dropdown.Toggle variant="outline-secondary">
+                  <FaFilter className="me-2" />
+                  Filter by Risk
+                </Dropdown.Toggle>
+                <Dropdown.Menu>
+                  <Dropdown.Item onClick={() => setFilterStatus('all')}>All</Dropdown.Item>
+                  <Dropdown.Item onClick={() => setFilterStatus('high-risk')}>High Risk</Dropdown.Item>
+                  <Dropdown.Item onClick={() => setFilterStatus('medium-risk')}>Medium Risk</Dropdown.Item>
+                  <Dropdown.Item onClick={() => setFilterStatus('low-risk')}>Low Risk</Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
+            </Col>
+            <Col md={4} className="text-end">
+              <Button variant="outline-secondary">
+                <FaDownload className="me-2" />
+                Export
+              </Button>
+            </Col>
+          </Row>
+        </Card.Body>
+      </Card>
+
+      {/* Companies Grid */}
+      <Row>
+        {filteredCompanies.length === 0 ? (
+          <Col>
+            <Card className="text-center p-5">
+              <h4>No companies found</h4>
+              <p className="text-muted">
+                Would you like to scan a domain?{' '}
+                <Link to="/px-admin/scans/new-scan">Click here to start a scan</Link>
+              </p>
+            </Card>
+          </Col>
+        ) : (
+          filteredCompanies.map((company) => (
+            <Col md={6} lg={4} key={company._id} className="mb-4">
+              <Card className="company-card h-100">
+                <Card.Body>
+                  <div className="d-flex justify-content-between align-items-start mb-3">
+                    <h5 className="mb-0">{company.domainOrIP}</h5>
+                    <Badge bg="secondary">
+                      {company.lastScanDate
+                        ? new Date(company.lastScanDate).toLocaleDateString()
+                        : 'N/A'}
+                    </Badge>
+                  </div>
+                  
+                  {company && (
+                    <div className="risk-section mb-3">
+                      <div className="d-flex align-items-center justify-content-center mb-2">
+                        <div style={{ width: 80, height: 80 }}>
+                          <CircularProgressbar
+                            value={company.riskFactors?.overall * 10 || 0}
+                            text={`${(company.riskFactors?.overall * 10 || 0).toFixed(1)}%`}
+                            styles={buildStyles({
+                              pathColor: getRiskColor(company.riskFactors?.overall * 10 || 0),
+                              textColor: getRiskColor(company.riskFactors?.overall * 10 || 0),
+                            })}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  <div className="d-grid">
+                    {company.results && (
+                      <Button variant="outline-primary" as={Link} to={`/px-admin/results/${company.results}`}>
+                        View Results
+                      </Button>
+                    )}
+                  </div>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))
+        )}
+      </Row>
+
+      {/* Add Company Modal */}
+      <Modal show={showAddModal} onHide={() => setShowAddModal(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Add New Company</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form.Group className="mb-3">
+            <Form.Label>Company Domain</Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="Enter domain (e.g. example.com)"
+              value={newCompanyDomain}
+              onChange={(e) => setNewCompanyDomain(e.target.value)}
+              required
+            />
+          </Form.Group>
+          {error && <Alert variant="danger">{error}</Alert>}
+          {scanPrompt && (
+            <Alert variant="warning">
+              Target already exists.{' '}
+              <Link to="/px-admin/scans/new-scan">Click here to scan this domain</Link>
+            </Alert>
+          )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowAddModal(false)}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={handleAddCompany}>
+            Add Company
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </Container>
+  );
+}
+
+export default Companies;

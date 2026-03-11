@@ -1,0 +1,179 @@
+/* ═══ HEADER / NAVBAR ═══ */
+
+.navbar-main {
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-default);
+    padding: 0.6rem 0;
+    transition: all var(--transition-base);
+    z-index: 1000;
+}
+
+.navbar-main .container {
+    max-width: 1280px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.header .navbar-brand img {
+    max-width: 180px;
+    filter: brightness(1.1);
+}
+
+/* Nav links */
+.header .nav-link,
+.header .dropdown-toggle {
+    color: var(--color-text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.5rem 1rem !important;
+    transition: color var(--transition-fast);
+}
+
+.header .nav-link:hover,
+.header .nav-link:focus,
+.header .dropdown-toggle:hover {
+    color: var(--color-primary-light) !important;
+}
+
+.header .dropdown-toggle::after {
+    display: inline-block !important;
+    margin-left: 0.3rem;
+    border-top-color: var(--color-text-muted);
+    vertical-align: 0.15em;
+}
+
+.nav-auth-link {
+    color: var(--color-text-secondary) !important;
+    font-weight: 500;
+}
+
+.nav-dashboard-link {
+    color: var(--color-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* CTA Button */
+.btn-nav-cta {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: var(--color-white) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-md);
+    margin-left: 0.5rem;
+    transition: all var(--transition-base);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-nav-cta:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
+    color: var(--color-white) !important;
+}
+
+.btn-nav-logout {
+    border: 1px solid var(--border-default);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.4rem 1.2rem;
+    border-radius: var(--radius-md);
+    margin-left: 0.5rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-nav-logout:hover {
+    border-color: var(--color-error);
+    color: var(--color-error);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* Dropdown menus */
+.navbar-main .dropdown-menu {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+}
+
+.navbar-main .dropdown-item {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.navbar-main .dropdown-item:hover,
+.navbar-main .dropdown-item:focus {
+    background: var(--color-primary-glow);
+    color: var(--color-primary-light);
+}
+
+/* Toggler for mobile */
+.navbar-main .navbar-toggler {
+    border-color: var(--border-default);
+    padding: 0.4rem 0.6rem;
+}
+
+.navbar-main .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(148,163,184,0.9)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Desktop layout */
+@media (min-width: 992px) {
+    .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+    }
+
+    .nav-links-group {
+        flex-direction: row;
+        align-items: center;
+        margin-right: auto;
+    }
+
+    .nav-auth-group {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .nav-item + .nav-item {
+        margin-left: 0.25rem;
+    }
+}
+
+/* button-get-started (used in other places like Plugins) */
+.button-get-started {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.4rem 1.2rem;
+    border-radius: var(--radius-md);
+    margin-left: 1rem;
+    transition: all var(--transition-base);
+}
+
+.button-get-started:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    color: var(--color-white);
+}

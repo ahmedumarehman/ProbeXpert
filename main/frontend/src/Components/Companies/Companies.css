@@ -1,0 +1,128 @@
+.companies-table td { vertical-align: middle; }
+
+/* Risk Badges */
+.risk-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+.risk-low { background-color: rgba(34,197,94,0.15); color: #22c55e; }
+.risk-medium { background-color: rgba(234,179,8,0.15); color: #eab308; }
+.risk-high { background-color: rgba(239,68,68,0.15); color: #ef4444; }
+
+.alert-warning a { color: #eab308; font-weight: 600; text-decoration: underline; }
+
+.companies-container { padding: 2rem; background-color: transparent; }
+
+/* Stats Cards */
+.stats-card {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+    transition: transform 0.2s ease-in-out;
+    background: var(--surface-raised);
+}
+.stats-card:hover { transform: translateY(-3px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+
+.stats-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background-color: rgba(6,182,212,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 1rem;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+/* Company Cards */
+.company-card {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+    transition: all 0.3s ease-in-out;
+    background: var(--surface-raised);
+}
+.company-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-color: rgba(6,182,212,0.3);
+}
+.company-card .card-body { padding: 1.5rem; }
+.company-card h5 { color: var(--color-white); font-weight: 600; }
+.company-card .badge { font-weight: 500; padding: 0.5em 1em; border-radius: 6px; }
+
+/* Risk Section */
+.risk-section {
+    padding: 1rem;
+    background-color: var(--surface-overlay);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+}
+
+/* Search and Filter Section */
+.search-filter-card {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+    background: var(--surface-raised);
+}
+.search-filter-card .input-group { border-radius: var(--radius-md); overflow: hidden; }
+.search-filter-card .input-group-text {
+    background-color: var(--surface-input);
+    border: 1px solid var(--border-default);
+    color: var(--color-text-muted);
+}
+.search-filter-card .form-control {
+    border: 1px solid var(--border-default);
+    padding: 0.75rem 1rem;
+    background: var(--surface-input);
+    color: var(--color-text);
+}
+.search-filter-card .form-control:focus {
+    box-shadow: 0 0 0 3px var(--color-primary-glow);
+    border-color: var(--color-primary);
+    background: var(--surface-input);
+}
+
+/* Buttons */
+.companies-container .btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+.companies-container .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: var(--color-white);
+}
+.companies-container .btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    transform: translateY(-1px);
+}
+.companies-container .btn-outline-secondary {
+    border-color: var(--border-default);
+    color: var(--color-text-secondary);
+}
+.companies-container .btn-outline-secondary:hover {
+    background-color: var(--surface-overlay);
+    border-color: var(--color-text-muted);
+    color: var(--color-text);
+}
+
+/* Modal - already handled by global App.css overrides */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .companies-container { padding: 1rem; }
+    .stats-card, .company-card { margin-bottom: 1rem; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.company-card { animation: fadeIn 0.3s ease-out; }

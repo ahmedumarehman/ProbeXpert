@@ -1,0 +1,684 @@
+const mongoose = require('mongoose');
+const Scan = require('../Models/Scan');
+const {
+  Result,
+  DnsResult,
+  DetailedReport,
+  AbuseIPDB,
+  StatData,
+  LineChart,
+  BarChart,
+  IpReputationResult,
+  Vulnerability,
+  IpVariable,
+  VulnerabilityVariable,
+  RiskFactor,
+  IpRiskTable,
+  ApplicationSecurity,
+  ApplicationAlerts,
+  ApplicationReports
+} = require("../Models/Result");
+const axios = require('axios');
+
+/**
+ * addScan
+ * Uses the previously set req.target and req.result to create a new Scan document.
+ */
+async function addScan(req, res, next) {
+  try {
+    // Validate required inputs.
+    if (!req.user) {
+      return res.status(401).json({ error: 'User not authenticated' });
+    }
+    if (!req.target || !req.target._id) {
+      return res.status(400).json({ error: 'No target available to create scan' });
+    }
+    if (!req.body.scanType) {
+      return res.status(400).json({ error: 'No scan type provided' });
+    }
+
+    // Check if the user already has a running scan.
+    const existingRunningScan = await Scan.findOne({
+      user: req.user._id,
+      progress: { $lt: 100 }
+    });
+
+    if (existingRunningScan) {
+      return res.status(409).json({ error: 'A scan is already in progress. Please wait until it finishes.' });
+    }
+
+    // Retrieve the latest scan for this target, sorting by the most recent update.
+    const latestScan = await Scan.findOne({ target: req.target._id, scanType: req.body.scanType }).sort({ updatedAt: -1 });
+
+    if (latestScan) {
+      // If the scan is still running, pass it along.
+      if (latestScan.progress < 100) {
+        req.scan = latestScan;
+        return next();
+      }
+      
+      // If the scan is complete, check if it was done within the last 24 hours.
+      const twentyFourHours = 24 * 60 * 60 * 1000;
+      const timeSinceLastScan = Date.now() - new Date(latestScan.updatedAt).getTime();
+      if (timeSinceLastScan < twentyFourHours) {
+        const latestScanResults = Result.findById(latestScan.results);
+        return res.status(409).json({ error: 'A scan for this target has been completed within the last 24 hours. Please wait before scanning again.' });
+      }
+    }
+
+
+    // Create a scan record in the local database.
+    const scan = await Scan.create({
+      user: req.user._id,
+      scanType: req.body.scanType,
+      target: req.target._id
+    });
+
+    // Prepare data for the external scan request.
+    const scanData = {
+      id: scan._id.toString(),
+      target: req.target.domainOrIP,
+      ports: req.body.scanType // or actual ports if needed.
+    };
+
+    // Initiate the external scan via a POST request.
+    try {
+      const response = await axios.post('http://localhost:8001/api/start-scan', scanData);
+      console.log('Scan initiated successfully:', response.data);
+      req.scan = scan;
+      return next();
+    } catch (externalError) {
+      // On external error, you might consider cleaning up by deleting the partially created scan.
+      const errorMsg = externalError.response?.data?.error || externalError.message || 'Error initiating external scan';
+      return res.status(502).json({ error: errorMsg });
+    }
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: err.message || 'Internal Server Error' });
+  }
+}
+
+/**
+ * postResults
+ * Processes scan results from the request body and updates the appropriate documents.
+ */
+const postResults = async (req, res) => {
+  try {
+    // Extract scan results from request body.
+    const { scan_id, results } = req.body;
+    if (!scan_id) {
+      return res.status(400).json({ error: "Scan ID is required." });
+    }
+    if (!results) {
+      return res.status(400).json({ error: "Scan results are required." });
+    }
+
+    // Find the scan document by scan_id.
+    const scan = await Scan.findById(scan_id);
+    if (!scan) {
+      return res.status(404).json({ error: "Scan not found." });
+    }
+
+    // ---------------------------------------------------
+    // 1. DNS HEALTH: Process the dns_health_check array.
+    // Expected keys: Domain, Dns_Records, Risk_Factor, Health_Status.
+    let dnsResultIds = [];
+    if (results.dns_health_check && Array.isArray(results.dns_health_check)) {
+      for (const dnsObj of results.dns_health_check) {
+        const dnsDoc = await DnsResult.create(dnsObj);
+        dnsResultIds.push(dnsDoc._id);
+      }
+    }
+
+    // ---------------------------------------------------
+    // 2. IP REPUTATION: Process the ip_reputation_check array.
+    // Expected keys: Domain, IP, Risk_Factor, Health_Status, VirusTotal,
+    // "AbuseIPDB", "Stat Data", "Line Chart", "Bar Chart".
+    let ipReputationIds = [];
+    if (results.ip_reputation_check && Array.isArray(results.ip_reputation_check)) {
+      for (const ipRep of results.ip_reputation_check) {
+        // Process AbuseIPDB if present.
+        if (ipRep.AbuseIPDB) {
+          // If DetailedReports exists (as an array), create each DetailedReport doc.
+          if (ipRep.AbuseIPDB["DetailedReports"] && Array.isArray(ipRep.AbuseIPDB["DetailedReports"])) {
+            const detailedReportsIds = [];
+            for (const report of ipRep.AbuseIPDB["DetailedReports"]) {
+              const detailedReportDoc = await DetailedReport.create(report);
+              detailedReportsIds.push(detailedReportDoc._id);
+            }
+            // Overwrite the same key so that it now contains an array of ObjectIds.
+            ipRep.AbuseIPDB["DetailedReports"] = detailedReportsIds;
+          }
+          const abuseDoc = await AbuseIPDB.create(ipRep.AbuseIPDB);
+          ipRep.AbuseIPDB = abuseDoc._id;
+        }
+        // Process "LineChart": convert array of objects into LineChart docs.
+        if (ipRep["LineChart"] && Array.isArray(ipRep["LineChart"])) {
+          let lineChartIds = [];
+          for (const item of ipRep["LineChart"]) {
+            const lineChartDoc = await LineChart.create(item);
+            lineChartIds.push(lineChartDoc._id);
+          }
+          ipRep["LineChart"] = lineChartIds;
+        }
+        // Process "StatData": convert array of objects into StatData docs.
+        if (ipRep["StatData"] && Array.isArray(ipRep["StatData"])) {
+          let statDataIds = [];
+          for (const item of ipRep["StatData"]) {
+            const statDataDoc = await StatData.create(item);
+            statDataIds.push(statDataDoc._id);
+          }
+          ipRep["StatData"] = statDataIds;
+        }
+        // Process "BarChart": convert array of objects into BarChart docs.
+        if (ipRep["BarChart"] && Array.isArray(ipRep["BarChart"])) {
+          let barChartIds = [];
+          for (const item of ipRep["BarChart"]) {
+            const barChartDoc = await BarChart.create(item);
+            barChartIds.push(barChartDoc._id);
+          }
+          ipRep["BarChart"] = barChartIds;
+        }
+        // Create the IpReputationResult document with the processed ipRep object.
+        const ipRepDoc = await IpReputationResult.create(ipRep);
+        ipReputationIds.push(ipRepDoc._id);
+      }
+    }
+
+    // ---------------------------------------------------
+    // 3. ENDPOINT SECURITY (Vulnerabilities):
+    // Expected vulnerability objects now match the new keys.
+    let vulnerabilityIds = [];
+    if (results.endpoint && typeof results.endpoint === "object") {
+      for (const [scanType, vulnArray] of Object.entries(results.endpoint)) {
+        if (Array.isArray(vulnArray)) {
+          for (const vuln of vulnArray) {
+            // Create the Vulnerability document using the provided object.
+            const vulnDoc = await Vulnerability.create(vuln);
+            vulnerabilityIds.push(vulnDoc._id);
+          }
+        }
+      }
+    }
+
+    // ---------------------------------------------------
+    // 4. NETWORK SECURITY:
+    // Map overall metrics using new key names.
+    let networkSecurityData = {};
+    if (results.network_risk && typeof results.network_risk === "object") {
+      networkSecurityData["Overall Average Risk Factor (%)"] =
+        results.network_risk["Overall Average Risk Factor (%)"];
+      networkSecurityData["Total Vulnerabilities"] =
+        results.network_risk["Total Vulnerabilities"];
+      networkSecurityData["Average Vulnerability Time (AVT)"] =
+        results.network_risk["Average Vulnerability Time (AVT)"];
+
+      let ipVariableIds = [];
+      if (results.network_risk["IP Variables"] && Array.isArray(results.network_risk["IP Variables"])) {
+        for (const ipVar of results.network_risk["IP Variables"]) {
+          const ipVarDoc = await IpVariable.create(ipVar);
+          ipVariableIds.push(ipVarDoc._id);
+        }
+      }
+      networkSecurityData["IP_Variables"] = ipVariableIds;
+
+      let vulnerabilityVariableIds = [];
+      if (results.network_risk["Vulnerability Variables"] && Array.isArray(results.network_risk["Vulnerability Variables"])) {
+        for (const vulnVar of results.network_risk["Vulnerability Variables"]) {
+          const vulnVarDoc = await VulnerabilityVariable.create(vulnVar);
+          vulnerabilityVariableIds.push(vulnVarDoc._id);
+        }
+      }
+      networkSecurityData["Vulnerability_Variables"] = vulnerabilityVariableIds;
+
+      let riskFactorIds = [];
+      if (results.network_risk["Risk Factors"] && Array.isArray(results.network_risk["Risk Factors"])) {
+        for (const rf of results.network_risk["Risk Factors"]) {
+          const riskFactorDoc = await RiskFactor.create(rf);
+          riskFactorIds.push(riskFactorDoc._id);
+        }
+      }
+      networkSecurityData["Risk_Factors"] = riskFactorIds;
+
+      let ipRiskTableIds = [];
+      if (results.network_risk["IP Risk Table"] && Array.isArray(results.network_risk["IP Risk Table"])) {
+        for (const iprt of results.network_risk["IP Risk Table"]) {
+          const ipRiskTableDoc = await IpRiskTable.create(iprt);
+          ipRiskTableIds.push(ipRiskTableDoc._id);
+        }
+      }
+      networkSecurityData["IP_Risk_Table"] = ipRiskTableIds;
+    }
+
+    // ---------------------------------------------------
+    // 5. APPLICATION SECURITY:
+    // Expected structure: { status, result: { Domain, risk, Alerts, Report } }
+    let applicationSecurityDoc;
+    if (results.application) {
+      const appSec = results.application.result; // Note: the result is now directly under application.
+      let alertIds = [];
+      if (appSec.Alerts && Array.isArray(appSec.Alerts)) {
+        for (const alert of appSec.Alerts) {
+          const alertDoc = await ApplicationAlerts.create(alert);
+          alertIds.push(alertDoc._id);
+        }
+      }
+      let reportIds = [];
+      if (appSec.Report) {
+        const reportDoc = await ApplicationReports.create(appSec.Report);
+        reportIds.push(reportDoc._id);
+      }
+      const appSecData = {
+        Domain: appSec.Domain,
+        risk: appSec.risk ? appSec.risk : undefined,
+        alerts: alertIds,
+        reports: reportIds
+      };
+      applicationSecurityDoc = await ApplicationSecurity.create(appSecData);
+    }
+
+    // ---------------------------------------------------
+    // 6. SUBDOMAINS:
+    const subdomainsArray = results.subdomains || [];
+
+    // ---------------------------------------------------
+    // 7. Update the main Result document referenced by the scan.
+    const updateFields = {
+      endpointSecurity: vulnerabilityIds, // Array of Vulnerability ObjectIds.
+      applicationSecurity: applicationSecurityDoc ? applicationSecurityDoc._id : undefined,
+      ipReputation: ipReputationIds,
+      dnsHealth: dnsResultIds,
+      networkSecurity: networkSecurityData,
+      subdomains: subdomainsArray
+    };
+
+    // Remove keys with undefined values.
+    Object.keys(updateFields).forEach(key => {
+      if (updateFields[key] === undefined) {
+        delete updateFields[key];
+      }
+    });
+
+    const updatedResults = await Result.create(updateFields);
+    if (!updatedResults) {
+      return res.status(404).json({ error: "Failed to update results." });
+    }
+
+    // ---------------------------------------------------
+    // 8. Update the scan document progress to 100.
+    const updatedScan = await Scan.findByIdAndUpdate(
+      scan._id,
+      { $set: { progress: 100, results: updatedResults._id } },
+      { new: true }
+    );
+
+    // ---------------------------------------------------
+    // 9. Send response with updated scan information.
+    return res.status(200).json({
+      message: "Scan and Results updated successfully",
+      scan: updatedScan
+    });
+  } catch (error) {
+    console.error("Error posting results:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+/**
+ * Helper: findScanById
+ * Loads a scan, populates user and target, and checks for authorization.
+ */
+async function findScanById(scanId, userId) {
+  const scan = await Scan.findById(scanId)
+    .populate('user', 'name email')
+    .populate('target', 'domainOrIP riskFactor');
+  if (!scan) {
+    const err = new Error('Scan not found');
+    err.statusCode = 404;
+    throw err;
+  }
+  // if (scan.user._id.toString() !== userId.toString()) {
+  //   const err = new Error('Not authorized');
+  //   err.statusCode = 403;
+  //   throw err;
+  // }
+  return scan;
+}
+
+/**
+ * getScan
+ * Retrieves a scan and returns it.
+ */
+async function getScan(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const userId = req.user._id;
+
+    const scan = await Scan.findById(scanId)
+      .populate('user', 'name email')
+      .populate('target', 'domainOrIP riskFactor')
+      .populate('results')
+      .populate({
+        path: 'results',
+        populate: [
+          {
+            path: 'subdomains'
+          },
+          {
+            path: 'networkSecurity.IP_Variables'
+          },
+          {
+            path: 'networkSecurity.Vulnerability_Variables'
+          },
+          {
+            path: 'networkSecurity.Risk_Factors'
+          },
+          {
+            path: 'networkSecurity.IP_Risk_Table'
+          },
+          {
+            path: 'applicationSecurity'
+          },
+          {
+            path: 'applicationSecurity.alerts'
+          },
+          {
+            path: 'applicationSecurity.reports'
+          },
+          {
+            path: 'dnsHealth'
+          },
+          {
+            path: 'ipReputation'
+          }
+        ]
+      });
+
+    if (!scan) {
+      return res.status(404).json({ success: false, message: 'Scan not found' });
+    }
+
+    // Get scan progress from external API
+    try {
+      const response = await axios.post('http://localhost:8001/api/get-scan-progress', {
+        id: scanId,
+        target: scan.target.domainOrIP
+      });
+
+      // Update scan progress in database
+      if (response.data && response.data.progress !== undefined) {
+        await Scan.findByIdAndUpdate(scanId, {
+          progress: response.data.progress
+        });
+        scan.progress = response.data.progress;
+      }
+    } catch (error) {
+      console.error('Error getting scan progress:', error);
+    }
+
+    // Calculate average risk factors
+    let riskFactors = {
+      network: 0,
+      application: 0,
+      dns: 0,
+      ipReputation: 0,
+      count: 0
+    };
+
+    // Network Security Risk
+    if (scan.results?.networkSecurity?.["Overall Average Risk Factor (%)"]) {
+      riskFactors.network = scan.results.networkSecurity["Overall Average Risk Factor (%)"]/10;
+      riskFactors.count++;
+    }
+
+    // Application Security Risk
+    if (scan.results?.applicationSecurity?.risk?.score) {
+      riskFactors.application = scan.results.applicationSecurity.risk.score;
+      riskFactors.count++;
+    }
+
+    // DNS Health Risk
+    if (scan.results?.dnsHealth?.length > 0) {
+      const dnsRisks = scan.results.dnsHealth.map(dns => dns.Risk_Factor || 0);
+      riskFactors.dns = dnsRisks.reduce((a, b) => a + b, 0) / dnsRisks.length;
+      riskFactors.count++;
+    }
+
+    // IP Reputation Risk
+    if (scan.results?.ipReputation?.length > 0) {
+      const ipRisks = scan.results.ipReputation.map(ip => ip.Risk_Factor || 0);
+      riskFactors.ipReputation = ipRisks.reduce((a, b) => a + b, 0) / ipRisks.length;
+      riskFactors.count++;
+    }
+
+    // Calculate overall average risk factor
+    const overallRiskFactor = riskFactors.count > 0
+      ? (riskFactors.network + riskFactors.application + riskFactors.dns + riskFactors.ipReputation) / riskFactors.count
+      : 0;
+
+    // Add risk factors to the response
+    const responseData = {
+      success: true,
+      data: {
+        ...scan.toObject(),
+        riskFactors: {
+          network: riskFactors.network,
+          application: riskFactors.application,
+          dns: riskFactors.dns,
+          ipReputation: riskFactors.ipReputation,
+          overall: overallRiskFactor
+        }
+      }
+    };
+
+    return res.status(200).json(responseData);
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+}
+
+/**
+ * getScanApplicationSecurity
+ * Returns only the Application Security data for a scan.
+ */
+async function getScanApplicationSecurity(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const scan = await findScanById(scanId, req.user._id);
+
+    await scan.populate({
+      path: 'results',
+      select: 'applicationSecurity',
+      populate: {
+        path: 'applicationSecurity',
+        populate: [
+          { path: 'alerts', model: 'ApplicationAlerts', select: 'url alert method description risk confidence solution reference' },
+          { path: 'reports', model: 'ApplicationReports', select: '' }
+        ]
+      }
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: scan.results.applicationSecurity
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+/**
+ * getScanEndpointSecurity
+ * Returns only the Endpoint Security (Vulnerabilities) data.
+ */
+async function getScanEndpointSecurity(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const scan = await findScanById(scanId, req.user._id);
+
+    await scan.populate({
+      path: 'results',
+      select: 'endpointSecurity',
+      populate: {
+        path: 'endpointSecurity',
+        model: 'Vulnerability'
+      }
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: scan.results.endpointSecurity
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+/**
+ * getScanIPReputation
+ * Returns only the IP Reputation data.
+ */
+async function getScanIPReputation(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const scan = await findScanById(scanId, req.user._id);
+
+    await scan.populate({
+      path: 'results',
+      select: 'ipReputation',
+      populate: {
+        path: 'ipReputation',
+        model: 'IpReputationResult',
+        populate: [
+          {
+            path: 'AbuseIPDB', model: 'AbuseIPDB',
+            populate: [{
+              path: 'DetailedReports',
+              model: 'DetailedReport'
+            }]
+          },
+          { path: 'StatData', model: 'StatData' },
+          { path: 'LineChart', model: 'LineChart' },
+          { path: 'BarChart', model: 'BarChart' }
+        ]
+      }
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: scan.results.ipReputation
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+/**
+ * getScanDNSHealth
+ * Returns only the DNS Health data.
+ */
+async function getScanDNSHealth(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const scan = await findScanById(scanId, req.user._id);
+
+    await scan.populate({
+      path: 'results',
+      select: 'dnsHealth',
+      populate: {
+        path: 'dnsHealth',
+        model: 'DnsResult'
+      }
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: scan.results.dnsHealth
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+/**
+ * getScanNetworkSecurity
+ * Returns only the Network Security data.
+ */
+async function getScanNetworkSecurity(req, res, next) {
+  try {
+    const { scanId } = req.params;
+    const scan = await findScanById(scanId, req.user._id);
+
+    // Populate the "results" field on the Scan.
+    await scan.populate('results');
+    const resultDoc = scan.results;
+    if (!resultDoc) {
+      return res.status(404).json({ success: false, message: "Results not found for this scan" });
+    }
+
+    // Populate each nested array inside networkSecurity individually using Result.populate.
+    await Result.populate(resultDoc, {
+      path: 'networkSecurity.IP_Variables',
+      model: 'IpVariable',
+      strictPopulate: false
+    });
+    await Result.populate(resultDoc, {
+      path: 'networkSecurity.Vulnerability_Variables',
+      model: 'VulnerabilityVariable',
+      strictPopulate: false
+    });
+    await Result.populate(resultDoc, {
+      path: 'networkSecurity.Risk_Factors',
+      model: 'RiskFactor',
+      strictPopulate: false
+    });
+    await Result.populate(resultDoc, {
+      path: 'networkSecurity.IP_Risk_Table',
+      model: 'IpRiskTable',
+      strictPopulate: false
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: resultDoc.networkSecurity
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+
+/**
+ * getScans
+ * Returns all scans for the authenticated user.
+ */
+async function getScans(req, res, next) {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: 'User authenticated' });
+    }
+
+    const scans = await Scan.find({ user: req.user._id })
+      .populate('target', 'domainOrIP riskFactor')
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      data: scans
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  addScan,
+  getScan,
+  getScanApplicationSecurity,
+  getScanEndpointSecurity,
+  getScanIPReputation,
+  getScanDNSHealth,
+  getScanNetworkSecurity,
+  getScans,
+  postResults
+};

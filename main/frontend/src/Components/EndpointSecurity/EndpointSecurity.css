@@ -1,0 +1,3 @@
+.endpoint-security-bar-chart text tspan {
+    fill: var(--color-text-secondary) !important;
+}

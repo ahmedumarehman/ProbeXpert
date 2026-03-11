@@ -1,0 +1,3467 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_YESOREYERAM-INFINITY-DATASOURCE",
+      "label": "yesoreyeram-infinity-datasource",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "yesoreyeram-infinity-datasource",
+      "pluginName": "Infinity"
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "barchart",
+      "name": "Bar chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "gapit-htmlgraphics-panel",
+      "name": "HTML graphics",
+      "version": "2.1.1"
+    },
+    {
+      "type": "panel",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "geomap",
+      "name": "Geomap",
+      "version": ""
+    },
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "11.6.0+security-01"
+    },
+    {
+      "type": "panel",
+      "id": "piechart",
+      "name": "Pie chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "trend",
+      "name": "Trend",
+      "version": ""
+    },
+    {
+      "type": "datasource",
+      "id": "yesoreyeram-infinity-datasource",
+      "name": "Infinity",
+      "version": "3.2.0"
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 21,
+      "panels": [],
+      "title": "Security Overview",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "description": "We are scanning this domain/IP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "decimals": 1,
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 40
+              },
+              {
+                "color": "red",
+                "value": 70
+              },
+              {
+                "color": "dark-red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 1,
+        "y": 1
+      },
+      "id": 27,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Domain",
+              "text": "Target",
+              "type": "string"
+            },
+            {
+              "selector": "IP",
+              "text": "IP",
+              "type": "string"
+            }
+          ],
+          "computed_columns": [],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Scan Target",
+      "transformations": [
+        {
+          "id": "transpose",
+          "options": {
+            "firstFieldName": "IP",
+            "restFieldsName": ""
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "displayName": "Risk Factor",
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 10,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 2
+              },
+              {
+                "color": "orange",
+                "value": 4
+              },
+              {
+                "color": "red",
+                "value": 7
+              },
+              {
+                "color": "dark-red",
+                "value": 9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 7,
+        "y": 1
+      },
+      "id": 33,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Overall Average Risk Factor (%)",
+              "text": "risk",
+              "type": "number"
+            }
+          ],
+          "computed_columns": [
+            {
+              "selector": "risk/10",
+              "text": "Endpoint Risk",
+              "type": "string"
+            }
+          ],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Endpoint Security",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "Endpoint Risk"
+              ]
+            }
+          }
+        }
+      ],
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "displayName": "Risk Factor",
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 10,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 2
+              },
+              {
+                "color": "orange",
+                "value": 4
+              },
+              {
+                "color": "red",
+                "value": 7
+              },
+              {
+                "color": "dark-red",
+                "value": 9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 12,
+        "y": 1
+      },
+      "id": 25,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "first"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [],
+          "computed_columns": [],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data.risk",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/applicationSecurity",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Application Security",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "description": "These are the Subdomains that are identified for you company.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto",
+              "wrapText": true
+            },
+            "filterable": false,
+            "inspect": false
+          },
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 6,
+        "x": 17,
+        "y": 1
+      },
+      "id": 38,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [],
+          "show": false
+        },
+        "showHeader": false
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [],
+          "computed_columns": [],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data.results.subdomains",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Identified Subdomains",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "displayName": "Risk Factor",
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 101,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 40
+              },
+              {
+                "color": "red",
+                "value": 70
+              },
+              {
+                "color": "dark-red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 1,
+        "y": 5
+      },
+      "id": 28,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "firstNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "overall",
+              "text": "Overall",
+              "type": "number"
+            }
+          ],
+          "computed_columns": [
+            {
+              "selector": "Overall*10",
+              "text": "overall",
+              "type": "string"
+            }
+          ],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data.riskFactors",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Overall Risk Factor",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "overall"
+              ]
+            }
+          }
+        }
+      ],
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "displayName": "Risk Factor",
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 10,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 2
+              },
+              {
+                "color": "orange",
+                "value": 4
+              },
+              {
+                "color": "red",
+                "value": 7
+              },
+              {
+                "color": "dark-red",
+                "value": 9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 7,
+        "y": 7
+      },
+      "id": 26,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "first"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Risk_Factor",
+              "text": "Risk Factor",
+              "type": "number"
+            }
+          ],
+          "computed_columns": [],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "IP Reputation",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "Risk_Factor"
+              }
+            ],
+            "fields": {}
+          }
+        }
+      ],
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "displayName": "Risk Factor",
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "bad_web_bot": {
+                  "index": 0,
+                  "text": "Bad Web Bot"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 10,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "yellow",
+                "value": 2
+              },
+              {
+                "color": "orange",
+                "value": 4
+              },
+              {
+                "color": "red",
+                "value": 7
+              },
+              {
+                "color": "dark-red",
+                "value": 9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 12,
+        "y": 7
+      },
+      "id": 24,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Risk_Factor",
+              "text": "Risk Factor",
+              "type": "number"
+            }
+          ],
+          "computed_columns": [],
+          "data": "",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$.data",
+          "source": "url",
+          "summarizeAlias": "",
+          "summarizeBy": "",
+          "summarizeExpression": "",
+          "type": "json",
+          "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/dnsHealth",
+          "url_options": {
+            "data": "",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer $bearerToken"
+              }
+            ],
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "DNS Health",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "Risk_Factor"
+              }
+            ],
+            "fields": {}
+          }
+        }
+      ],
+      "type": "gauge"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 5,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "These are the Hosts that are identified against your company.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto",
+                  "wrapText": true
+                },
+                "filterable": true,
+                "inspect": false
+              },
+              "decimals": 1,
+              "fieldMinMax": false,
+              "mappings": [
+                {
+                  "options": {
+                    "bad_web_bot": {
+                      "index": 0,
+                      "text": "Bad Web Bot"
+                    }
+                  },
+                  "type": "value"
+                }
+              ],
+              "max": 10,
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 9,
+            "x": 1,
+            "y": 14
+          },
+          "id": 29,
+          "options": {
+            "cellHeight": "md",
+            "footer": {
+              "countRows": false,
+              "enablePagination": true,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.6.0+security-01",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "Hostname",
+                  "text": "Hostname",
+                  "type": "string"
+                },
+                {
+                  "selector": "IP",
+                  "text": "IP",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.IP_Variables",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Identified Hosts",
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "These are the vulnerabilities/information related to identified endpoints, categorized based on severity of vulnerability.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 5
+                  },
+                  {
+                    "color": "dark-orange",
+                    "value": 15
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 25
+                  },
+                  {
+                    "color": "dark-blue",
+                    "value": 35
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Risk"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Method"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Confidence"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Alert"
+                },
+                "properties": []
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 14,
+            "w": 13,
+            "x": 10,
+            "y": 14
+          },
+          "id": 30,
+          "options": {
+            "SVGBaseFix": true,
+            "add100Percentage": true,
+            "calcsMutation": "standard",
+            "centerAlignContent": true,
+            "codeData": "{\n  \"text\": \"Random text\"\n}",
+            "css": "* {\n    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;\n}\n\n.light-container {\n    background-color: #ffffff;\n    color: #333333;\n    font-family: 'Open Sans', sans-serif;\n    padding: 1.5rem;\n    border-radius: 8px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);\n}\n\n/* Tabs */\n.tabs {\n    display: flex;\n    border-bottom: 2px solid #e9ecef;\n    margin-bottom: 1.5rem;\n    gap: 0.5rem;\n}\n\n.tab-button {\n    background: none;\n    border: none;\n    color: #6c757d;\n    padding: 0.75rem 1.25rem;\n    cursor: pointer;\n    transition: all 0.2s ease;\n    font-weight: 500;\n    position: relative;\n    border-radius: 4px 4px 0 0;\n}\n\n.tab-button:hover {\n    color: #495057;\n    background-color: #f8f9fa;\n}\n\n.tab-button.active {\n    color: #0d6efd;\n    font-weight: 600;\n}\n\n.tab-button.active::after {\n    content: '';\n    position: absolute;\n    bottom: -2px;\n    left: 0;\n    right: 0;\n    height: 2px;\n    background-color: #0d6efd;\n}\n\n.tab-content {\n    display: none;\n    animation: fadeIn 0.3s ease;\n}\n\n.tab-content.active {\n    display: block;\n}\n\n/* Accordion */\n.accordion-section {\n    margin-bottom: 1rem;\n    border: 1px solid #e9ecef;\n    border-radius: 8px;\n    overflow: hidden;\n    transition: all 0.3s ease;\n}\n\n.accordion-section:hover {\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);\n}\n\n.accordion-header {\n    padding: 1rem 1.25rem;\n    cursor: pointer;\n    background-color: #f8f9fa;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    transition: background-color 0.2s ease;\n}\n\n.accordion-title {\n    font-weight: 600;\n    line-height: 1.5;\n}\n\n.accordion-content {\n    display: none;\n    padding: 1.25rem;\n    background-color: #ffffff;\n    border-top: 1px solid #e9ecef;\n}\n\n.accordion-content table {\n    width: 100%;\n    border-collapse: collapse;\n    margin-top: 1rem;\n    background-color: #ffffff;\n}\n\n.accordion-content th,\n.accordion-content td {\n    border: 1px solid #e9ecef;\n    padding: 0.75rem;\n    text-align: left;\n}\n\n.accordion-content th {\n    background-color: #f8f9fa;\n    font-weight: 600;\n}\n\n.accordion-content tr:hover {\n    background-color: #f8f9fa;\n}\n\n/* Severity colors with better contrast */\n.severity-critical {\n    background-color: #b71323 !important;\n    color: #ffffff;\n}\n\n.severity-high {\n    background-color: #dc3545 !important;\n    color: #ffffff;\n}\n\n.severity-medium {\n    background-color: #fd7e14 !important;\n    color: #ffffff;\n}\n\n.severity-low {\n    background-color: #ffc107 !important;\n    color: #ffffff;\n}\n\n.severity-log {\n    background-color: #0dcaf0 !important;\n    color: #000000;\n}\n\n/* Additional Styling */\n.detail-section {\n    background-color: #f8f9fa;\n    border-radius: 6px;\n    padding: 1.25rem;\n    margin-bottom: 1rem;\n}\n\n.detail-section h4 {\n    color: #495057;\n    margin-bottom: 1rem;\n    font-weight: 600;\n}\n\n/* Links */\na {\n    color: #0d6efd;\n    text-decoration: none;\n    transition: color 0.2s ease;\n}\n\na:hover {\n    color: #0a58ca;\n    text-decoration: underline;\n}\n\n/* Animations */\n@keyframes fadeIn {\n    from {\n        opacity: 0;\n        transform: translateY(5px);\n    }\n    to {\n        opacity: 1;\n        transform: translateY(0);\n    }\n}\n\n/* Lists */\nul {\n    padding-left: 1.25rem;\n    margin-bottom: 1rem;\n}\n\nli {\n    margin-bottom: 0.5rem;\n    line-height: 1.5;\n}\n\n/* Typography */\np {\n    line-height: 1.6;\n    margin-bottom: 1rem;\n}",
+            "dynamicData": false,
+            "dynamicFieldDisplayValues": false,
+            "dynamicHtmlGraphics": false,
+            "dynamicProps": false,
+            "html": "<div id=\"myPanel\"></div>",
+            "onInit": "if (!data?.series?.length) {\n    const noDataContainer = document.createElement(\"div\");\n    noDataContainer.classList.add(\"dark-container\");\n    noDataContainer.innerHTML = \"No vulnerabilities detected.\";\n    htmlNode.getElementById(\"myPanel\").appendChild(noDataContainer);\n    return;\n  }\n\n  const container = document.createElement(\"div\");\n  container.classList.add(\"dark-container\");\n\n  const series = data.series[0];\n  if (!series?.fields?.length) {\n    container.innerHTML = \"No vulnerabilities detected.\";\n    htmlNode.getElementById(\"myPanel\").appendChild(container);\n    return;\n  }\n\n  // Extract row data (based on your field mapping)\n  const fields = series.fields;\n  const rowCount = fields[0].values.length;\n  const rowData = [];\n  for (let i = 0; i < rowCount; i++) {\n    rowData.push({\n      \"Severity\": fields[16].values.get(i),\n      \"CVSS\": fields[4].values.get(i),\n      \"NVT Name\": fields[8].values.get(i),\n      \"IP\": fields[6].values.get(i),\n      \"Hostname\": fields[5].values.get(i),\n      \"Port\": fields[11].values.get(i),\n      \"Port Protocol\": fields[12].values.get(i),\n      \"BIDs\": fields[1].values.get(i),\n      \"CERTs\": fields[2].values.get(i),  // Check index carefully if there's overlap with \"NVT Name\"\n      \"CVEs\": fields[3].values.get(i),\n      \"NVT OID\": fields[9].values.get(i),\n      \"Product Detection Result\": fields[13].values.get(i),\n      \"Summary\": fields[20].values.get(i),\n      \"QoD\": fields[14].values.get(i),\n      \"Specific Result\": fields[19].values.get(i),\n      \"Impact\": fields[7].values.get(i),\n      \"Result ID\": fields[15].values.get(i),\n      \"Solution Type\": fields[18].values.get(i),\n      \"Solution\": fields[17].values.get(i),\n      \"Affected Software/OS\": fields[0].values.get(i),\n      \"Task ID\": fields[21].values.get(i),\n      \"Task Name\": fields[22].values.get(i),\n      \"Timestamp\": fields[23].values.get(i),\n      \"Vulnerability Insight\": fields[25].values.get(i),\n      \"Vulnerability Detection Method\": fields[24].values.get(i),\n      \"Other References\": fields[10].values.get(i)\n    });\n  }\n\n  // 1) Convert newlines -> <br> and raw URLs -> <a href=...>\n  function parseTextForHtml(text) {\n    if (typeof text !== \"string\") return text || \"\";\n    let replaced = text.replace(/\\n/g, \"<br>\");\n    replaced = replaced.replace(/(https?:\\/\\/[^\\s]+)/g, '<a href=\"$1\" target=\"_blank\">$1</a>');\n    return replaced;\n  }\n\n  // 2) Turn comma-separated fields into bullet lists\n  function parseCommaList(text) {\n    const items = text.split(\",\").map(i => i.trim()).filter(Boolean);\n    if (!items.length) return \"\";\n    let html = \"<ul>\";\n    items.forEach(item => {\n      const linked = parseTextForHtml(item);\n      html += `<li>${linked}</li>`;\n    });\n    html += \"</ul>\";\n    return html;\n  }\n\n  // 3) Build HTML for the \"common\" fields (everything except IP, Hostname, Port)\n  function createCommonDetailsHtml(record) {\n    let html = \"\";\n    // We'll skip these fields in the \"common\" block:\n    const skipFields = [\"IP\", \"Hostname\", \"Port\", \"Port Protocol\", \"Timestamp\", \"Task Name\", \"Task ID\", \"Result ID\", \"CVSS\", \"Severity\", \"NVT Name\", \"CERTs\", \"NVT OID\"];\n    for (const [key, val] of Object.entries(record)) {\n      if (!val) continue;\n      if (skipFields.includes(key)) continue; // skip\n      let parsedVal = parseTextForHtml(val);\n      if ([\"CVEs\", \"BIDs\", \"CERTs\", \"Affected Software/OS\", \"Other References\"].includes(key)) {\n        parsedVal = parseCommaList(val);\n      }\n      html += `\n        <p style=\"margin-bottom: 0.5rem;\">\n          <u><strong>${key}:</strong></u><br>\n          ${parsedVal}\n        </p>\n      `;\n    }\n    return html;\n  }\n\n  // 4) Create a table of IP, Hostname, Port for each record in a group\n  function createIPTable(records) {\n    if (!records || !records.length) return \"\";\n    let html = `\n      <table>\n        <thead>\n          <tr>\n            <th>IP</th>\n            <th>Hostname</th>\n            <th>Port</th>\n          </tr>\n        </thead>\n        <tbody>\n    `;\n    records.forEach(r => {\n      const ipVal = parseTextForHtml(r[\"IP\"] || \"\");\n      const hostVal = parseTextForHtml(r[\"Hostname\"] || \"\");\n      const portVal = parseTextForHtml(r[\"Port\"] || \"N/A\");\n      html += `\n        <tr>\n          <td>${ipVal}</td>\n          <td>${hostVal}</td>\n          <td>${portVal}</td>\n        </tr>\n      `;\n    });\n    html += \"</tbody></table>\";\n    return html;\n  }\n\n  // 5) Group vulnerabilities by severity, then by \"NVT Name + CVSS\"\n  const severityCategories = [\"critical\", \"high\", \"medium\", \"low\", \"log\"];\n  const grouped = {};\n  severityCategories.forEach(s => grouped[s] = {});\n\n  rowData.forEach(item => {\n    const sev = (item.Severity || \"\").toLowerCase();\n    if (!severityCategories.includes(sev)) return;\n    const groupKey = item[\"NVT Name\"] + \"||\" + item[\"CVSS\"];\n    if (!grouped[sev][groupKey]) {\n      grouped[sev][groupKey] = {\n        severity: item.Severity,\n        cvss: item.CVSS,\n        nvtName: item[\"NVT Name\"],\n        records: []\n      };\n    }\n    grouped[sev][groupKey].records.push(item);\n  });\n\n  // 6) Create the tab layout\n  const tabsWrapper = document.createElement(\"div\");\n  tabsWrapper.classList.add(\"tabs\");\n  container.appendChild(tabsWrapper);\n\n  severityCategories.forEach(sev => {\n    const btn = document.createElement(\"button\");\n    btn.classList.add(\"tab-button\");\n    btn.textContent = sev.charAt(0).toUpperCase() + sev.slice(1);\n    btn.setAttribute(\"data-tab\", sev);\n    btn.onclick = () => setActiveTab(sev);\n    tabsWrapper.appendChild(btn);\n  });\n\n  severityCategories.forEach(sev => {\n    const tabPanel = document.createElement(\"div\");\n    tabPanel.id = `tab-${sev}`;\n    tabPanel.classList.add(\"tab-content\");\n    container.appendChild(tabPanel);\n\n    const groups = grouped[sev];\n    const groupKeys = Object.keys(groups);\n    if (!groupKeys.length) {\n      tabPanel.innerHTML = `<p>No ${sev} vulnerabilities found.</p>`;\n      return;\n    }\n\n    // Build an accordion for each group\n    groupKeys.forEach(gk => {\n      const groupObj = groups[gk];\n      const section = document.createElement(\"div\");\n      section.classList.add(\"accordion-section\");\n\n      // Accordion header\n      const header = document.createElement(\"div\");\n      header.classList.add(\"accordion-header\", `severity-${sev}`);\n      header.onclick = () => {\n        content.style.display = (content.style.display === \"block\") ? \"none\" : \"block\";\n      };\n      switch ((groupObj.severity || \"\").toLowerCase()) {\n          case \"critical\":\n            header.classList.add(\"severity-critical\"); // or your chosen color for critical\n            break;\n          case \"high\":\n            header.classList.add(\"severity-high\"); // or your chosen color for high\n            break;\n          case \"medium\":\n            header.classList.add(\"severity-medium\"); // or your chosen color for medium\n            break;\n          case \"low\":\n            header.classList.add(\"severity-low\"); // or your chosen color for low\n            break;\n          case \"log\":\n            header.classList.add(\"severity-info\"); // or your chosen color for low\n            break;\n        }\n      const title = document.createElement(\"span\");\n      title.classList.add(\"accordion-title\");\n      title.innerHTML = `<strong>${groupObj.severity} (CVSS: ${groupObj.cvss})</strong><br>NVT: ${groupObj.nvtName}`;\n      header.appendChild(title);\n\n      // Expand icon\n      const expandIcon = document.createElement(\"span\");\n      expandIcon.innerHTML = \"&#9660;\";\n      header.appendChild(expandIcon);\n\n      section.appendChild(header);\n\n      // Accordion content\n      const content = document.createElement(\"div\");\n      content.classList.add(\"accordion-content\");\n      content.style.display = \"none\";\n\n      // We only display the \"common\" fields from the first record\n      const firstRecord = groupObj.records[0];\n      const commonHtml = createCommonDetailsHtml(firstRecord);\n      // Then we create a table of IP/Hostname/Port for all records\n      const ipTableHtml = createIPTable(groupObj.records);\n\n      // Combine them\n      const combinedHtml = `\n        <div style=\"border: 1px solid #444; padding: 0.75rem; margin-bottom: 1rem;\">\n          ${commonHtml}\n          <hr>\n          <h4>Hosts / Ports:</h4>\n          ${ipTableHtml}\n        </div>\n      `;\n      content.innerHTML = combinedHtml;\n\n      section.appendChild(content);\n      tabPanel.appendChild(section);\n    });\n  });\n\n  // 7) Tab switching logic\n  function setActiveTab(tabId) {\n    container.querySelectorAll(\".tab-button\").forEach(btn => btn.classList.remove(\"active\"));\n    container.querySelectorAll(\".tab-content\").forEach(panel => panel.classList.remove(\"active\"));\n    const activeBtn = container.querySelector(`[data-tab=\"${tabId}\"]`);\n    if (activeBtn) activeBtn.classList.add(\"active\");\n    const activePanel = container.querySelector(`#tab-${tabId}`);\n    if (activePanel) activePanel.classList.add(\"active\");\n  }\n\n  // 8) Pick the first severity that has data\n  let initialTab = \"critical\";\n  for (const s of severityCategories) {\n    if (Object.keys(grouped[s]).length > 0) {\n      initialTab = s;\n      break;\n    }\n  }\n  setActiveTab(initialTab);\n\n  // Finally, attach everything\n  htmlNode.getElementById(\"myPanel\").appendChild(container);",
+            "onInitOnResize": false,
+            "onRender": "",
+            "overflow": "auto",
+            "panelupdateOnMount": true,
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull",
+                "last",
+                "firstNotNull",
+                "first",
+                "min",
+                "max",
+                "mean",
+                "median",
+                "sum",
+                "count",
+                "range",
+                "delta",
+                "step",
+                "diff",
+                "logmin",
+                "allIsZero",
+                "allIsNull",
+                "diffperc"
+              ]
+            },
+            "renderOnMount": false,
+            "rootCSS": "",
+            "useGrafanaScrollbar": true
+          },
+          "pluginVersion": "2.1.1",
+          "targets": [
+            {
+              "columns": [],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filterExpression": "",
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/endpointSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Endpoint Vulnerabilities",
+          "type": "gapit-htmlgraphics-panel"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "These are the Vulnerabilities that are identified against your organization.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "fillOpacity": 80,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 1,
+              "fieldMinMax": false,
+              "mappings": [],
+              "max": 10,
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "semi-dark-green"
+                  },
+                  {
+                    "color": "semi-dark-blue",
+                    "value": 3
+                  },
+                  {
+                    "color": "#EAB839",
+                    "value": 5
+                  },
+                  {
+                    "color": "semi-dark-orange",
+                    "value": 7
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 9
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 9,
+            "x": 1,
+            "y": 80
+          },
+          "id": 31,
+          "options": {
+            "barRadius": 0,
+            "barWidth": 0.97,
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "orientation": "vertical",
+            "showValue": "always",
+            "stacking": "none",
+            "tooltip": {
+              "hideZeros": false,
+              "maxWidth": 400,
+              "mode": "multi",
+              "sort": "none"
+            },
+            "xField": "CVE",
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 200
+          },
+          "pluginVersion": "11.6.0+security-01",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "CVE",
+                  "text": "CVE",
+                  "type": "string"
+                },
+                {
+                  "selector": "CVSS",
+                  "text": "CVSS",
+                  "type": "number"
+                },
+                {
+                  "selector": "Last Modified",
+                  "text": "Last Modified",
+                  "timestampFormat": "2006-01-02T15:04:05Z07:00",
+                  "type": "timestamp"
+                },
+                {
+                  "selector": "Published",
+                  "text": "Published",
+                  "timestampFormat": "2006-01-02T15:04:05Z07:00",
+                  "type": "timestamp"
+                },
+                {
+                  "selector": "Vuln Status",
+                  "text": "Vulnerability Status",
+                  "type": "string"
+                },
+                {
+                  "selector": "Description",
+                  "text": "Description",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.Vulnerability_Variables",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Identified Vulnerabilites",
+          "type": "barchart"
+        }
+      ],
+      "title": "Endpoint Security",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "id": 6,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "Organizations face significant risks, both functionally and reputationally, when information is exposed or services are left unsecured. ProbeXpert helps mitigate these risks by detecting open ports on targeted IP addresses. Each open port represents a potential vulnerability, increasing the likelihood of cyber incidents. The visualizations below illustrate detected open ports, vulnerabilities, and associated risk factors for each IP address. Risk is calculated independently per IP, clearly highlighting individual vulnerabilities and prioritizing attention based on exposure severity.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 2,
+              "fieldMinMax": false,
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "#EAB839",
+                    "value": 0.3
+                  },
+                  {
+                    "color": "#EF843C",
+                    "value": 0.6
+                  },
+                  {
+                    "color": "#E24D42",
+                    "value": 0.9
+                  }
+                ]
+              },
+              "unit": "none"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 11,
+            "w": 8,
+            "x": 1,
+            "y": 15
+          },
+          "id": 37,
+          "options": {
+            "minVizHeight": 75,
+            "minVizWidth": 75,
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "mean"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showThresholdLabels": false,
+            "showThresholdMarkers": true,
+            "sizing": "auto"
+          },
+          "pluginVersion": "11.6.0+security-01",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "POE",
+                  "text": "Probability of Exploitation",
+                  "type": "number"
+                },
+                {
+                  "selector": "POP",
+                  "text": "Probability of Open Ports",
+                  "type": "number"
+                },
+                {
+                  "selector": "Hostname",
+                  "text": "Hostname",
+                  "type": "string"
+                },
+                {
+                  "selector": "IP",
+                  "text": "IP",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.'IP_Variables'",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Open Ports & IP Risk Overview",
+          "type": "gauge"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "These are the Hosts that are identified against your company.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "continuous-BlPu"
+              },
+              "custom": {
+                "axisBorderShow": true,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisGridShow": false,
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "fillOpacity": 80,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 0,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "fieldMinMax": false,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "blue",
+                    "value": 2
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 4
+                  },
+                  {
+                    "color": "#EF843C",
+                    "value": 7
+                  },
+                  {
+                    "color": "#E24D42",
+                    "value": 9
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 11,
+            "w": 14,
+            "x": 9,
+            "y": 15
+          },
+          "id": 36,
+          "options": {
+            "barRadius": 0.05,
+            "barWidth": 0.85,
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "stacking": "none",
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            },
+            "xField": "IP",
+            "xTickLabelMaxLength": 16,
+            "xTickLabelRotation": -45,
+            "xTickLabelSpacing": 200
+          },
+          "pluginVersion": "11.6.0+security-01",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "Hostname",
+                  "text": "Hostname",
+                  "type": "string"
+                },
+                {
+                  "selector": "IP",
+                  "text": "IP",
+                  "type": "string"
+                },
+                {
+                  "selector": "Average Risk Factor (%)",
+                  "text": "Average Risk Factor (%)",
+                  "type": "number"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.'IP_Risk_Table'",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Identified Hosts",
+          "type": "barchart"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "description": "This chart summarizes all Hosts based on their vulnerabilities.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "Vulnerabilities",
+                "axisPlacement": "auto",
+                "fillOpacity": 76,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "dashed"
+                }
+              },
+              "fieldMinMax": false,
+              "mappings": [],
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "semi-dark-blue"
+                  },
+                  {
+                    "color": "#EAB839",
+                    "value": 40
+                  },
+                  {
+                    "color": "semi-dark-red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 11,
+            "w": 22,
+            "x": 1,
+            "y": 26
+          },
+          "id": 35,
+          "options": {
+            "barRadius": 0.05,
+            "barWidth": 0.6,
+            "colorByField": "Hostname",
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [
+                "sum"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "orientation": "auto",
+            "showValue": "auto",
+            "stacking": "none",
+            "text": {
+              "valueSize": 24
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            },
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 0
+          },
+          "pluginVersion": "11.6.0+security-01",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "Hostname",
+                  "text": "Hostname",
+                  "type": "string"
+                },
+                {
+                  "selector": "IP",
+                  "text": "IP",
+                  "type": "string"
+                },
+                {
+                  "selector": "Vulnerability Count",
+                  "text": "Vulnerability Count",
+                  "type": "number"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.'IP_Risk_Table'",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/networkSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Vulnerability count per host",
+          "type": "barchart"
+        }
+      ],
+      "title": "Network Security",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "id": 7,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "left",
+                "cellOptions": {
+                  "type": "auto",
+                  "wrapText": true
+                },
+                "filterable": false,
+                "inspect": false
+              },
+              "mappings": [],
+              "noValue": "0",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 3
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 9,
+            "x": 1,
+            "y": 126
+          },
+          "id": 22,
+          "options": {
+            "cellHeight": "lg",
+            "footer": {
+              "countRows": false,
+              "fields": [
+                "Total Alerts"
+              ],
+              "reducer": [
+                "sum"
+              ],
+              "show": true
+            },
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": false,
+                "displayName": "Total Alerts"
+              }
+            ]
+          },
+          "pluginVersion": "11.5.2",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "risk",
+                  "text": "Risk",
+                  "type": "string"
+                },
+                {
+                  "selector": "alert",
+                  "text": "Alert",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filterExpression": "",
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.alerts",
+              "source": "url",
+              "summarizeAlias": "Total Alerts",
+              "summarizeBy": "Risk",
+              "summarizeExpression": "count(Alert)",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/applicationSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Number of Alerts",
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "fillOpacity": 80,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 7,
+            "x": 10,
+            "y": 126
+          },
+          "id": 1,
+          "options": {
+            "barRadius": 0,
+            "barWidth": 0.64,
+            "colorByField": "name",
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [
+                "sum"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "orientation": "vertical",
+            "showValue": "auto",
+            "stacking": "none",
+            "text": {},
+            "tooltip": {
+              "hideZeros": false,
+              "maxWidth": 500,
+              "mode": "single",
+              "sort": "none"
+            },
+            "xField": "name",
+            "xTickLabelMaxLength": 20,
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 100
+          },
+          "pluginVersion": "11.5.2",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "alert",
+                  "text": "Alert",
+                  "type": "string"
+                },
+                {
+                  "selector": "confidence",
+                  "text": "Confidence",
+                  "type": "string"
+                },
+                {
+                  "selector": "description",
+                  "text": "Description",
+                  "type": "string"
+                },
+                {
+                  "selector": "method",
+                  "text": "Method",
+                  "type": "string"
+                },
+                {
+                  "selector": "risk",
+                  "text": "Risk",
+                  "type": "string"
+                },
+                {
+                  "selector": "reference",
+                  "text": "Reference",
+                  "type": "string"
+                },
+                {
+                  "selector": "solution",
+                  "text": "Solution",
+                  "type": "string"
+                },
+                {
+                  "selector": "url",
+                  "text": "Target URL",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filterExpression": "risk != 'Informational'",
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.alerts",
+              "source": "url",
+              "summarizeAlias": "Total Vulnerabilities",
+              "summarizeBy": "Risk",
+              "summarizeExpression": "count(Risk)",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/applicationSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Number of Alerts against Risk Level",
+          "type": "barchart"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": []
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 6,
+            "x": 17,
+            "y": 126
+          },
+          "id": 2,
+          "options": {
+            "displayLabels": [],
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true,
+              "sortBy": "Value",
+              "sortDesc": true,
+              "values": [
+                "value"
+              ]
+            },
+            "pieType": "pie",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "/^total_alerts$/",
+              "values": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "11.5.2",
+          "targets": [
+            {
+              "columns": [],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filterExpression": "risk != \"Informational\"",
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.alerts",
+              "source": "url",
+              "summarizeAlias": "total_alerts",
+              "summarizeBy": "risk",
+              "summarizeExpression": "count(alert)",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/applicationSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Risk Distribution of Alerts",
+          "type": "piechart"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 5
+                  },
+                  {
+                    "color": "dark-orange",
+                    "value": 15
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 25
+                  },
+                  {
+                    "color": "dark-blue",
+                    "value": 35
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Risk"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Method"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Confidence"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Alert"
+                },
+                "properties": []
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 13,
+            "w": 22,
+            "x": 1,
+            "y": 172
+          },
+          "id": 23,
+          "options": {
+            "SVGBaseFix": true,
+            "add100Percentage": true,
+            "calcsMutation": "standard",
+            "centerAlignContent": true,
+            "codeData": "{\n  \"text\": \"Random text\"\n}",
+            "css": "* {\n    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;\n}\n\n.light-container {\n    background-color: #ffffff;\n    color: #333333;\n    font-family: 'Open Sans', sans-serif;\n    padding: 1.5rem;\n    border-radius: 8px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);\n}\n\n/* Tabs */\n.tabs {\n    display: flex;\n    border-bottom: 2px solid #e9ecef;\n    margin-bottom: 1.5rem;\n    gap: 0.5rem;\n}\n\n.tab-button {\n    background: none;\n    border: none;\n    color: #6c757d;\n    padding: 0.75rem 1.25rem;\n    cursor: pointer;\n    transition: all 0.2s ease;\n    font-weight: 500;\n    position: relative;\n    border-radius: 4px 4px 0 0;\n}\n\n.tab-button:hover {\n    color: #495057;\n    background-color: #f8f9fa;\n}\n\n.tab-button.active {\n    color: #0d6efd;\n    font-weight: 600;\n}\n\n.tab-button.active::after {\n    content: '';\n    position: absolute;\n    bottom: -2px;\n    left: 0;\n    right: 0;\n    height: 2px;\n    background-color: #0d6efd;\n}\n\n.tab-content {\n    display: none;\n    animation: fadeIn 0.3s ease;\n}\n\n.tab-content.active {\n    display: block;\n}\n\n/* Accordion */\n.accordion-section {\n    margin-bottom: 1rem;\n    border: 1px solid #e9ecef;\n    border-radius: 8px;\n    overflow: hidden;\n    transition: all 0.3s ease;\n}\n\n.accordion-section:hover {\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);\n}\n\n.accordion-header {\n    padding: 1rem 1.25rem;\n    cursor: pointer;\n    background-color: #f8f9fa;\n    align-items: center;\n    transition: background-color 0.2s ease;\n}\n\n.accordion-title {\n    font-weight: 600;\n    line-height: 1.5;\n}\n\n.accordion-content {\n    display: none;\n    padding: 1.25rem;\n    background-color: #ffffff;\n    border-top: 1px solid #e9ecef;\n}\n\n.accordion-content table {\n    width: 100%;\n    border-collapse: collapse;\n    margin-top: 1rem;\n    background-color: #ffffff;\n}\n\n.accordion-content th,\n.accordion-content td {\n    border: 1px solid #e9ecef;\n    padding: 0.75rem;\n    text-align: left;\n}\n\n.accordion-content th {\n    background-color: #f8f9fa;\n    font-weight: 600;\n}\n\n.accordion-content tr:hover {\n    background-color: #f8f9fa;\n}\n\n/* Severity colors with better contrast */\n.severity-critical {\n    background-color: #b71323 !important;\n    color: #ffffff;\n}\n\n.risk-high {\n    background-color: #dc3545 !important;\n    color: #ffffff;\n}\n\n.risk-medium {\n    background-color: #fd7e14 !important;\n    color: #ffffff;\n}\n\n.risk-low {\n    background-color: #ffc107 !important;\n    color: #ffffff;\n}\n\n.risk-info {\n    background-color: #0dcaf0 !important;\n    color: #000000;\n}\n\n  /* A small helper for a \"badge\" style */\n  .risk-badge {\n    padding: 0.2rem 0.4rem;\n    border-radius: 3px;\n    font-size: 0.9rem;\n    margin-left: 0.3rem;\n  }",
+            "dynamicData": false,
+            "dynamicFieldDisplayValues": false,
+            "dynamicHtmlGraphics": false,
+            "dynamicProps": false,
+            "html": "<div id=\"myPanel\"></div>",
+            "onInit": "// 1. Create a container for everything in dark mode\nconst container = document.createElement(\"div\");\ncontainer.classList.add(\"dark-container\");\n\n/************************************************\n *  DATA EXTRACTION FROM GRAFANA (Accordion Code)\n ************************************************/\nif (!data.series?.length) {\n  container.innerHTML = \"No vulnerabilities detected.\";\n  htmlNode.getElementById(\"myPanel\").appendChild(container);\n  return;\n}\nconst series = data.series[0];\nif (!series?.fields?.length) {\n  container.innerHTML = \"No vulnerabilities detected.\";\n  htmlNode.getElementById(\"myPanel\").appendChild(container);\n  return;\n}\n\n/*\n  Adjust these field indices to match your data columns:\n  fields[0] => Alert\n  fields[1] => Confidence\n  fields[2] => Description\n  fields[3] => Method\n  fields[4] => Reference\n  fields[5] => Risk\n  fields[6] => Solution\n  fields[7] => Target URL\n  fields[8] => Param (optional)\n*/\nconst fields = series.fields;\nconst rowCount = fields[0].values.length;\nconst rowData = [];\n\nfor (let i = 0; i < rowCount; i++) {\n  rowData.push({\n    alert: fields[0].values.get(i),\n    confidence: fields[1].values.get(i),\n    description: fields[2].values.get(i),\n    method: fields[3]?.values?.get(i) || \"\",\n    param: fields[4]?.values?.get(i) || \"\",\n    reference: fields[5]?.values?.get(i) || \"\",\n    risk: fields[6].values.get(i),\n    solution: fields[7]?.values?.get(i) || \"\",\n    targetUrl: fields[8].values.get(i),\n  });\n}\n\n// Group data by 'risk' so we can show them in separate tabs\nconst groupedByRisk = {};\nrowData.forEach(item => {\n  const riskLevel = (item.risk || \"Informational\").toLowerCase();\n  if (!groupedByRisk[riskLevel]) {\n    groupedByRisk[riskLevel] = {};\n  }\n  const key = item.alert + \"-\" + item.description;\n  if (!groupedByRisk[riskLevel][key]) {\n    groupedByRisk[riskLevel][key] = { ...item, urls: [] };\n    groupedByRisk[riskLevel][key].urls.push(item.targetUrl);\n  } else {\n    groupedByRisk[riskLevel][key].urls.push(item.targetUrl);\n  }\n});\n\n// Convert each risk group to an array\nfunction convertRiskGroup(obj) {\n  return Object.keys(obj).map(k => obj[k]);\n}\nconst highArray = groupedByRisk[\"high\"] ? convertRiskGroup(groupedByRisk[\"high\"]) : [];\nconst mediumArray = groupedByRisk[\"medium\"] ? convertRiskGroup(groupedByRisk[\"medium\"]) : [];\nconst lowArray = groupedByRisk[\"low\"] ? convertRiskGroup(groupedByRisk[\"low\"]) : [];\nconst infoArray = groupedByRisk[\"informational\"] ? convertRiskGroup(groupedByRisk[\"informational\"]) : [];\n\n/************************************\n *  TABS LAYOUT\n ************************************/\nconst tabsWrapper = document.createElement(\"div\");\ntabsWrapper.classList.add(\"tabs\");\n\nconst tabNames = [\"High\", \"Medium\", \"Low\", \"Informational\"];\nconst tabIds = [\"high\", \"medium\", \"low\", \"info\"];\n\ntabNames.forEach((name, idx) => {\n  const btn = document.createElement(\"button\");\n  btn.classList.add(\"tab-button\");\n  btn.textContent = name;\n  btn.setAttribute(\"data-tab\", tabIds[idx]);\n  btn.onclick = () => setActiveTab(tabIds[idx]);\n  tabsWrapper.appendChild(btn);\n});\ncontainer.appendChild(tabsWrapper);\n\n// Create container for tab panels\ntabIds.forEach(id => {\n  const tabPanel = document.createElement(\"div\");\n  tabPanel.id = `tab-${id}`;\n  tabPanel.classList.add(\"tab-content\");\n  container.appendChild(tabPanel);\n});\n\nfunction setActiveTab(tabId) {\n  // Deactivate all tab buttons\n  const allTabButtons = container.querySelectorAll(\".tab-button\");\n  allTabButtons.forEach(btn => btn.classList.remove(\"active\"));\n  // Hide all tab content\n  const allTabContents = container.querySelectorAll(\".tab-content\");\n  allTabContents.forEach(tc => tc.classList.remove(\"active\"));\n\n  // Activate the clicked tab button\n  const activeBtn = container.querySelector(`[data-tab=\"${tabId}\"]`);\n  if (activeBtn) {\n    activeBtn.classList.add(\"active\");\n  }\n  // Show the correct tab panel\n  const activePanel = container.querySelector(`#tab-${tabId}`);\n  if (activePanel) {\n    activePanel.classList.add(\"active\");\n  }\n}\n\n// Initialize the first tab as active (fallback if \"high\" is empty)\nlet initialTab = \"high\";\nif (!highArray.length && mediumArray.length) initialTab = \"medium\";\nelse if (!highArray.length && !mediumArray.length && lowArray.length) initialTab = \"low\";\nelse if (!highArray.length && !mediumArray.length && !lowArray.length && infoArray.length) initialTab = \"info\";\nsetActiveTab(initialTab);\n\n/*****************************************\n *  ACCORDION GENERATION FOR EACH TAB\n *****************************************/\nfunction createIcon(htmlString) {\n  const template = document.createElement('template');\n  template.innerHTML = htmlString.trim();\n  return template.content.firstChild;\n}\n\n// Helper to create an accordion within a given tab panel\nfunction createAccordion(tabPanelId, dataArray, riskLevel) {\n  const tabPanel = container.querySelector(`#tab-${tabPanelId}`);\n  if (!dataArray.length) {\n    tabPanel.innerHTML = `<p>No ${tabPanelId} risk vulnerabilities found.</p>`;\n    return;\n  }\n\n  dataArray.forEach((item, idx) => {\n    const section = document.createElement(\"div\");\n    section.classList.add(\"accordion-section\");\n\n    const header = document.createElement(\"div\");\n    header.classList.add(\"accordion-header\");\n    header.onclick = () => toggleAccordion(sectionContent);\n\n    const title = document.createElement(\"span\");\n    title.classList.add(\"accordion-title\");\n    title.textContent = item.alert;\n\n    const riskSpan = document.createElement(\"span\");\n    riskSpan.classList.add(\"accordion-risk\");\n\n    // Determine badge color\n    let riskClass = \"risk-info\";\n    switch (riskLevel) {\n      case \"high\":    riskClass = \"risk-high\";    break;\n      case \"medium\":  riskClass = \"risk-medium\";  break;\n      case \"low\":     riskClass = \"risk-low\";     break;\n      default:        riskClass = \"risk-info\";\n    }\n    riskSpan.innerHTML = ` <span class=\"risk-badge ${riskClass}\">${item.risk}</span>`;\n\n    // Expand/Collapse icon\n    const expandIcon = createIcon(`\n      <svg xmlns=\"http://www.w3.org/2000/svg\" style=\"float: right;\" width=\"16\" height=\"24\" fill=\"#000\" class=\"bi bi-caret-down-fill\" viewBox=\"0 0 16 16\">\n          <path d=\"M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z\"/>\n      </svg>\n    `);\n\n    header.appendChild(title);\n    header.appendChild(riskSpan);\n    header.appendChild(expandIcon);\n\n    const sectionContent = document.createElement(\"div\");\n    sectionContent.classList.add(\"accordion-content\");\n\n    // Build the HTML inside the content\n    let contentHtml = `<p><strong>Description:</strong> ${item.description || \"N/A\"}</p>`;\n\n    // Additional fields to show between description & URLs\n    if (item.method) {\n      contentHtml += `<p><strong>Method:</strong> ${item.method}</p>`;\n    }\n    if (item.param) {\n      contentHtml += `<p><strong>Param:</strong> ${item.param}</p>`;\n    }\n\n    // Separate multiple references into individual links\n    if (item.reference) {\n      const refs = item.reference.split(/\\s+/).filter(Boolean);\n      const refLinks = refs.map(r => `<a href=\"${r}\" target=\"_blank\">${r}</a><br>`).join(\" \");\n      contentHtml += `<p><strong>Reference(s):</strong><br> ${refLinks}</p>`;\n    }\n\n    if (item.solution) {\n      contentHtml += `<p><strong>Solution:</strong> ${item.solution}</p>`;\n    }\n    if (item.confidence) {\n      contentHtml += `<p><strong>Confidence:</strong> ${item.confidence}</p>`;\n    }\n\n    // Finally, the target URLs\n    contentHtml += `\n      <p><strong>Target URLs:</strong><br>\n      <ol>${item.urls.map(url => `<li>${url}</li>`).join(\"\")}</ol></p>\n    `;\n\n    sectionContent.innerHTML = contentHtml;\n\n    // (Optional) expand the first item by default\n    // if (idx === 0) {\n    //   sectionContent.style.display = \"block\";\n    // }\n\n    section.appendChild(header);\n    section.appendChild(sectionContent);\n    tabPanel.appendChild(section);\n  });\n}\n\n// Build each accordion\ncreateAccordion(\"high\",  highArray,  \"high\");\ncreateAccordion(\"medium\",mediumArray,\"medium\");\ncreateAccordion(\"low\",   lowArray,   \"low\");\ncreateAccordion(\"info\",  infoArray,  \"info\");\n\n// Toggle function for the accordion\nfunction toggleAccordion(contentEl) {\n  const isHidden = (contentEl.style.display === \"\" || contentEl.style.display === \"none\");\n  contentEl.style.display = isHidden ? \"block\" : \"none\";\n}\n\n// Attach our container to the panel\nhtmlNode.getElementById(\"myPanel\").appendChild(container);",
+            "onInitOnResize": false,
+            "onRender": "// 1. Create a container for everything in dark mode\r\nconst container = document.createElement(\"div\");\r\ncontainer.classList.add(\"dark-container\");\r\n\r\n/************************************************\r\n *  DATA EXTRACTION FROM GRAFANA (Accordion Code)\r\n ************************************************/\r\nif (!data.series?.length) {\r\n  container.innerHTML = \"No vulnerabilities detected.\";\r\n  htmlNode.getElementById(\"myPanel\").appendChild(container);\r\n  return;\r\n}\r\nconst series = data.series[0];\r\nif (!series?.fields?.length) {\r\n  container.innerHTML = \"No vulnerabilities detected.\";\r\n  htmlNode.getElementById(\"myPanel\").appendChild(container);\r\n  return;\r\n}\r\n\r\n/*\r\n  Adjust these field indices to match your data columns:\r\n  fields[0] => Alert\r\n  fields[1] => Confidence\r\n  fields[2] => Description\r\n  fields[3] => Method\r\n  fields[4] => Reference\r\n  fields[5] => Risk\r\n  fields[6] => Solution\r\n  fields[7] => Target URL\r\n  fields[8] => Param (optional)\r\n*/\r\nconst fields = series.fields;\r\nconst rowCount = fields[0].values.length;\r\nconst rowData = [];\r\n\r\nfor (let i = 0; i < rowCount; i++) {\r\n  rowData.push({\r\n    alert: fields[0].values.get(i),\r\n    confidence: fields[1].values.get(i),\r\n    description: fields[2].values.get(i),\r\n    method: fields[3]?.values?.get(i) || \"\",\r\n    param: fields[4]?.values?.get(i) || \"\",\r\n    reference: fields[5]?.values?.get(i) || \"\",\r\n    risk: fields[6].values.get(i),\r\n    solution: fields[7]?.values?.get(i) || \"\",\r\n    targetUrl: fields[8].values.get(i),\r\n  });\r\n}\r\n\r\n// Group data by 'risk' so we can show them in separate tabs\r\nconst groupedByRisk = {};\r\nrowData.forEach(item => {\r\n  const riskLevel = (item.risk || \"Informational\").toLowerCase();\r\n  if (!groupedByRisk[riskLevel]) {\r\n    groupedByRisk[riskLevel] = {};\r\n  }\r\n  const key = item.alert + \"-\" + item.description;\r\n  if (!groupedByRisk[riskLevel][key]) {\r\n    groupedByRisk[riskLevel][key] = { ...item, urls: [] };\r\n    groupedByRisk[riskLevel][key].urls.push(item.targetUrl);\r\n  } else {\r\n    groupedByRisk[riskLevel][key].urls.push(item.targetUrl);\r\n  }\r\n});\r\n\r\n// Convert each risk group to an array\r\nfunction convertRiskGroup(obj) {\r\n  return Object.keys(obj).map(k => obj[k]);\r\n}\r\nconst highArray = groupedByRisk[\"high\"] ? convertRiskGroup(groupedByRisk[\"high\"]) : [];\r\nconst mediumArray = groupedByRisk[\"medium\"] ? convertRiskGroup(groupedByRisk[\"medium\"]) : [];\r\nconst lowArray = groupedByRisk[\"low\"] ? convertRiskGroup(groupedByRisk[\"low\"]) : [];\r\nconst infoArray = groupedByRisk[\"informational\"] ? convertRiskGroup(groupedByRisk[\"informational\"]) : [];\r\n\r\n/************************************\r\n *  TABS LAYOUT\r\n ************************************/\r\nconst tabsWrapper = document.createElement(\"div\");\r\ntabsWrapper.classList.add(\"tabs\");\r\n\r\nconst tabNames = [\"High\", \"Medium\", \"Low\", \"Informational\"];\r\nconst tabIds = [\"high\", \"medium\", \"low\", \"info\"];\r\n\r\ntabNames.forEach((name, idx) => {\r\n  const btn = document.createElement(\"button\");\r\n  btn.classList.add(\"tab-button\");\r\n  btn.textContent = name;\r\n  btn.setAttribute(\"data-tab\", tabIds[idx]);\r\n  btn.onclick = () => setActiveTab(tabIds[idx]);\r\n  tabsWrapper.appendChild(btn);\r\n});\r\ncontainer.appendChild(tabsWrapper);\r\n\r\n// Create container for tab panels\r\ntabIds.forEach(id => {\r\n  const tabPanel = document.createElement(\"div\");\r\n  tabPanel.id = `tab-${id}`;\r\n  tabPanel.classList.add(\"tab-content\");\r\n  container.appendChild(tabPanel);\r\n});\r\n\r\nfunction setActiveTab(tabId) {\r\n  // Deactivate all tab buttons\r\n  const allTabButtons = container.querySelectorAll(\".tab-button\");\r\n  allTabButtons.forEach(btn => btn.classList.remove(\"active\"));\r\n  // Hide all tab content\r\n  const allTabContents = container.querySelectorAll(\".tab-content\");\r\n  allTabContents.forEach(tc => tc.classList.remove(\"active\"));\r\n\r\n  // Activate the clicked tab button\r\n  const activeBtn = container.querySelector(`[data-tab=\"${tabId}\"]`);\r\n  if (activeBtn) {\r\n    activeBtn.classList.add(\"active\");\r\n  }\r\n  // Show the correct tab panel\r\n  const activePanel = container.querySelector(`#tab-${tabId}`);\r\n  if (activePanel) {\r\n    activePanel.classList.add(\"active\");\r\n  }\r\n}\r\n\r\n// Initialize the first tab as active (fallback if \"high\" is empty)\r\nlet initialTab = \"high\";\r\nif (!highArray.length && mediumArray.length) initialTab = \"medium\";\r\nelse if (!highArray.length && !mediumArray.length && lowArray.length) initialTab = \"low\";\r\nelse if (!highArray.length && !mediumArray.length && !lowArray.length && infoArray.length) initialTab = \"info\";\r\nsetActiveTab(initialTab);\r\n\r\n/*****************************************\r\n *  ACCORDION GENERATION FOR EACH TAB\r\n *****************************************/\r\nfunction createIcon(htmlString) {\r\n  const template = document.createElement('template');\r\n  template.innerHTML = htmlString.trim();\r\n  return template.content.firstChild;\r\n}\r\n\r\n// Helper to create an accordion within a given tab panel\r\nfunction createAccordion(tabPanelId, dataArray, riskLevel) {\r\n  const tabPanel = container.querySelector(`#tab-${tabPanelId}`);\r\n  if (!dataArray.length) {\r\n    tabPanel.innerHTML = `<p>No ${tabPanelId} risk vulnerabilities found.</p>`;\r\n    return;\r\n  }\r\n\r\n  dataArray.forEach((item, idx) => {\r\n    const section = document.createElement(\"div\");\r\n    section.classList.add(\"accordion-section\");\r\n\r\n    const header = document.createElement(\"div\");\r\n    header.classList.add(\"accordion-header\");\r\n    header.onclick = () => toggleAccordion(sectionContent);\r\n\r\n    const title = document.createElement(\"span\");\r\n    title.classList.add(\"accordion-title\");\r\n    title.textContent = item.alert;\r\n\r\n    const riskSpan = document.createElement(\"span\");\r\n    riskSpan.classList.add(\"accordion-risk\");\r\n\r\n    // Determine badge color\r\n    let riskClass = \"risk-info\";\r\n    switch (riskLevel) {\r\n      case \"high\":    riskClass = \"risk-high\";    break;\r\n      case \"medium\":  riskClass = \"risk-medium\";  break;\r\n      case \"low\":     riskClass = \"risk-low\";     break;\r\n      default:        riskClass = \"risk-info\";\r\n    }\r\n    riskSpan.innerHTML = ` <span class=\"risk-badge ${riskClass}\">${item.risk}</span>`;\r\n\r\n    // Expand/Collapse icon\r\n    const expandIcon = createIcon(`\r\n      <svg xmlns=\"http://www.w3.org/2000/svg\" style=\"float: right;\" width=\"16\" height=\"24\" fill=\"#000\" class=\"bi bi-caret-down-fill\" viewBox=\"0 0 16 16\">\r\n          <path d=\"M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z\"/>\r\n      </svg>\r\n    `);\r\n\r\n    header.appendChild(title);\r\n    header.appendChild(riskSpan);\r\n    header.appendChild(expandIcon);\r\n\r\n    const sectionContent = document.createElement(\"div\");\r\n    sectionContent.classList.add(\"accordion-content\");\r\n\r\n    // Build the HTML inside the content\r\n    let contentHtml = `<p><strong>Description:</strong> ${item.description || \"N/A\"}</p>`;\r\n\r\n    // Additional fields to show between description & URLs\r\n    if (item.method) {\r\n      contentHtml += `<p><strong>Method:</strong> ${item.method}</p>`;\r\n    }\r\n    if (item.param) {\r\n      contentHtml += `<p><strong>Param:</strong> ${item.param}</p>`;\r\n    }\r\n\r\n    // Separate multiple references into individual links\r\n    if (item.reference) {\r\n      const refs = item.reference.split(/\\s+/).filter(Boolean);\r\n      const refLinks = refs.map(r => `<a href=\"${r}\" target=\"_blank\">${r}</a><br>`).join(\" \");\r\n      contentHtml += `<p><strong>Reference(s):</strong><br> ${refLinks}</p>`;\r\n    }\r\n\r\n    if (item.solution) {\r\n      contentHtml += `<p><strong>Solution:</strong> ${item.solution}</p>`;\r\n    }\r\n    if (item.confidence) {\r\n      contentHtml += `<p><strong>Confidence:</strong> ${item.confidence}</p>`;\r\n    }\r\n\r\n    // Finally, the target URLs\r\n    contentHtml += `\r\n      <p><strong>Target URLs:</strong><br>\r\n      <ol>${item.urls.map(url => `<li>${url}</li>`).join(\"\")}</ol></p>\r\n    `;\r\n\r\n    sectionContent.innerHTML = contentHtml;\r\n\r\n    // (Optional) expand the first item by default\r\n    // if (idx === 0) {\r\n    //   sectionContent.style.display = \"block\";\r\n    // }\r\n\r\n    section.appendChild(header);\r\n    section.appendChild(sectionContent);\r\n    tabPanel.appendChild(section);\r\n  });\r\n}\r\n\r\n// Build each accordion\r\ncreateAccordion(\"high\",  highArray,  \"high\");\r\ncreateAccordion(\"medium\",mediumArray,\"medium\");\r\ncreateAccordion(\"low\",   lowArray,   \"low\");\r\ncreateAccordion(\"info\",  infoArray,  \"info\");\r\n\r\n// Toggle function for the accordion\r\nfunction toggleAccordion(contentEl) {\r\n  const isHidden = (contentEl.style.display === \"\" || contentEl.style.display === \"none\");\r\n  contentEl.style.display = isHidden ? \"block\" : \"none\";\r\n}\r\n",
+            "overflow": "auto",
+            "panelupdateOnMount": true,
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull",
+                "last",
+                "firstNotNull",
+                "first",
+                "min",
+                "max",
+                "mean",
+                "median",
+                "sum",
+                "count",
+                "range",
+                "delta",
+                "step",
+                "diff",
+                "logmin",
+                "allIsZero",
+                "allIsNull",
+                "diffperc"
+              ]
+            },
+            "renderOnMount": false,
+            "rootCSS": "",
+            "useGrafanaScrollbar": true
+          },
+          "pluginVersion": "2.1.1",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "url",
+                  "text": "Target URL",
+                  "type": "string"
+                },
+                {
+                  "selector": "method",
+                  "text": "Method",
+                  "type": "string"
+                },
+                {
+                  "selector": "alert",
+                  "text": "Alert",
+                  "type": "string"
+                },
+                {
+                  "selector": "description",
+                  "text": "Description",
+                  "type": "string"
+                },
+                {
+                  "selector": "risk",
+                  "text": "Risk",
+                  "type": "string"
+                },
+                {
+                  "selector": "confidence",
+                  "text": "Confidence",
+                  "type": "string"
+                },
+                {
+                  "selector": "solution",
+                  "text": "Solution",
+                  "type": "string"
+                },
+                {
+                  "selector": "reference",
+                  "text": "Reference",
+                  "type": "string"
+                },
+                {
+                  "selector": "param",
+                  "text": "Param",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filterExpression": "",
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.alerts",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/applicationSecurity",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Application Vulnerabilities",
+          "type": "gapit-htmlgraphics-panel"
+        }
+      ],
+      "title": "Application Security",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 8,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 50
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 14,
+            "w": 13,
+            "x": 1,
+            "y": 127
+          },
+          "id": 11,
+          "options": {
+            "basemap": {
+              "config": {
+                "server": "streets",
+                "showLabels": false,
+                "theme": "auto"
+              },
+              "name": "Layer 0",
+              "opacity": 1,
+              "tooltip": true,
+              "type": "carto"
+            },
+            "controls": {
+              "mouseWheelZoom": true,
+              "showAttribution": false,
+              "showDebug": false,
+              "showMeasure": false,
+              "showScale": false,
+              "showZoom": true
+            },
+            "layers": [
+              {
+                "config": {
+                  "showLegend": false,
+                  "style": {
+                    "color": {
+                      "field": "Total Reports",
+                      "fixed": "dark-green"
+                    },
+                    "opacity": 0.5,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "field": "Total Reports",
+                      "fixed": 5,
+                      "max": 40,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "text": {
+                      "field": "Reporter Country Code",
+                      "fixed": "",
+                      "mode": "fixed"
+                    },
+                    "textConfig": {
+                      "fontSize": 12,
+                      "offsetY": 0,
+                      "textAlign": "center",
+                      "textBaseline": "middle"
+                    }
+                  }
+                },
+                "filterData": {
+                  "id": "byRefId",
+                  "options": "A"
+                },
+                "location": {
+                  "lookup": "Reporter Country Code",
+                  "mode": "auto"
+                },
+                "name": "Reports",
+                "opacity": 1,
+                "tooltip": true,
+                "type": "markers"
+              }
+            ],
+            "tooltip": {
+              "mode": "none"
+            },
+            "view": {
+              "allLayers": true,
+              "id": "coords",
+              "lat": 26.930604,
+              "lon": 7.29946,
+              "zoom": 2.01
+            }
+          },
+          "pluginVersion": "11.6.0",
+          "targets": [
+            {
+              "columns": [],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.AbuseIPDB.DetailedReports",
+              "source": "url",
+              "summarizeAlias": "Total Reports",
+              "summarizeBy": "ReporterCountryCode",
+              "summarizeExpression": "count(ReportedAt)",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Total Reports from Different Countries",
+          "transformations": [
+            {
+              "id": "spatial",
+              "options": {
+                "action": "prepare",
+                "source": {
+                  "gazetteer": "public/gazetteer/countries.json",
+                  "lookup": "ReporterCountryCode",
+                  "mode": "lookup"
+                }
+              }
+            }
+          ],
+          "type": "geomap"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": []
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 9,
+            "x": 14,
+            "y": 127
+          },
+          "id": 13,
+          "options": {
+            "displayLabels": [
+              "value"
+            ],
+            "legend": {
+              "displayMode": "list",
+              "placement": "right",
+              "showLegend": true,
+              "values": []
+            },
+            "pieType": "donut",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "asc"
+            }
+          },
+          "pluginVersion": "11.6.0",
+          "targets": [
+            {
+              "columns": [],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.VirusTotal",
+              "source": "url",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "VirusTotal Votes ",
+          "type": "piechart"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisGridShow": true,
+                "axisLabel": "",
+                "axisPlacement": "left",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 8,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 3,
+                "pointSize": 11,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "displayName": "Number of Reports",
+              "fieldMinMax": false,
+              "mappings": [
+                {
+                  "options": {
+                    "1": {
+                      "index": 0,
+                      "text": "January"
+                    },
+                    "2": {
+                      "index": 1,
+                      "text": "February"
+                    },
+                    "3": {
+                      "index": 2,
+                      "text": "March"
+                    },
+                    "4": {
+                      "index": 3,
+                      "text": "April"
+                    },
+                    "5": {
+                      "index": 4,
+                      "text": "May"
+                    },
+                    "6": {
+                      "index": 5,
+                      "text": "June"
+                    },
+                    "7": {
+                      "index": 6,
+                      "text": "July"
+                    },
+                    "8": {
+                      "index": 7,
+                      "text": "August"
+                    },
+                    "9": {
+                      "index": 8,
+                      "text": "September"
+                    },
+                    "10": {
+                      "index": 9,
+                      "text": "October"
+                    },
+                    "11": {
+                      "index": 10,
+                      "text": "November"
+                    },
+                    "12": {
+                      "index": 11
+                    }
+                  },
+                  "type": "value"
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 100
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 9,
+            "x": 14,
+            "y": 134
+          },
+          "id": 19,
+          "options": {
+            "legend": {
+              "calcs": [
+                "sum"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            },
+            "xField": "Month"
+          },
+          "pluginVersion": "11.6.0",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "key",
+                  "text": "Month",
+                  "type": "number"
+                },
+                {
+                  "selector": "value",
+                  "text": "Number of Reports",
+                  "type": "number"
+                }
+              ],
+              "computed_columns": [],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.LineChart",
+              "source": "url",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Last 12 Month Reports",
+          "type": "trend"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "fieldMinMax": false,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 40
+                  },
+                  {
+                    "color": "orange",
+                    "value": 70
+                  },
+                  {
+                    "color": "semi-dark-red",
+                    "value": 100
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 22,
+            "x": 1,
+            "y": 141
+          },
+          "id": 14,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "text": {},
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.6.0",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "bad_web_bot",
+                  "text": "Bad Web Bot",
+                  "type": "number"
+                },
+                {
+                  "selector": "brute_force",
+                  "text": "Brute Force",
+                  "type": "number"
+                },
+                {
+                  "selector": "ddos_attack",
+                  "text": "DDoS Attack",
+                  "type": "number"
+                },
+                {
+                  "selector": "email_spam",
+                  "text": "Email Spam",
+                  "type": "number"
+                },
+                {
+                  "selector": "ftp_bruteforce",
+                  "text": "FTP Brute Force",
+                  "type": "number"
+                },
+                {
+                  "selector": "hacking",
+                  "text": "Hacking",
+                  "type": "number"
+                },
+                {
+                  "selector": "port_scan",
+                  "text": "Port Scan",
+                  "type": "number"
+                },
+                {
+                  "selector": "spoofing",
+                  "text": "Spoofing",
+                  "type": "number"
+                },
+                {
+                  "selector": "ssh",
+                  "text": "SSH",
+                  "type": "number"
+                },
+                {
+                  "selector": "web_app_attack",
+                  "text": "Web App Attack",
+                  "type": "number"
+                },
+                {
+                  "selector": "web_spam",
+                  "text": "Web Spam",
+                  "type": "number"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.StatData",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Last 12 months Reports",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "left",
+                "cellOptions": {
+                  "type": "auto",
+                  "wrapText": true
+                },
+                "filterable": true,
+                "inspect": false
+              },
+              "fieldMinMax": false,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 14,
+            "w": 22,
+            "x": 1,
+            "y": 150
+          },
+          "id": 15,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "enablePagination": true,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.5.2",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "ReportedAt",
+                  "text": "Reported At",
+                  "type": "string"
+                },
+                {
+                  "selector": "ReporterCountryName",
+                  "text": "Reporter Country Name",
+                  "type": "string"
+                },
+                {
+                  "selector": "Comment",
+                  "text": "Comment",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data.AbuseIPDB.DetailedReports",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/ipReputation",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "Last 12 months Reports",
+          "transformations": [
+            {
+              "id": "convertFieldType",
+              "options": {
+                "conversions": [
+                  {
+                    "dateFormat": "",
+                    "destinationType": "time",
+                    "targetField": "Reported At"
+                  }
+                ],
+                "fields": {}
+              }
+            }
+          ],
+          "transparent": true,
+          "type": "table"
+        }
+      ],
+      "title": "IP Reputation",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "id": 9,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "mappings": [
+                {
+                  "options": {
+                    "undefined": {
+                      "index": 0,
+                      "text": "N/A"
+                    }
+                  },
+                  "type": "value"
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 22,
+            "x": 1,
+            "y": 165
+          },
+          "id": 18,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.5.2",
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "Dns_Records",
+                  "text": "DNS_Records",
+                  "type": "string"
+                }
+              ],
+              "computed_columns": [],
+              "data": "",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
+              },
+              "filters": [],
+              "format": "table",
+              "global_query_id": "",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "$.data",
+              "source": "url",
+              "summarizeAlias": "",
+              "summarizeBy": "",
+              "summarizeExpression": "",
+              "type": "json",
+              "url": "http://172.17.170.194:8000/api/v1/scans/getScan/$scanId/dnsHealth",
+              "url_options": {
+                "data": "",
+                "headers": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer $bearerToken"
+                  }
+                ],
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "DNS Risk Factor",
+          "transformations": [
+            {
+              "id": "extractFields",
+              "options": {
+                "delimiter": ",",
+                "format": "json",
+                "jsonPaths": [
+                  {
+                    "path": ""
+                  }
+                ],
+                "keepTime": false,
+                "replace": true,
+                "source": "DNS_Records"
+              }
+            },
+            {
+              "id": "transpose",
+              "options": {
+                "firstFieldName": "",
+                "restFieldsName": "T"
+              }
+            },
+            {
+              "id": "extractFields",
+              "options": {
+                "delimiter": ",",
+                "format": "kvp",
+                "jsonPaths": [],
+                "keepTime": false,
+                "replace": false,
+                "source": "T 1"
+              }
+            },
+            {
+              "id": "filterFieldsByName",
+              "options": {
+                "include": {
+                  "names": [
+                    "Field",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "filterByValue",
+              "options": {
+                "filters": [
+                  {
+                    "config": {
+                      "id": "isNull",
+                      "options": {}
+                    },
+                    "fieldName": "0"
+                  }
+                ],
+                "match": "any",
+                "type": "exclude"
+              }
+            },
+            {
+              "id": "transpose",
+              "options": {
+                "firstFieldName": "Record Type",
+                "restFieldsName": "Type:"
+              }
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "title": "DNS Health",
+      "type": "row"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw"
+        },
+        "hide": 2,
+        "name": "bearerToken",
+        "options": [
+          {
+            "selected": true,
+            "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw"
+          }
+        ],
+        "query": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
+        "type": "textbox"
+      },
+      {
+        "current": {
+          "text": "67d743c9505f1c36d473bfa3",
+          "value": "67d743c9505f1c36d473bfa3"
+        },
+        "hide": 2,
+        "name": "scanId",
+        "options": [
+          {
+            "selected": true,
+            "text": "67d743c9505f1c36d473bfa3",
+            "value": "67d743c9505f1c36d473bfa3"
+          }
+        ],
+        "query": "67d743c9505f1c36d473bfa3",
+        "type": "textbox"
+      },
+      {
+        "current": {
+          "text": "Endpoint Security",
+          "value": "Endpoint Security"
+        },
+        "hide": 2,
+        "name": "category",
+        "options": [
+          {
+            "selected": true,
+            "text": "Endpoint Security",
+            "value": "Endpoint Security"
+          },
+          {
+            "selected": false,
+            "text": "Network Security",
+            "value": "Network Security"
+          },
+          {
+            "selected": false,
+            "text": "Application Security",
+            "value": "Application Security"
+          },
+          {
+            "selected": false,
+            "text": "IP Reputation",
+            "value": "IP Reputation"
+          },
+          {
+            "selected": false,
+            "text": "DNS Health",
+            "value": "DNS Health"
+          }
+        ],
+        "query": "Endpoint Security, Network Security, Application Security, IP Reputation, DNS Health",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "New dashboard 2",
+  "uid": "aeer5uzx6bvuoc",
+  "version": 7,
+  "weekStart": ""
+}

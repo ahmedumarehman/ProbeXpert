@@ -1,0 +1,53 @@
+/* Dashboard Layout Styles */
+.collapsed-nav {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapsed-nav .nav-title { display: none; }
+
+/* Sidebar Header */
+.sidebar-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.sidebar-header button {
+    padding: 0.5rem;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+    color: var(--color-text-secondary);
+}
+
+.sidebar-header button:hover { transform: scale(1.1); color: var(--color-primary); }
+
+/* Navigation Items */
+.nav-item {
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+}
+
+.nav-item:hover { background-color: rgba(6, 182, 212, 0.08); color: var(--color-text); }
+.nav-item.active { background-color: rgba(6, 182, 212, 0.15); color: var(--color-primary); }
+
+.nav-title { margin-left: 0.5rem; white-space: nowrap; }
+
+.nav-icon {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+[data-collapsed="true"] .nav-title { display: none; }
+[data-collapsed="true"] .nav-item { padding: 0.5rem; justify-content: center; }
+
+@media (max-width: 768px) {
+    .nav-title { display: none; }
+    .nav-item { padding: 0.5rem; justify-content: center; }
+}

@@ -1,0 +1,19 @@
+.circular-progress {
+    display: block;
+    margin: auto;
+    transform: rotate(-90deg);
+}
+
+.circular-progress circle {
+    transition: stroke-dashoffset 0.35s;
+    transform-origin: 50% 50%;
+    stroke-linecap: round;
+}
+
+.circular-progress text {
+    transform: rotate(90deg);
+    transform-origin: center;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    fill: var(--color-text);
+}
