@@ -1,12 +1,12 @@
 import React from 'react';
-import './ScanStatistics.css'; // Optional: external CSS file for custom styling
+import './ScanStatistics.css';
 
 const ScanStatistics = ({ totalIPsScanned, totalVulnerabilities, latestScanDate }) => {
     return (
-        <>
+        <div className="scan-statistics-wrap">
             <div className="scan-statistics">
                 <div className="stat-card green">
-                    <h4>Total IP Scanned</h4>
+                    <h4>Total IPs Scanned</h4>
                     <p>{totalIPsScanned}</p>
                 </div>
                 <div className="stat-card red">
@@ -14,12 +14,11 @@ const ScanStatistics = ({ totalIPsScanned, totalVulnerabilities, latestScanDate 
                     <p>{totalVulnerabilities}</p>
                 </div>
             </div>
-            <div>
-                <p className="scan-footer text-right mt-4">
-                    Latest scan on {latestScanDate}
-                </p>
+            <div className="scan-footer-wrap mt-3">
+                <span className="scan-footer-label">Latest scan</span>
+                <strong className="scan-footer-value">{latestScanDate}</strong>
             </div>
-        </>
+        </div>
     );
 };
 

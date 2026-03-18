@@ -2,10 +2,11 @@
     display: block;
     margin: auto;
     transform: rotate(-90deg);
+    filter: drop-shadow(0 3px 8px rgba(6,182,212,0.15));
 }
 
 .circular-progress circle {
-    transition: stroke-dashoffset 0.35s;
+    transition: stroke-dashoffset 0.55s ease;
     transform-origin: 50% 50%;
     stroke-linecap: round;
 }
@@ -16,4 +17,8 @@
     font-weight: 900;
     font-family: 'Inter', sans-serif;
     fill: var(--color-text);
+}
+
+.progress-text {
+    letter-spacing: -0.01em;
 }

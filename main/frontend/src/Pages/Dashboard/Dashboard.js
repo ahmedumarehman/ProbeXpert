@@ -121,7 +121,6 @@ function Dashboard() {
             title: 'Results',
             icon: <ResultsIcon />,
             children: [
-                { segment: 'overview', title: 'Overview' },
                 { segment: 'report', title: 'Report' }
             ],
         },
@@ -168,9 +167,7 @@ function Dashboard() {
             segment: 'px-admin/results',
             title: 'Results',
             icon: <ResultsIcon />,
-            children: [
-                { segment: 'overview', title: 'Overview' }
-            ],
+            children: [],
         },
     ];
 
@@ -223,6 +220,7 @@ function Dashboard() {
                     <Route path="/companies/all-companies" element={<Companies />} />
                     <Route path="/scans/new-scan" element={<NewScan />} />
                     <Route path="/scans/scan-history" element={<ScanHistory />} />
+                    <Route path="/results" element={<ResultOverview />} />
                     <Route path="/results/overview" element={<ResultOverview />} />
                     <Route path="/results/:scanId" element={<ResultOverview />} />
                     <Route path="/plugins/add-plugin" element={<AddPlugin />} />

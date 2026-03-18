@@ -1,0 +1,34 @@
+[
+    {
+        "Domain": "fbr.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "103.125.60.60"
+            ],
+            "AAAA": [],
+            "MX": [
+                "mx01.pral.com.pk. 2",
+                "mx02.fbr.gov.pk. 5"
+            ],
+            "NS": [
+                "a7.uberns.com.",
+                "b7.uberns.com.",
+                "a7.uberns.net.",
+                "ns1.fbrmail.com."
+            ],
+            "TXT": [
+                "\"MS=C242707E7020FCBA5327353A4639E8F9FD590901\"",
+                "\"google-site-verification=iU3U-ENl8hFZ5lLx3MoJoUGO5QhNvJFB99HFuwZepMc\"",
+                "\"v=spf1 mx a:fbrmail.com a:mailx.fbrmail.com a:fbrdns.com -all\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "a7.uberns.com. webmaster.fbr.gov.pk. 2601260000 1200 600 1209600 60"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 3.1,
+        "Health_Status": "Good"
+    }
+]

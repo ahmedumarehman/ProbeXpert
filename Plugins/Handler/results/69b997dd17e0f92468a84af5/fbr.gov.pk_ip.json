@@ -1,0 +1,35 @@
+[
+    {
+        "Domain": "fbr.gov.pk",
+        "IP": "103.125.60.60",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "103.125.60.60",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Government",
+            "ISP": "Federal Board of Revenue",
+            "Domain": "fbr.gov.pk",
+            "Hostnames": [
+                "fbr.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": "2024-02-24T06:42:29+00:00",
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

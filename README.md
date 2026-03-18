@@ -1,27 +1,44 @@
 # ProbXpert
 
-ProbXpert is a modular cybersecurity scanning platform for discovering and assessing security risks across domains, hosts, IP/DNS infrastructure, and web applications.
+ProbXpert is a modular cybersecurity scanning platform for discovering and assessing risks across domains, infrastructure, IP/DNS, and web applications.
 
 It combines:
 
 - a React frontend dashboard
-- an Express/MongoDB backend API
-- a Python `Handler` orchestration service
+- a Node.js / Express backend API
+- a Python Handler orchestration service
 - multiple plugin services for different scan types
-- optional Grafana dashboards for result visualization
+- optional Grafana dashboards
 
-## What the project does
+---
 
-ProbXpert allows a user to:
+## Current project status
 
-- register and log in
-- add target companies or domains
-- launch scans from the dashboard
-- aggregate results from multiple scanners
-- view scan progress and final reports
-- visualize results in charts and dashboards
+This repository has been partially stabilized for local development on Windows.
 
-## High-level architecture
+### Completed in this setup
+
+- frontend, backend, handler, and plugin flow reviewed
+- MongoDB connection setup documented and adapted for local/Atlas use
+- startup automation added with PowerShell scripts
+- scan flow hardened to reduce repeated 500 errors
+- stuck scans cleanup workflow used
+- 24-hour scan cooldown removed / made configurable
+- Results page changed from broken Grafana dependency to native frontend rendering
+- Results UI improved for readability on dark theme
+- latest-scan navigation issues fixed so Results opens a valid scan
+
+### Still not fully completed
+
+- Grafana is not fully integrated into the startup flow
+- OpenVAS remains heavy and may not be practical on all machines
+- some services may still fail to auto-start depending on local Python/Node environment
+- production deployment, security hardening, and full QA are not done yet
+- README files inside subfolders were not comprehensively rewritten
+
+---
+
+## Architecture
 
 ```text
 Frontend (React, :3000)
@@ -30,28 +47,33 @@ Frontend (React, :3000)
 Backend API (Node/Express, :8000)
         |
         v
-Handler (FastAPI, :8001)
+Handler (Python/FastAPI, :8001)
    |        |         |         |
    v        v         v         v
 SubDomains OpenVAS   IP&DNS   Application/ZAP
  :8002      :8003     :8004      :8005
 ```
 
-### Service responsibilities
+### Responsibilities
 
-- **Frontend**: user interface and dashboard
-- **Backend**: authentication, targets, scans, results storage, APIs
-- **Handler**: orchestrates plugins and posts aggregated results back to backend
+- **Frontend**: dashboard, scan launch, result display
+- **Backend**: auth, targets, scan persistence, APIs, result aggregation
+- **Handler**: orchestrates plugins and reports scan progress/results
 - **SubDomains plugin**: subdomain discovery
-- **OpenVAS plugin**: network and host vulnerability scanning
+- **OpenVAS plugin**: network and vulnerability scanning
 - **IP&DNS plugin**: DNS health and IP reputation checks
-- **Application plugin**: web application scanning using ZAP
-- **Grafana**: optional result dashboards
+- **Application plugin**: application scanning using ZAP
+- **Grafana**: optional dashboards, not required for current result viewing
+
+---
 
 ## Repository structure
 
 ```text
 ProbXpert/
+├── README.md
+├── start-all.ps1
+├── stop-all.ps1
 ├── main/
 │   ├── backend/
 │   └── frontend/
@@ -59,9 +81,12 @@ ProbXpert/
     ├── Handler/
     ├── SubDomains/
     ├── OpenVas/
+    ├── OpenVas_FP/
     ├── IP&DNS/
     └── Application/
 ```
+
+---
 
 ## Default ports
 
@@ -75,109 +100,169 @@ ProbXpert/
 | IP & DNS | 8004 |
 | Application | 8005 |
 | Grafana | 3030 |
+| MongoDB | 27017 |
+
+---
 
 ## Prerequisites
 
 ### Required
 
-- **Node.js** and **npm**
-- **Python 3** and **pip**
-- **MongoDB** running locally or remotely
-- **Docker Desktop** for containerized plugins
+- Node.js and npm
+- Python 3 and pip
+- Docker Desktop
+- MongoDB Atlas or local MongoDB
 
 ### Recommended
 
-- **WSL2** for Docker-heavy scanning services
-- at least **8 GB RAM** if you want to run OpenVAS
+- WSL2 enabled for Docker-heavy containers
+- at least 8 GB RAM
+- more RAM if using OpenVAS
+
+---
 
 ## Environment configuration
 
-### Frontend
+## Frontend
 
-The frontend already uses:
+File:
 
-- `main/frontend/.env`
+- [main/frontend/.env](main/frontend/.env)
 
-Expected values:
+Typical values:
 
 ```env
 REACT_APP_API_BASE=http://localhost:8000
 REACT_APP_GRAFANA_BASE=http://localhost:3030
 ```
 
-### Handler
+> Note: Grafana is no longer required for the current Results page.
 
-The handler uses:
+## Backend
 
-- `Plugins/Handler/.env`
+File:
+
+- [main/backend/.env](main/backend/.env)
+
+Example values:
+
+```env
+NODE_ENV=development
+DATABASE=mongodb://127.0.0.1:27017/probxpert
+
+# OR Atlas
+# DATABASE=mongodb+srv://<username>:<password>@cluster.mongodb.net/probxpert?retryWrites=true&w=majority
+
+DATABASE_PASSWORD=
+JWT_SECRET=replace_with_a_secure_secret
+JWT_EXPIRES_IN=7d
+JWT_COOKIE_EXPIRES_IN=7
+CAPTCHA_KEY=
+
+# Optional email settings
+EMAIL_FROM=no-reply@example.com
+EMAIL_USERNAME=
+EMAIL_PASSWORD=
+SMTP_HOST=
+SMTP_PORT=587
+
+# Optional scan behavior
+SCAN_COOLDOWN_HOURS=0
+```
+
+## Handler
+
+File:
+
+- [Plugins/Handler/.env](Plugins/Handler/.env)
 
 Typical values:
 
 ```env
 DEBUG_CHK=0
-REMOTE_API_KEY="your-key"
-BASE_IP="127.0.0.1"
-REMOTE_IP="127.0.0.1"
+REMOTE_API_KEY=your-key
+BASE_IP=127.0.0.1
+REMOTE_IP=127.0.0.1
 ```
 
-- `BASE_IP` is used by Handler to reach plugin services
-- `REMOTE_IP` is used by Handler to post results back to backend
+Meaning:
 
-### Backend
+- `BASE_IP`: how Handler reaches plugin containers
+- `REMOTE_IP`: how Handler reaches backend APIs
 
-Create a `.env` file in `main/backend/` with the values required by the codebase.
-
-Minimum variables inferred from the backend:
-
-```env
-NODE_ENV=development
-DATABASE=mongodb+srv://<username>:<password>@cluster.mongodb.net/probxpert?retryWrites=true&w=majority
-DATABASE_PASSWORD=your_mongodb_password
-JWT_SECRET=replace_with_a_secure_secret
-JWT_EXPIRES_IN=7d
-JWT_COOKIE_EXPIRES_IN=7
-CAPTCHA_KEY=your_recaptcha_secret_if_used
-
-# Optional email settings
-EMAIL_FROM=no-reply@example.com
-EMAIL_USERNAME=your_smtp_user
-EMAIL_PASSWORD=your_smtp_password
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-```
+---
 
 ## Install dependencies
 
-### Frontend
+## Frontend
 
 ```powershell
 cd main/frontend
 npm install
 ```
 
-### Backend
+## Backend
 
 ```powershell
 cd main/backend
 npm install
 ```
 
-### Handler
+## Handler
 
 ```powershell
 cd Plugins/Handler
 pip install -r requirements.txt
 ```
 
+---
+
 ## How to run the project
 
-Start services in this order.
+## Recommended: use the startup script
 
-### 1) Start MongoDB
+From the project root:
 
-Make sure MongoDB is running and matches the backend `DATABASE` connection string.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-all.ps1
+```
 
-### 2) Start plugin containers
+This script:
+
+- starts or creates Docker containers for SubDomains, IP&DNS, Application, OpenVAS, and MongoDB
+- opens separate PowerShell windows for Handler, Backend, and Frontend
+
+Expected URLs:
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8000
+- Handler docs: http://localhost:8001/docs
+
+## Stop everything
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\stop-all.ps1
+```
+
+This stops:
+
+- frontend / backend / handler listener processes
+- plugin and MongoDB containers started by name
+
+---
+
+## Manual startup order
+
+If the script does not work correctly on your machine, use this order.
+
+### 1. Start MongoDB
+
+Either:
+
+- local MongoDB on port `27017`, or
+- MongoDB Atlas using the backend `.env`
+
+### 2. Start plugin containers
 
 #### SubDomains
 
@@ -205,200 +290,159 @@ docker run -d -p 8005:8005 --name probxpert-application probxpert-application
 
 #### OpenVAS
 
-OpenVAS is the heaviest plugin and may require Linux/WSL2 support.
-
 ```powershell
 cd Plugins/OpenVas
 docker build -t probxpert-openvas .
-docker run -d -p 8003:8003 --name probxpert-openvas probxpert-openvas
+docker run -dt --privileged -p 8003:8003 --name probxpert-openvas probxpert-openvas /bin/bash -c "./start_openvas.sh"
 ```
 
-> If OpenVAS is too heavy for your machine, run the rest of the platform first and treat OpenVAS as optional during local development.
+> OpenVAS is optional for local development and may be very slow.
 
-### 3) Start Handler
+### 3. Start Handler
 
 ```powershell
 cd Plugins/Handler
 python run.py
 ```
 
-Expected port: `8001`
-
-### 4) Start backend
+### 4. Start backend
 
 ```powershell
 cd main/backend
 npm start
 ```
 
-Expected port: `8000`
-
-### 5) Start frontend
+### 5. Start frontend
 
 ```powershell
 cd main/frontend
 npm start
 ```
 
-Expected port: `3000`
+---
 
-Then open:
+## Health checks
 
-- `http://localhost:3000`
+After startup, these should respond:
 
-## Quick run summary
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8000
+- Handler: http://localhost:8001/docs
+- SubDomains: http://localhost:8002
+- IP&DNS: http://localhost:8004
+- Application: http://localhost:8005
 
-If everything is configured correctly, the normal startup order is:
+---
 
-```text
-MongoDB
--> SubDomains
--> IP&DNS
--> Application
--> OpenVAS (optional/heavy)
--> Handler
--> Backend
--> Frontend
-```
+## Main changes made in this setup
 
-## Development notes
+## Backend and scan flow
 
-### Backend compatibility note
+- improved resilience around scan progress and scan result handling
+- cleaned up behavior around stuck scans
+- removed the 24-hour scan block by making cooldown configurable
+- ensured frontend can route to an actual latest scan result
 
-This repository was updated to run with newer Node.js versions by adding a compatibility fix for `SlowBuffer` in the backend startup path.
+## Results page
 
-### Hardcoded host cleanup
+- removed hard dependency on Grafana for basic results viewing
+- replaced the broken embedded dashboard flow with a native results view
+- added summary cards for progress, risk, DNS, IP, subdomains, and alerts
+- improved dark theme readability for tables and cards
+- corrected some visible presentation issues such as status rendering and typography
 
-The project was updated to use `localhost` for local development instead of a machine-specific IP.
+## Local development workflow
 
-## Basic health checks
+- added [start-all.ps1](start-all.ps1)
+- added [stop-all.ps1](stop-all.ps1)
+- documented local ports and startup order
 
-After startup, these endpoints should respond:
+---
 
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:8000`
-- Handler: `http://localhost:8001/docs`
-- SubDomains: `http://localhost:8002/docs` or plugin endpoint
-- IP&DNS: `http://localhost:8004/docs` or plugin endpoint
-- Application: `http://localhost:8005/docs` or plugin endpoint
+## What we did not complete yet
 
-## Example plugin endpoints
+These items are still pending or only partially addressed:
 
-### Handler
+- **Grafana setup**: not started automatically and not required for current Results page
+- **Full production-ready deployment**: not configured
+- **Complete environment validation on every machine**: not guaranteed
+- **OpenVAS reliability on low-spec Windows setups**: not solved
+- **Deep UI redesign across the whole product**: only key dashboard/results issues were improved
+- **Comprehensive plugin-by-plugin validation**: not fully documented in this README
 
-#### Start scan
+---
 
-```http
-POST /api/start-scan
-```
+## Known issues
 
-```json
-{
-  "id": "SCAN_ID",
-  "target": "example.com",
-  "ports": "Shallow"
-}
-```
+- `start-all.ps1` may open service windows successfully, but one or more services can still exit if the local environment is not configured correctly
+- Handler depends on the local Python setup and package compatibility
+- Backend depends on a valid MongoDB URI and installed npm packages
+- OpenVAS can take a long time to initialize or fail on constrained machines
+- some plugin containers may need internet access and Docker resource allocation changes
 
-#### Get scan progress
+---
 
-```http
-POST /api/get-scan-progress
-```
+## Troubleshooting
 
-```json
-{
-  "id": "SCAN_ID",
-  "target": "example.com"
-}
-```
-
-### SubDomains
-
-```http
-POST /api/discover-subdomains
-```
-
-```json
-{
-  "url": "example.com"
-}
-```
-
-### IP & DNS
-
-```http
-POST /api/dns-health
-POST /api/ip-reputation
-```
-
-```json
-{
-  "domain": "example.com"
-}
-```
-
-### Application / ZAP
-
-```http
-POST /api/scan-web-application
-```
-
-```json
-{
-  "target": "example.com"
-}
-```
-
-## Common problems
-
-### Backend does not start
+## Backend does not start
 
 Check:
 
-- MongoDB connection string is correct
-- backend `.env` exists
-- `npm install` completed successfully
+- [main/backend/.env](main/backend/.env) exists
+- MongoDB connection string is valid
+- `npm install` finished successfully
 - port `8000` is free
 
-### Frontend cannot connect to backend
+## Handler does not start
 
 Check:
 
-- backend is running on `http://localhost:8000`
-- `main/frontend/.env` points to the same backend URL
-- restart the frontend after changing `.env`
+- Python is installed and available
+- `pip install -r requirements.txt` completed in [Plugins/Handler](Plugins/Handler)
+- `BASE_IP` and `REMOTE_IP` are correct in [Plugins/Handler/.env](Plugins/Handler/.env)
+- port `8001` is free
 
-### Handler cannot reach plugins
+## Frontend cannot connect
 
 Check:
 
-- `Plugins/Handler/.env` has correct `BASE_IP` and `REMOTE_IP`
-- plugins are actually running on ports `8002` to `8005`
+- backend is reachable on `http://localhost:8000`
+- [main/frontend/.env](main/frontend/.env) points to the correct backend
+- frontend was restarted after `.env` changes
 
-### Docker build fails for plugins
+## Results page shows no data
+
+Check:
+
+- the scan completed successfully
+- backend stored the scan result
+- Handler posted aggregated results back to backend
+- you are opening a valid scan ID
+
+## Plugins are not responding
 
 Check:
 
 - Docker Desktop is running
-- internet is available for image downloads
-- WSL2 integration is enabled if required
+- the containers are actually up
+- ports `8002` to `8005` are not blocked
+- WSL2 / Docker resources are sufficient
 
-### OpenVAS fails or is very slow
+---
 
-This is expected on lower-spec machines. Run the platform without OpenVAS first.
+## Suggested next work
 
-## Suggested local workflow
+Recommended remaining tasks:
 
-For everyday development on Windows:
+1. fully validate Handler startup on your local Python environment
+2. fully validate Backend startup on your local Node environment
+3. add optional Grafana startup and provisioning
+4. continue polishing the Results and Dashboard UI
+5. clean debug output files under plugin results if they should not be committed
+6. prepare a proper deployment guide for demo or production use
 
-1. Start MongoDB
-2. Start SubDomains, IP&DNS, and Application with Docker
-3. Start Handler with Python
-4. Start backend with Node.js
-5. Start frontend with React
-6. Add OpenVAS only when needed
+---
 
 ## License
 
-See `main/LICENSE`.
+See [main/LICENSE](main/LICENSE).

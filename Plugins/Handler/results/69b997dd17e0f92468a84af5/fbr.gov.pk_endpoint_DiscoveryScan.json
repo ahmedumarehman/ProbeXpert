@@ -1,0 +1,30 @@
+[
+    {
+        "IP": "      ",
+        "Hostname": null,
+        "Port": null,
+        "Port Protocol": null,
+        "CVSS": null,
+        "Severity": null,
+        "QoD": null,
+        "Solution Type": null,
+        "NVT Name": null,
+        "Summary": null,
+        "Specific Result": null,
+        "NVT OID": null,
+        "CVEs": null,
+        "Task ID": null,
+        "Task Name": null,
+        "Timestamp": null,
+        "Result ID": null,
+        "Impact": null,
+        "Solution": null,
+        "Affected Software/OS": null,
+        "Vulnerability Insight": null,
+        "Vulnerability Detection Method": null,
+        "Product Detection Result": null,
+        "BIDs": null,
+        "CERTs": null,
+        "Other References": null
+    }
+]

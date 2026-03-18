@@ -1,0 +1,35 @@
+[
+    {
+        "Domain": "nadra.gov.pk",
+        "IP": "184.51.102.145",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "184.51.102.145",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "HK",
+            "CountryName": "Hong Kong",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a184-51-102-145.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

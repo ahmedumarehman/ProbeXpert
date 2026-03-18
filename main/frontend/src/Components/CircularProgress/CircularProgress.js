@@ -2,9 +2,10 @@ import React from 'react';
 import './CircularProgress.css';
 
 const CircularProgress = ({ percentage, radius, stroke, font_size, lightColor, darkColor }) => {
+    const safePercentage = Number.isFinite(Number(percentage)) ? Math.max(0, Math.min(100, Number(percentage))) : 0;
     const normalizedRadius = radius - stroke / 2;
     const circumference = normalizedRadius * 2 * Math.PI;
-    const strokeDashoffset = circumference - (percentage / 100) * circumference;
+    const strokeDashoffset = circumference - (safePercentage / 100) * circumference;
 
     return (
         <svg
@@ -40,10 +41,10 @@ const CircularProgress = ({ percentage, radius, stroke, font_size, lightColor, d
                 y="50%"
                 dy=".3em"
                 textAnchor="middle"
-                fontSize={font_size} // You can adjust the font size here
-                fill="#000" // Text color
+                fontSize={font_size}
+                className="progress-text"
             >
-                {percentage >= 0 ? `${percentage}%` : "N/A"}
+                {`${safePercentage.toFixed(safePercentage % 1 === 0 ? 0 : 1)}%`}
             </text>
         </svg>
     );

@@ -1,9 +1,11 @@
 import os
+import json
 import requests
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from app.service import (
     fetch_and_post_results,
+    get_scan_directory,
     get_scan_results,
     initiate_scan,
     get_progress
@@ -42,6 +44,16 @@ def start_scan(data: StartScanRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+    if not any(scan_result.values()):
+        response_data = get_scan_results(id, target, {})
+        fetch_and_post_results(id, response_data)
+        return {
+            "scan_result": scan_result,
+            "web_app_scan_results": web_app_scan_results,
+            "progress": 100,
+            "results": response_data
+        }
+
     return {
         "scan_result": scan_result,
         "web_app_scan_results": web_app_scan_results
@@ -52,11 +64,26 @@ def start_scan(data: StartScanRequest):
 def get_scan_progress(data: ScanProgressRequest):
     scan_id = data.id
     target = data.target
+    scan_dir = get_scan_directory(scan_id)
+    cached_result_file = os.path.join(scan_dir, f"{target}.json")
 
     try:
         progress_result, task_ids = get_progress(scan_id)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        if os.path.exists(cached_result_file):
+            with open(cached_result_file, "r") as f:
+                response_data = json.load(f)
+            return {
+                "scan_id": scan_id,
+                "progress": 100,
+                "results": response_data
+            }
+
+        return {
+            "scan_id": scan_id,
+            "progress": 0,
+            "results": {}
+        }
 
     all_done = True
     report_ids = {}
@@ -76,10 +103,19 @@ def get_scan_progress(data: ScanProgressRequest):
         response_data = {}
 
     # Extract progress values from each scan inside the "temp" field
-    progress_values = [scan["Progress"] for scan in progress_result.values()]
+    progress_values = [
+        scan.get("Progress", 0)
+        for scan in progress_result.values()
+        if isinstance(scan, dict)
+    ]
 
     # Calculate the average progress
-    average_progress = sum(progress_values) / len(progress_values)
+    average_progress = (sum(progress_values) / len(progress_values)) if progress_values else 0
+
+    if not progress_values and os.path.exists(cached_result_file):
+        with open(cached_result_file, "r") as f:
+            response_data = json.load(f)
+        average_progress = 100
     if average_progress == 100:
         fetch_and_post_results(scan_id, response_data)
 

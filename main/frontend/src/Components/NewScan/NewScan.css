@@ -1,7 +1,199 @@
 /* New Scan */
+.scan-page {
+    padding: 1.25rem 0 2rem;
+}
+
+.scan-hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: center;
+    background:
+        radial-gradient(circle at top right, rgba(34, 211, 238, 0.16), transparent 30%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.92));
+}
+
+.scan-hero-badge,
+.scan-type-pill,
+.recent-scan-status {
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-light) !important;
+    background: rgba(6, 182, 212, 0.08) !important;
+    border-radius: var(--radius-full);
+    padding: 0.45rem 0.85rem;
+    font-weight: 600;
+}
+
+.scan-hero-text {
+    max-width: 640px;
+    margin: 0;
+}
+
+.scan-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    gap: 0.9rem;
+    min-width: 360px;
+}
+
+.scan-metric-card {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-sm);
+}
+
+.scan-metric-card strong {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1.45rem;
+    color: var(--color-white);
+}
+
+.scan-metric-label {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.scan-panel,
+.scan-sidebar {
+    height: 100%;
+}
+
+.scan-form-card,
+.scan-progress-card,
+.scan-side-card {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+}
+
+.scan-section-head,
+.scan-progress-head,
+.recent-scan-head,
+.recent-scan-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+}
+
+.scan-section-head h4,
+.scan-progress-head h5 {
+    margin: 0;
+}
+
+.scan-section-head p,
+.scan-progress-head p {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+}
+
+.scan-type-pill.deep {
+    color: #c4b5fd !important;
+    border-color: rgba(139, 92, 246, 0.35);
+    background: rgba(139, 92, 246, 0.12) !important;
+}
+
+.scan-checklist {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.scan-check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+}
+
+.scan-check-item span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary-light);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid var(--color-primary-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.scan-progress-card {
+    margin-top: 0.5rem;
+}
+
+.scan-progress-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--color-white);
+}
+
+.scan-progress-meta {
+    margin-top: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.scan-inline-error {
+    margin-top: 0.5rem;
+    color: #fca5a5;
+    font-size: 0.88rem;
+}
+
+.scan-empty-state {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.recent-scan-item {
+    padding: 1rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.7);
+    margin-bottom: 0.95rem;
+}
+
+.recent-scan-head strong {
+    display: block;
+    color: var(--color-white);
+}
+
+.recent-scan-head span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+}
+
+.recent-scan-status.done {
+    color: #86efac !important;
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.12) !important;
+}
+
+.recent-scan-actions {
+    margin-top: 0.8rem;
+}
+
+.recent-scan-hint {
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+}
+
+.recent-rerun-btn {
+    padding-right: 0;
+}
+
 .start-scan-btn {
-    width: 100%;
-    padding: 0.65rem 0;
+    padding: 0.65rem 1.25rem;
     color: var(--color-white);
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
     border: none;
@@ -19,8 +211,42 @@
     color: var(--color-white);
 }
 
+.stop-scan-btn {
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+    border: none;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
+    transition: all var(--transition-base);
+    box-shadow: 0 2px 10px rgba(239,68,68,0.25);
+    white-space: nowrap;
+}
+
+.stop-scan-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(239,68,68,0.4);
+    color: #fff;
+}
+
+.stop-scan-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .scan-progress .progress-bar {
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.scan-progress-card .progress,
+.recent-scan-item .progress {
+    height: 12px;
+    margin-top: 0.85rem;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: var(--radius-full);
+    overflow: hidden;
 }
 
 .show-details {
@@ -55,3 +281,34 @@
 }
 
 .show-details .rotate { transform: rotate(-180deg); }
+
+@media (max-width: 992px) {
+    .scan-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .scan-metrics {
+        min-width: 100%;
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .scan-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .scan-section-head,
+    .scan-progress-head,
+    .recent-scan-head,
+    .recent-scan-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .scan-progress-value {
+        font-size: 1.35rem;
+    }
+}

@@ -1,5 +1,26 @@
 .companies-table td { vertical-align: middle; }
 
+.companies-hero {
+    background:
+        radial-gradient(circle at top right, rgba(139,92,246,0.15), transparent 30%),
+        linear-gradient(135deg, rgba(15,23,42,0.96), rgba(17,24,39,0.92));
+    border: 1px solid var(--border-default);
+}
+
+.companies-hero-badge {
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: #c4b5fd !important;
+    background: rgba(139, 92, 246, 0.12) !important;
+    border-radius: var(--radius-full);
+    padding: 0.4rem 0.8rem;
+    font-weight: 600;
+}
+
+.companies-hero-text {
+    color: var(--color-text-secondary);
+    max-width: 720px;
+}
+
 /* Risk Badges */
 .risk-badge {
     display: inline-block;
@@ -53,6 +74,36 @@
 .company-card .card-body { padding: 1.5rem; }
 .company-card h5 { color: var(--color-white); font-weight: 600; }
 .company-card .badge { font-weight: 500; padding: 0.5em 1em; border-radius: 6px; }
+
+.risk-label-wrap {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: center;
+}
+
+.risk-chip {
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.risk-chip.low {
+    color: #86efac !important;
+    background: rgba(34,197,94,0.12) !important;
+    border-color: rgba(34,197,94,0.35);
+}
+
+.risk-chip.medium {
+    color: #fde68a !important;
+    background: rgba(234,179,8,0.12) !important;
+    border-color: rgba(234,179,8,0.35);
+}
+
+.risk-chip.high {
+    color: #fca5a5 !important;
+    background: rgba(239,68,68,0.12) !important;
+    border-color: rgba(239,68,68,0.35);
+}
 
 /* Risk Section */
 .risk-section {
@@ -111,6 +162,12 @@
     background-color: var(--surface-overlay);
     border-color: var(--color-text-muted);
     color: var(--color-text);
+}
+
+.add-company-error {
+    margin-top: 0.5rem;
+    color: #fca5a5;
+    font-size: 0.88rem;
 }
 
 /* Modal - already handled by global App.css overrides */

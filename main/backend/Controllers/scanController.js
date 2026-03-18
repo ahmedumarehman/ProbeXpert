@@ -38,10 +38,31 @@ async function addScan(req, res, next) {
     }
 
     // Check if the user already has a running scan.
-    const existingRunningScan = await Scan.findOne({
+    // Auto-release stale scans that haven't been updated for SCAN_STALE_MINUTES.
+    const runningScans = await Scan.find({
       user: req.user._id,
       progress: { $lt: 100 }
-    });
+    }).sort({ updatedAt: -1 });
+
+    const staleMinutes = Number(process.env.SCAN_STALE_MINUTES || 60);
+    const staleMs = Number.isFinite(staleMinutes) && staleMinutes > 0
+      ? staleMinutes * 60 * 1000
+      : 0;
+
+    let existingRunningScan = null;
+    for (const scan of runningScans) {
+      const ageMs = Date.now() - new Date(scan.updatedAt).getTime();
+      const isStale = staleMs > 0 && ageMs > staleMs;
+
+      if (isStale) {
+        scan.progress = 100;
+        scan.status = 'Cancelled';
+        await scan.save();
+      } else {
+        existingRunningScan = scan;
+        break;
+      }
+    }
 
     if (existingRunningScan) {
       return res.status(409).json({ error: 'A scan is already in progress. Please wait until it finishes.' });
@@ -49,6 +70,10 @@ async function addScan(req, res, next) {
 
     // Retrieve the latest scan for this target, sorting by the most recent update.
     const latestScan = await Scan.findOne({ target: req.target._id, scanType: req.body.scanType }).sort({ updatedAt: -1 });
+    const scanCooldownHours = Number(process.env.SCAN_COOLDOWN_HOURS || 0);
+    const scanCooldownMs = Number.isFinite(scanCooldownHours) && scanCooldownHours > 0
+      ? scanCooldownHours * 60 * 60 * 1000
+      : 0;
 
     if (latestScan) {
       // If the scan is still running, pass it along.
@@ -57,12 +82,10 @@ async function addScan(req, res, next) {
         return next();
       }
       
-      // If the scan is complete, check if it was done within the last 24 hours.
-      const twentyFourHours = 24 * 60 * 60 * 1000;
+      // If cooldown is configured, block rescans until the cooldown period expires.
       const timeSinceLastScan = Date.now() - new Date(latestScan.updatedAt).getTime();
-      if (timeSinceLastScan < twentyFourHours) {
-        const latestScanResults = Result.findById(latestScan.results);
-        return res.status(409).json({ error: 'A scan for this target has been completed within the last 24 hours. Please wait before scanning again.' });
+      if (scanCooldownMs > 0 && timeSinceLastScan < scanCooldownMs) {
+        return res.status(409).json({ error: `A scan for this target was completed recently. Please wait ${scanCooldownHours} hour(s) before scanning again.` });
       }
     }
 
@@ -94,6 +117,32 @@ async function addScan(req, res, next) {
     }
   } catch (err) {
     console.log(err);
+    return res.status(500).json({ error: err.message || 'Internal Server Error' });
+  }
+}
+
+/**
+ * stopScan
+ * Force-marks a running scan as cancelled (progress = 100) so the user can start a new one.
+ */
+async function stopScan(req, res) {
+  try {
+    const { scanId } = req.params;
+    if (!scanId) return res.status(400).json({ error: 'Scan ID is required.' });
+
+    const scan = await Scan.findOne({ _id: scanId, user: req.user._id });
+    if (!scan) return res.status(404).json({ error: 'Scan not found or not yours.' });
+
+    if (scan.progress >= 100) {
+      return res.status(200).json({ message: 'Scan was already finished.', scan });
+    }
+
+    scan.progress = 100;
+    scan.status = 'Cancelled';
+    await scan.save();
+
+    return res.status(200).json({ message: 'Scan stopped successfully.', scan });
+  } catch (err) {
     return res.status(500).json({ error: err.message || 'Internal Server Error' });
   }
 }
@@ -308,7 +357,7 @@ const postResults = async (req, res) => {
     // 8. Update the scan document progress to 100.
     const updatedScan = await Scan.findByIdAndUpdate(
       scan._id,
-      { $set: { progress: 100, results: updatedResults._id } },
+      { $set: { progress: 100, status: 'Completed', results: updatedResults._id } },
       { new: true }
     );
 
@@ -357,39 +406,22 @@ async function getScan(req, res, next) {
     const scan = await Scan.findById(scanId)
       .populate('user', 'name email')
       .populate('target', 'domainOrIP riskFactor')
-      .populate('results')
       .populate({
         path: 'results',
         populate: [
+          { path: 'endpointSecurity' },
+          { path: 'dnsHealth' },
+          { path: 'ipReputation' },
+          { path: 'networkSecurity.IP_Variables' },
+          { path: 'networkSecurity.Vulnerability_Variables' },
+          { path: 'networkSecurity.Risk_Factors' },
+          { path: 'networkSecurity.IP_Risk_Table' },
           {
-            path: 'subdomains'
-          },
-          {
-            path: 'networkSecurity.IP_Variables'
-          },
-          {
-            path: 'networkSecurity.Vulnerability_Variables'
-          },
-          {
-            path: 'networkSecurity.Risk_Factors'
-          },
-          {
-            path: 'networkSecurity.IP_Risk_Table'
-          },
-          {
-            path: 'applicationSecurity'
-          },
-          {
-            path: 'applicationSecurity.alerts'
-          },
-          {
-            path: 'applicationSecurity.reports'
-          },
-          {
-            path: 'dnsHealth'
-          },
-          {
-            path: 'ipReputation'
+            path: 'applicationSecurity',
+            populate: [
+              { path: 'alerts', model: 'ApplicationAlerts' },
+              { path: 'reports', model: 'ApplicationReports' }
+            ]
           }
         ]
       });
@@ -398,22 +430,24 @@ async function getScan(req, res, next) {
       return res.status(404).json({ success: false, message: 'Scan not found' });
     }
 
-    // Get scan progress from external API
-    try {
-      const response = await axios.post('http://localhost:8001/api/get-scan-progress', {
-        id: scanId,
-        target: scan.target.domainOrIP
-      });
-
-      // Update scan progress in database
-      if (response.data && response.data.progress !== undefined) {
-        await Scan.findByIdAndUpdate(scanId, {
-          progress: response.data.progress
+    // Only poll external progress if the scan is still actively running (not cancelled or complete)
+    if (scan.status !== 'Cancelled' && scan.progress < 100) {
+      try {
+        const response = await axios.post('http://localhost:8001/api/get-scan-progress', {
+          id: scanId,
+          target: scan.target.domainOrIP
         });
-        scan.progress = response.data.progress;
+
+        // Update scan progress in database
+        if (response.data && response.data.progress !== undefined) {
+          await Scan.findByIdAndUpdate(scanId, {
+            progress: response.data.progress
+          });
+          scan.progress = response.data.progress;
+        }
+      } catch (error) {
+        console.error('Error getting scan progress:', error);
       }
-    } catch (error) {
-      console.error('Error getting scan progress:', error);
     }
 
     // Calculate average risk factors
@@ -662,6 +696,26 @@ async function getScans(req, res, next) {
       .populate('target', 'domainOrIP riskFactor')
       .sort({ createdAt: -1 });
 
+    for (const scan of scans) {
+      if (scan.progress >= 100 || scan.status === 'Cancelled' || !scan.target?.domainOrIP) continue;
+
+      try {
+        const response = await axios.post('http://localhost:8001/api/get-scan-progress', {
+          id: scan._id,
+          target: scan.target.domainOrIP
+        });
+
+        if (response.data && response.data.progress !== undefined) {
+          scan.progress = response.data.progress;
+          await Scan.findByIdAndUpdate(scan._id, {
+            progress: response.data.progress
+          });
+        }
+      } catch (error) {
+        console.error(`Error refreshing scan progress for ${scan._id}:`, error.message);
+      }
+    }
+
     return res.status(200).json({
       success: true,
       data: scans
@@ -672,6 +726,7 @@ async function getScans(req, res, next) {
 }
 
 module.exports = {
+  stopScan,
   addScan,
   getScan,
   getScanApplicationSecurity,

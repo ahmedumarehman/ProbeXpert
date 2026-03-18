@@ -1,0 +1,9 @@
+{
+    "targets": [
+        "scanme.nmap.org"
+    ],
+    "ports": "Deep",
+    "task_name": "debug125.1",
+    "target_name": "scanme.nmap.org",
+    "scan_config": "FnF"
+}

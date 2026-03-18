@@ -20,6 +20,18 @@ import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import './Companies.css';
 
+const validateDomainOrIp = (value) => {
+  const target = value.trim().toLowerCase();
+  const domainRegex = /^(?!-)(?:[a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i;
+  const ipRegex = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+
+  if (!target) return 'Enter a domain or IP address.';
+  if (!domainRegex.test(target) && !ipRegex.test(target)) {
+    return 'Use a valid target like nadra.gov.pk or 8.8.8.8.';
+  }
+  return '';
+};
+
 function Companies() {
   const [companies, setCompanies] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -28,6 +40,8 @@ function Companies() {
   const [error, setError] = useState('');
   const [scanPrompt, setScanPrompt] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [addValidationError, setAddValidationError] = useState('');
+  const [isAddingCompany, setIsAddingCompany] = useState(false);
 
   // Fetch companies (targets) from API
   const fetchCompanies = async () => {
@@ -50,12 +64,17 @@ function Companies() {
   const handleAddCompany = async () => {
     setError('');
     setScanPrompt('');
+    const validation = validateDomainOrIp(newCompanyDomain);
+    setAddValidationError(validation);
+    if (validation) return;
+
     try {
+      setIsAddingCompany(true);
       const token = Cookies.get('token');
       const res = await axios.post(
         'http://localhost:8000/api/v1/targets',
         {
-          domain: newCompanyDomain,
+          domain: newCompanyDomain.trim().toLowerCase(),
         },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -64,6 +83,7 @@ function Companies() {
       // On success, close modal, clear inputs and refresh the companies list
       setShowAddModal(false);
       setNewCompanyDomain('');
+      setAddValidationError('');
       fetchCompanies();
     } catch (err) {
       // If target already exists, backend returns 409 with a scanUrl
@@ -72,6 +92,8 @@ function Companies() {
       } else {
         setError(err.response?.data?.error || 'Failed to add company');
       }
+    } finally {
+      setIsAddingCompany(false);
     }
   };
 
@@ -80,6 +102,9 @@ function Companies() {
   const monitoredVendors = companies.length;
   const maxVendorsAllowed = 10;
   const openSlots = maxVendorsAllowed - totalVendors;
+  const averageRisk = companies.length
+    ? (companies.reduce((sum, company) => sum + (company.riskFactors?.overall || 0), 0) / companies.length) * 10
+    : 0;
 
   const getRiskColor = (risk) => {
     if (risk >= 70) return '#dc3545';
@@ -100,7 +125,15 @@ function Companies() {
     <Container fluid className="companies-container">
       <Row className="mb-4">
         <Col>
-          <h2 className="mt-4 mb-3">Companies Dashboard</h2>
+          <div className="companies-hero global-card mt-3">
+            <div>
+              <Badge bg="transparent" className="companies-hero-badge">Vendor Attack Surface</Badge>
+              <h2 className="mt-3 mb-2">Companies Dashboard</h2>
+              <p className="companies-hero-text mb-0">
+                Monitor vendor exposure, prioritize by risk, and jump to findings with a cleaner, actionable view.
+              </p>
+            </div>
+          </div>
         </Col>
       </Row>
 
@@ -144,8 +177,8 @@ function Companies() {
                   <FaChartLine />
                 </div>
                 <div>
-                  <h6 className="mb-0">Open Slots</h6>
-                  <h3 className="mb-0">{openSlots > 0 ? openSlots : 0}</h3>
+                  <h6 className="mb-0">Avg Risk</h6>
+                  <h3 className="mb-0">{averageRisk.toFixed(1)}%</h3>
                 </div>
               </div>
             </Card.Body>
@@ -159,6 +192,8 @@ function Companies() {
                   <FaPlus />
                 </div>
                 <div>
+                  <h6 className="mb-0">Open Slots</h6>
+                  <h3 className="mb-2">{openSlots > 0 ? openSlots : 0}</h3>
                   <Button variant="primary" onClick={() => setShowAddModal(true)}>
                     Add Company
                   </Button>
@@ -170,7 +205,7 @@ function Companies() {
       </Row>
 
       {/* Search and Filter Section */}
-      <Card className="mb-4">
+      <Card className="mb-4 search-filter-card">
         <Card.Body>
           <Row className="align-items-center">
             <Col md={4}>
@@ -214,7 +249,7 @@ function Companies() {
       <Row>
         {filteredCompanies.length === 0 ? (
           <Col>
-            <Card className="text-center p-5">
+            <Card className="text-center p-5 company-card">
               <h4>No companies found</h4>
               <p className="text-muted">
                 Would you like to scan a domain?{' '}
@@ -250,6 +285,11 @@ function Companies() {
                           />
                         </div>
                       </div>
+                      <div className="risk-label-wrap">
+                        <Badge bg="transparent" className={`risk-chip ${(company.riskFactors?.overall || 0) >= 7 ? 'high' : (company.riskFactors?.overall || 0) >= 3 ? 'medium' : 'low'}`}>
+                          {(company.riskFactors?.overall || 0) >= 7 ? 'High Risk' : (company.riskFactors?.overall || 0) >= 3 ? 'Medium Risk' : 'Low Risk'}
+                        </Badge>
+                      </div>
                     </div>
                   )}
                   
@@ -257,6 +297,11 @@ function Companies() {
                     {company.results && (
                       <Button variant="outline-primary" as={Link} to={`/px-admin/results/${company.results}`}>
                         View Results
+                      </Button>
+                    )}
+                    {!company.results && (
+                      <Button variant="outline-secondary" as={Link} to="/px-admin/scans/new-scan">
+                        Start First Scan
                       </Button>
                     )}
                   </div>
@@ -279,9 +324,14 @@ function Companies() {
               type="text"
               placeholder="Enter domain (e.g. example.com)"
               value={newCompanyDomain}
-              onChange={(e) => setNewCompanyDomain(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setNewCompanyDomain(value);
+                if (addValidationError) setAddValidationError(validateDomainOrIp(value));
+              }}
               required
             />
+            {addValidationError && <div className="add-company-error">{addValidationError}</div>}
           </Form.Group>
           {error && <Alert variant="danger">{error}</Alert>}
           {scanPrompt && (
@@ -295,8 +345,8 @@ function Companies() {
           <Button variant="secondary" onClick={() => setShowAddModal(false)}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={handleAddCompany}>
-            Add Company
+          <Button variant="primary" onClick={handleAddCompany} disabled={isAddingCompany}>
+            {isAddingCompany ? 'Adding...' : 'Add Company'}
           </Button>
         </Modal.Footer>
       </Modal>

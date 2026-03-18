@@ -84,7 +84,7 @@ def initiate_scan_route():
     elif scan_conf == "System":
         scan_config = "System Discovery"
     else:
-        scan_config = "Base"
+        scan_config = "Full and fast"
 
     # Initiate scan for the targets (single or multiple in one task)
     result = initiate_scan(username, password, targets,

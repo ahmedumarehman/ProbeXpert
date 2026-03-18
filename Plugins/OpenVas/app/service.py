@@ -157,8 +157,9 @@ def list_scan_configs(gmp, scan_config):
 
     print(tabulate(rows, headers=heading))
 
+    target_config = str(scan_config).strip().lower()
     for config in rows:
-        if str(scan_config) in config[1]:
+        if target_config in config[1].strip().lower():
             return config[2]
 
     return None

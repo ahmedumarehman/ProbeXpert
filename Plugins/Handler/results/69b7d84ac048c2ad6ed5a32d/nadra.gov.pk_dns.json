@@ -1,0 +1,37 @@
+[
+    {
+        "Domain": "nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "184.51.102.146",
+                "184.51.102.145"
+            ],
+            "AAAA": [
+                "2600:140e:6::b81a:5b7b",
+                "2600:140e:6::b81a:5b95"
+            ],
+            "MX": [
+                "mail.nadra.gov.pk. 10",
+                "mail1.nadra.gov.pk. 5"
+            ],
+            "NS": [
+                "rose.ns.cloudflare.com.",
+                "ian.ns.cloudflare.com."
+            ],
+            "TXT": [
+                "\"google-site-verification=-pRfPQA7pJ0w5bIY4f4Bl3OAIHzpjj03Hf48kJnJfCQ\"",
+                "\"v=spf1 ip4:58.27.228.95 ip4:115.186.143.95 ip4:115.186.143.25 ip4:58.27.228.25 ip4:115.186.143.26 ip4:115.186.143.28 ip4:115.186.143.207 ip4:115.186.143.219 ip4:115.186.143.124 ip4:115.186.143.125 ip4:58.27.228.124 ip4:58.27.228.125 ip4:119.73.72.25 ip4:1\" \"19.73.72.26 ip4:119.73.72.28 ip4:119.73.72.95 ip4:119.73.72.207 ip4:119.73.72.219 ip4:119.73.72.124 ip4:119.73.72.125 ip4:119.73.72.229 ip4:58.27.228.207 ip4:58.27.228.219 ip4:58.27.228.26 ip4:58.27.228.28 a:ksmg1out.nadra.gov.pk a:ksmg2out.nadra.gov.pk a\" \":mail1.nadra.gov.pk a:mail2.nadra.\" \"gov.pk a:ksmg4out.nadra.gov.pk -all\"",
+                "\"google-site-verification=uUhIYzagwnGwMWOkpPpfYS2gxQuY3ejdOBg-ovLXXow\"",
+                "\"google-site-verification=jQQjNe0HwRuW0vF3fRoQkba_vwzRoCysCzEbJ8heg64\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "ian.ns.cloudflare.com. dns.cloudflare.com. 2396366510 10000 2400 604800 1800"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 2.9,
+        "Health_Status": "Good"
+    }
+]

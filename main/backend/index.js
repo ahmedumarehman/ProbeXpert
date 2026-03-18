@@ -23,10 +23,15 @@ process.on('uncaughtException', err => {
 dotenv.config({ path: './.env' });
 const app = require('./app');
 
-const DB = process.env.DATABASE.replace(
-  '<password>',
-  process.env.DATABASE_PASSWORD
-);
+const rawDbUri = process.env.DATABASE || process.env.MONGO_URI;
+
+if (!rawDbUri) {
+  throw new Error('Missing database URI. Set DATABASE or MONGO_URI in .env');
+}
+
+const DB = rawDbUri.includes('<password>')
+  ? rawDbUri.replace('<password>', process.env.DATABASE_PASSWORD || '')
+  : rawDbUri;
 
 //Establishing conection with the database. Connection string in config.env
 mongoose

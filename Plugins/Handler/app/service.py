@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import time
+import shutil
 import requests
 from dotenv import load_dotenv
 from .enrichment import enrichment_module, combine_results, map_risk_level
@@ -101,8 +102,20 @@ def prepare_scan_payload(ports: str, subdomains: list, target: str, task_name: s
 
 
 def run_setup(scan_id: str, com: str):
+    use_sudo = os.name != "nt" and shutil.which("sudo") is not None
+    docker_prefix = ["sudo", "docker"] if use_sudo else ["docker"]
+
     if com.lower() == "start":
-        cmd = ["sudo", "docker", "run", "-d", "-p", "8005:8005", "-m", "5g",
+        # If port 8005 already has a running container, reuse it instead of starting a new one
+        try:
+            import socket as _socket
+            s = _socket.create_connection(("127.0.0.1", 8005), timeout=3)
+            s.close()
+            print(f"Port 8005 already in use – reusing existing ZAP container, skipping docker run")
+            return
+        except Exception:
+            pass
+        cmd = docker_prefix + ["run", "-d", "-p", "8005:8005", "-m", "5g",
                "--name", scan_id, "pr0b3xp3rt/zap-scanner:latest"]
         print(f"Running command: {' '.join(cmd)}")
         result = subprocess.run(
@@ -115,7 +128,12 @@ def run_setup(scan_id: str, com: str):
         time.sleep(40)
 
     elif com.lower() == "stop":
-        cmd_stop = ["sudo", "docker", "stop", scan_id]
+        # Don't stop the shared application container managed externally
+        running = [l.strip() for l in (subprocess.run(docker_prefix + ["ps", "--filter", "name=probxpert-application", "--format", "{{.Names}}"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True).stdout or "").splitlines() if l.strip()]
+        if "probxpert-application" in running:
+            print(f"Skipping docker stop/rm: probxpert-application is a shared container")
+            return
+        cmd_stop = docker_prefix + ["stop", scan_id]
         print(f"Running command: {' '.join(cmd_stop)}")
         result_stop = subprocess.run(
             cmd_stop, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -124,7 +142,7 @@ def run_setup(scan_id: str, com: str):
         else:
             print(result_stop.stdout)
 
-        cmd_rm = ["sudo", "docker", "rm", scan_id]
+        cmd_rm = docker_prefix + ["rm", scan_id]
         print(f"Running command: {' '.join(cmd_rm)}")
         result_rm = subprocess.run(
             cmd_rm, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -227,15 +245,21 @@ def get_scan_results(scan_id: str, target: str, report_ids: dict[str, str]) -> d
         results["application"] = None
 
     # ===============> enrichment part <===============================
-    nvd_file = "/home/FYP-Aniketos/CVE-all.json"
-    enrich_results = []
-    for scan_type in expected_types:
-        enrich_result = enrichment_module(
-            endpoint_results[scan_type], nvd_file)
-        result_dict = json.loads(enrich_result.body.decode("utf-8"))
-        enrich_results.append(result_dict)
-
-    combined_result = combine_results(enrich_results)
+    nvd_file = os.getenv("NVD_FILE", "/home/FYP-Aniketos/CVE-all.json")
+    combined_result = {}
+    if os.path.exists(nvd_file):
+        try:
+            enrich_results = []
+            for scan_type in expected_types:
+                enrich_result = enrichment_module(
+                    endpoint_results[scan_type], nvd_file)
+                result_dict = json.loads(enrich_result.body.decode("utf-8"))
+                enrich_results.append(result_dict)
+            combined_result = combine_results(enrich_results)
+        except Exception as e:
+            print(f"[WARN] Enrichment failed: {e} – skipping network_risk enrichment")
+    else:
+        print(f"[WARN] NVD file not found at {nvd_file} – skipping network_risk enrichment")
 
     results["network_risk"] = combined_result
     save_json(results["network_risk"],
@@ -265,7 +289,7 @@ def initiate_scan(scan_id: str, task_name: str, target: str, target_name: str, p
 
     # Prepare scan payload using the shared logic.
     Base_scan_payload = prepare_scan_payload(
-        ports, subdomains, target, task_name + ".1", target_name, "")
+        ports, subdomains, target, task_name + ".1", target_name, "FnF")
     FnF_scan_payload = prepare_scan_payload(
         ports, subdomains, target, task_name + ".2", target_name, "FnF")
     Discovery_scan_payload = prepare_scan_payload(
@@ -286,46 +310,48 @@ def initiate_scan(scan_id: str, task_name: str, target: str, target_name: str, p
     }
 
     # Initiate BASE scan
-    scan_response = requests.post(SCAN_API, json=Base_scan_payload)
-    if scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to initiate Base scan: {scan_response.json()}")
-    scan_result["BaseScan"] = scan_response.json()
-    # Initiate FNF scan
-    scan_response = requests.post(SCAN_API, json=FnF_scan_payload)
-    if scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to initiate Base scan: {scan_response.json()}")
-    scan_result["FnFScan"] = scan_response.json()
-    # Initiate Discovery scan
-    scan_response = requests.post(SCAN_API, json=Discovery_scan_payload)
-    if scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to initiate Base scan: {scan_response.json()}")
-    scan_result["DiscoveryScan"] = scan_response.json()
-    # Initiate HOST scan
-    scan_response = requests.post(SCAN_API, json=Host_scan_payload)
-    if scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to initiate Base scan: {scan_response.json()}")
-    scan_result["HostScan"] = scan_response.json()
-    # Initiate System scan
-    scan_response = requests.post(SCAN_API, json=System_scan_payload)
-    if scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to initiate Base scan: {scan_response.json()}")
-    scan_result["SystemScan"] = scan_response.json()
+    openvas_available = True
+    try:
+        scan_response = requests.post(SCAN_API, json=Base_scan_payload, timeout=30)
+        if scan_response.status_code != 200:
+            print(f"[WARN] Base scan failed: {scan_response.json()} – continuing without OpenVAS")
+            openvas_available = False
+        else:
+            scan_result["BaseScan"] = scan_response.json()
+    except Exception as e:
+        print(f"[WARN] OpenVAS unreachable for Base scan: {e} – continuing without OpenVAS")
+        openvas_available = False
+
+    if openvas_available:
+        for name, payload, key in [
+            ("FnF",       FnF_scan_payload,       "FnFScan"),
+            ("Discovery", Discovery_scan_payload,  "DiscoveryScan"),
+            ("Host",      Host_scan_payload,       "HostScan"),
+            ("System",    System_scan_payload,     "SystemScan"),
+        ]:
+            try:
+                r = requests.post(SCAN_API, json=payload, timeout=30)
+                if r.status_code == 200:
+                    scan_result[key] = r.json()
+                else:
+                    print(f"[WARN] {name} scan failed: {r.json()}")
+            except Exception as e:
+                print(f"[WARN] {name} scan error: {e}")
+
     web_app_scan_results = None
-    run_setup(scan_id, "stop")
-    run_setup(scan_id, "start")
-    web_app_scan_response = requests.post(
-        WEB_APP_SCAN_API, json={"domain": target})
-    if web_app_scan_response.status_code != 200:
-        raise Exception(
-            f"Failed to perform web application scan: {web_app_scan_response.json()}")
-    web_app_scan_results = web_app_scan_response.json()
-    save_json(web_app_scan_results, scan_dir, f"{target}_application.json")
-    run_setup(scan_id, "stop")
+    try:
+        run_setup(scan_id, "stop")
+        run_setup(scan_id, "start")
+        web_app_scan_response = requests.post(
+            WEB_APP_SCAN_API, json={"domain": target}, timeout=300)
+        if web_app_scan_response.status_code == 200:
+            web_app_scan_results = web_app_scan_response.json()
+            save_json(web_app_scan_results, scan_dir, f"{target}_application.json")
+        else:
+            print(f"[WARN] Web app scan failed: {web_app_scan_response.json()} – skipping")
+        run_setup(scan_id, "stop")
+    except Exception as e:
+        print(f"[WARN] Web app scan error: {e} – skipping")
 
     return scan_result, web_app_scan_results
 
