@@ -191,7 +191,7 @@ const networkSecuritySchema = new mongoose.Schema({
   "Vulnerability_Variables": [{ type: mongoose.Schema.Types.ObjectId, ref: "VulnerabilityVariable" }],
   "Risk_Factors": [{ type: mongoose.Schema.Types.ObjectId, ref: "RiskFactor" }],
   "IP_Risk_Table": [{ type: mongoose.Schema.Types.ObjectId, ref: "IpRiskTable" }]
-}, { _id: false });
+}, { _id: false, strict: false });
 
 /* ======================================
    9. APPLICATION SECURITY

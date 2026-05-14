@@ -97,6 +97,22 @@ function Companies() {
     }
   };
 
+  const handleDeleteResult = async (scanId, companyName) => {
+    const confirmed = window.confirm(`Delete the saved result for ${companyName}? This will remove the scan from the list.`);
+    if (!confirmed) return;
+
+    try {
+      const token = Cookies.get('token');
+      await axios.delete(`http://localhost:8000/api/v1/scans/deleteScan/${scanId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setCompanies((prev) => prev.filter((company) => company.results !== scanId));
+      await fetchCompanies();
+    } catch (err) {
+      setError(err.response?.data?.error || 'Failed to delete result');
+    }
+  };
+
   // Compute summary stats dynamically
   const totalVendors = companies.length;
   const monitoredVendors = companies.length;
@@ -295,9 +311,17 @@ function Companies() {
                   
                   <div className="d-grid">
                     {company.results && (
-                      <Button variant="outline-primary" as={Link} to={`/px-admin/results/${company.results}`}>
-                        View Results
-                      </Button>
+                      <div className="company-action-row">
+                        <Button variant="outline-primary" as={Link} to={`/px-admin/results/${company.results}`}>
+                          View Results
+                        </Button>
+                        <Button
+                          variant="outline-danger"
+                          onClick={() => handleDeleteResult(company.results, company.domainOrIP)}
+                        >
+                          Delete Results
+                        </Button>
+                      </div>
                     )}
                     {!company.results && (
                       <Button variant="outline-secondary" as={Link} to="/px-admin/scans/new-scan">

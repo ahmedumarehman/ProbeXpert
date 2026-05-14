@@ -1,0 +1,69 @@
+{
+    "dns_health_check": [
+        {
+            "Domain": "echallan.psca.gop.pk",
+            "Dns_Records": {
+                "A": [
+                    "104.21.39.223",
+                    "172.67.149.95"
+                ],
+                "AAAA": [
+                    "2606:4700:3037::6815:27df",
+                    "2606:4700:3033::ac43:955f"
+                ],
+                "MX": [],
+                "NS": [],
+                "TXT": [],
+                "CNAME": [],
+                "SOA": [],
+                "DS": [],
+                "DNSKEY": []
+            },
+            "Risk_Factor": 7.1,
+            "Health_Status": "High Severity"
+        }
+    ],
+    "ip_reputation_check": [
+        {
+            "Domain": "echallan.psca.gop.pk",
+            "IP": "104.21.39.223",
+            "Risk_Factor": 0,
+            "Health_Status": "Excelent",
+            "VirusTotal": {
+                "MaliciousVotes": 0,
+                "SuspiciousVotes": 0
+            },
+            "AbuseIPDB": {
+                "IPAddress": "104.21.39.223",
+                "IsPublic": true,
+                "IPVersion": 4,
+                "IsWhitelisted": true,
+                "AbuseConfidenceScore": 0,
+                "CountryCode": "US",
+                "CountryName": "United States of America",
+                "UsageType": "Content Delivery Network",
+                "ISP": "Cloudflare, Inc.",
+                "Domain": "cloudflare.com",
+                "Hostnames": [],
+                "IsTOR": false,
+                "TotalReports": 0,
+                "NumberofDistinct Users": 0,
+                "LastReportedAt": null,
+                "DetailedReports": []
+            },
+            "StatData": null,
+            "LineChart": null,
+            "BarChart": []
+        }
+    ],
+    "network_risk": {},
+    "endpoint": {
+        "FnFScan": null,
+        "BaseScan": null,
+        "DiscoveryScan": null,
+        "HostScan": null,
+        "SystemScan": null
+    },
+    "subdomains": [],
+    "application": null
+}

@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { Button, Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
-import { ProbeXpertIconDark } from '../Icons/Icons';
+import { Sentinal360IconDark } from '../Icons/Icons';
 import './Header.css';
 import { UserContext } from '../../Contexts/UserProvider';
 import Cookies from 'js-cookie'
@@ -12,17 +12,17 @@ function Header() {
     return (
         <Navbar expand="lg" sticky="top" expanded={expanded} className='navbar-main'>
             <Container>
-                <Navbar.Brand href="/"><ProbeXpertIconDark /></Navbar.Brand>
+                <Navbar.Brand href="/"><Sentinal360IconDark /></Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar-nav" onClick={() => setExpanded(!expanded)} />
                 <Navbar.Collapse id="basic-navbar-nav" className='header'>
                     <Nav className="nav-links-group">
                         <NavDropdown title="PRODUCTS" id="navbarProductsDropdown">
-                            <NavDropdown.Item href="/px-admin">ProbeXpert Platform</NavDropdown.Item>
+                            <NavDropdown.Item href="/px-admin">Sentinal360 Platform</NavDropdown.Item>
                         </NavDropdown>
                         <NavDropdown title="COMPANY" id="navbarCompanyDropdown">
-                            <NavDropdown.Item href="/company">About</NavDropdown.Item>
-                            <NavDropdown.Item href="/partners">Partners</NavDropdown.Item>
-                            <NavDropdown.Item href="/contact">Contact Us</NavDropdown.Item>
+                            <NavDropdown.Item href="/px-admin/company/about">About</NavDropdown.Item>
+                            <NavDropdown.Item href="/px-admin/company/partners">Partners</NavDropdown.Item>
+                            <NavDropdown.Item href="/px-admin/company/contact-us">Contact Us</NavDropdown.Item>
                         </NavDropdown>
                     </Nav>
                     <Nav className="nav-auth-group">
@@ -32,7 +32,7 @@ function Header() {
                                 <Button 
                                     variant="outline" 
                                     className="btn-nav-logout" 
-                                    onClick={() => { Cookies.remove("token"); refreshUserData() }}
+                                    onClick={() => { Cookies.remove("token", { path: "/" }); refreshUserData() }}
                                 >
                                     Logout
                                 </Button>

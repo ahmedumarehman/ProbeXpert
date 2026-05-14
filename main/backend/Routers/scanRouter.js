@@ -34,6 +34,7 @@ router.get('/getScans', authController.protect, scanController.getScans);
 
 router.post('/postResults', scanController.postResults);
 router.delete('/cancelScan/:scanId', authController.protect, scanController.stopScan);
+router.delete('/deleteScan/:scanId', authController.protect, scanController.deleteScan);
 // router.get('/myScans', authController.protect, requestsController.myRequests);
 
 // router.delete('/deleteRequest/:id', authController.protect, requestsController.deleteRequest);

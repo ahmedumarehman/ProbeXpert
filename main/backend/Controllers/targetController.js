@@ -1,8 +1,8 @@
 const Target = require('../Models/Target');
 const User = require('../Models/User');
 const Scan = require('../Models/Scan');
-const { findByIdAndUpdate } = require('../Models/User');
-const { request } = require('../app');
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * GET /api/v1/targets
@@ -10,9 +10,7 @@ const { request } = require('../app');
  */
 const getTargets = async (req, res) => {
     try {
-      // Retrieve only the targets associated with the authenticated user
-      const user = await req.user.populate('targets');
-      const targets = user.targets;
+      const targets = await Target.find();
   
       // For each target, find its latest scan and attach lastScanDate and networkSecurity info
       const enhancedTargets = await Promise.all(
@@ -149,13 +147,17 @@ const getTargets = async (req, res) => {
       if (!domain) {
         return res.status(400).json({ error: 'Domain is required' });
       }
+
+      const normalizedDomain = domain.trim().toLowerCase();
   
-      // Look up the target by domain (domainOrIP)
-      let target = await Target.findOne({ domainOrIP: domain });
+      // Look up the target by domain (domainOrIP) in a case-insensitive way.
+      let target = await Target.findOne({
+        domainOrIP: new RegExp(`^${escapeRegExp(normalizedDomain)}$`, 'i')
+      });
   
       // If target does not exist, create it.
       if (!target) {
-        target = await Target.create({ domainOrIP: domain });
+        target = await Target.create({ domainOrIP: normalizedDomain });
       }
   
       // Check if the target is already in the user's targets
@@ -232,11 +234,30 @@ async function addNewTarget(req, res, next) {
           return res.status(400).json({ error: 'target is required' });
       }
 
-      // Find or create the Target
-      let existingTarget = await Target.findOne({ domainOrIP: target });
+    const normalizedTarget = target.trim().toLowerCase();
+
+    // Find or create the Target, case-insensitively, so duplicate records do not trigger a 500.
+    let existingTarget = await Target.findOne({
+      domainOrIP: new RegExp(`^${escapeRegExp(normalizedTarget)}$`, 'i')
+    });
       if (!existingTarget) {
-          existingTarget = await Target.create({ domainOrIP: target });
+      try {
+        existingTarget = await Target.create({ domainOrIP: normalizedTarget });
+      } catch (createErr) {
+        // If another request created the same target at the same time, reuse the existing one.
+        if (createErr.code === 11000) {
+          existingTarget = await Target.findOne({
+            domainOrIP: new RegExp(`^${escapeRegExp(normalizedTarget)}$`, 'i')
+          });
+        } else {
+          throw createErr;
+        }
       }
+      }
+
+    if (!existingTarget) {
+      return res.status(500).json({ error: 'Failed to create or load target.' });
+    }
 
       // Add to user's targets array without duplicates
       await User.findByIdAndUpdate(

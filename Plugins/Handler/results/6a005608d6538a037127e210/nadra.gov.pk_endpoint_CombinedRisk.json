@@ -1,0 +1,23 @@
+{
+    "Overall Average Risk Factor (%)": 0.0,
+    "Total Vulnerabilities": 0,
+    "Average Vulnerability Time (AVT)": 0.0,
+    "IP Variables": [
+        {
+            "IP": "2.20.135.145",
+            "Hostname": "nadra.gov.pk",
+            "POE": 0.0,
+            "POP": 0.75
+        },
+        {
+            "IP": "2.19.193.218",
+            "Hostname": "nadra.gov.pk",
+            "POE": 0.0,
+            "POP": 1.0
+        }
+    ],
+    "Vulnerability Variables": [],
+    "Risk Factors": [],
+    "IP Risk Table": [],
+    "status": "available"
+}

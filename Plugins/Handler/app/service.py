@@ -245,8 +245,13 @@ def get_scan_results(scan_id: str, target: str, report_ids: dict[str, str]) -> d
         results["application"] = None
 
     # ===============> enrichment part <===============================
-    nvd_file = os.getenv("NVD_FILE", "/home/FYP-Aniketos/CVE-all.json")
-    combined_result = {}
+    # Default to workspace data directory for Windows compatibility; can be overridden by NVD_FILE env var
+    default_nvd_path = os.path.join(os.path.dirname(__file__), "..", "..", "..", "data", "CVE-all.json")
+    nvd_file = os.getenv("NVD_FILE", default_nvd_path)
+    combined_result = {
+        "status": "unavailable",
+        "reason": "Network enrichment was not executed."
+    }
     if os.path.exists(nvd_file):
         try:
             enrich_results = []
@@ -256,10 +261,21 @@ def get_scan_results(scan_id: str, target: str, report_ids: dict[str, str]) -> d
                 result_dict = json.loads(enrich_result.body.decode("utf-8"))
                 enrich_results.append(result_dict)
             combined_result = combine_results(enrich_results)
+            if isinstance(combined_result, dict):
+                combined_result["status"] = "available"
+                combined_result.pop("reason", None)
         except Exception as e:
             print(f"[WARN] Enrichment failed: {e} – skipping network_risk enrichment")
+            combined_result = {
+                "status": "unavailable",
+                "reason": f"Network enrichment failed: {str(e)}"
+            }
     else:
         print(f"[WARN] NVD file not found at {nvd_file} – skipping network_risk enrichment")
+        combined_result = {
+            "status": "unavailable",
+            "reason": f"NVD file not found at {nvd_file}"
+        }
 
     results["network_risk"] = combined_result
     save_json(results["network_risk"],

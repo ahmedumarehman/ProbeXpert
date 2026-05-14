@@ -7,6 +7,19 @@ const Log = require("./../Models/Log");
 const catchAsync = require("../utils/catchAsync");
 const Email = require("../utils/email");
 
+const getBearerToken = (req) => {
+  if (req.headers.authorization && req.headers.authorization.startsWith("Bearer ")) {
+    const token = req.headers.authorization.split(" ")[1];
+    return token && token !== "undefined" && token !== "null" ? token : null;
+  }
+
+  if (req.cookies?.jwt && req.cookies.jwt !== "undefined" && req.cookies.jwt !== "null") {
+    return req.cookies.jwt;
+  }
+
+  return null;
+};
+
 // signing token, setting default time limits
 const signToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -208,15 +221,7 @@ exports.logout = (req, res) => {
 
 exports.protect = catchAsync(async (req, res, next) => {
   // Getting token and check of it's there
-  let token;
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith("Bearer")
-  ) {
-    token = req.headers.authorization.split(" ")[1];
-  } else if (req.cookies.jwt) {
-    token = req.cookies.jwt;
-  }
+  const token = getBearerToken(req);
 
   if (!token) {
     return res
@@ -225,7 +230,14 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
 
   // Verification token
-  const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+  let decoded;
+  try {
+    decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+  } catch (err) {
+    return res.status(401).json({
+      message: "Invalid or expired session. Please log in again.",
+    });
+  }
 
   // Check if user still exists
   const currentUser = await User.findById(decoded.id);

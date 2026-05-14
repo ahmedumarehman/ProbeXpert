@@ -1,0 +1,24 @@
+[
+    {
+        "Domain": "echallan.psca.gop.pk",
+        "Dns_Records": {
+            "A": [
+                "104.21.39.223",
+                "172.67.149.95"
+            ],
+            "AAAA": [
+                "2606:4700:3037::6815:27df",
+                "2606:4700:3033::ac43:955f"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    }
+]

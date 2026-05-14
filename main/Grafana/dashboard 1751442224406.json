@@ -1458,7 +1458,7 @@
             "type": "yesoreyeram-infinity-datasource",
             "uid": "${DS_YESOREYERAM-INFINITY-DATASOURCE}"
           },
-          "description": "Organizations face significant risks, both functionally and reputationally, when information is exposed or services are left unsecured. ProbeXpert helps mitigate these risks by detecting open ports on targeted IP addresses. Each open port represents a potential vulnerability, increasing the likelihood of cyber incidents. The visualizations below illustrate detected open ports, vulnerabilities, and associated risk factors for each IP address. Risk is calculated independently per IP, clearly highlighting individual vulnerabilities and prioritizing attention based on exposure severity.",
+          "description": "Organizations face significant risks, both functionally and reputationally, when information is exposed or services are left unsecured. Sentinal360 helps mitigate these risks by detecting open ports on targeted IP addresses. Each open port represents a potential vulnerability, increasing the likelihood of cyber incidents. The visualizations below illustrate detected open ports, vulnerabilities, and associated risk factors for each IP address. Risk is calculated independently per IP, clearly highlighting individual vulnerabilities and prioritizing attention based on exposure severity.",
           "fieldConfig": {
             "defaults": {
               "color": {

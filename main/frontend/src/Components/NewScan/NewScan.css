@@ -142,6 +142,39 @@
     font-size: 0.9rem;
 }
 
+.scan-stage-progress {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-default);
+    display: grid;
+    gap: 0.65rem;
+}
+
+.scan-stage-progress-head {
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.scan-stage-item {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.scan-stage-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+}
+
+.scan-stage-meta span:last-child {
+    color: var(--color-text-muted);
+}
+
 .scan-inline-error {
     margin-top: 0.5rem;
     color: #fca5a5;

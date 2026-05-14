@@ -1,0 +1,35 @@
+[
+    {
+        "Domain": "pakistan.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "203.101.184.84"
+            ],
+            "AAAA": [
+                "2407:9e00:50:1:1:1:a1:1"
+            ],
+            "MX": [
+                "email.pakistan.gov.pk. 10",
+                "mx01.ntc.net.pk. 0"
+            ],
+            "NS": [
+                "ns3.rapidcompute.com.",
+                "ns5.ntc.net.pk.",
+                "ns4.ntc.net.pk.",
+                "ns.cyber.net.pk.",
+                "ns4.rapidcompute.com."
+            ],
+            "TXT": [
+                "\"v=spf1 a:mail.pakistan.gov.pk a:mail.heritage.pakistan.gov.pk a:mail.pmc.pakistan.gov.pk mx ip4:43.250.84.95 ip4:175.107.33.140 ip4:202.83.164.184 ip4:202.83.164.182 ip4:43.250.84.61 -all\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "ns3.rapidcompute.com. dns-services\\@cyber.net.pk. 2019022937 600 60 604800 600"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 2.9,
+        "Health_Status": "Good"
+    }
+]

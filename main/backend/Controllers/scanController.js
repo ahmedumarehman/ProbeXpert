@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const Scan = require('../Models/Scan');
+const Target = require('../Models/Target');
+const User = require('../Models/User');
 const {
   Result,
   DnsResult,
@@ -19,6 +21,69 @@ const {
   ApplicationReports
 } = require("../Models/Result");
 const axios = require('axios');
+
+function toFiniteNumber(value) {
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : null;
+}
+
+function getApplicationRiskScore(applicationSecurity) {
+  if (!applicationSecurity || typeof applicationSecurity !== 'object') {
+    return null;
+  }
+
+  const directScore = toFiniteNumber(applicationSecurity?.risk?.score);
+  if (directScore !== null) return directScore;
+
+  const nestedScore = toFiniteNumber(applicationSecurity?.risk?.risk?.score);
+  if (nestedScore !== null) return nestedScore;
+
+  const legacyRiskScore = toFiniteNumber(applicationSecurity?.Risk?.risk?.score);
+  if (legacyRiskScore !== null) return legacyRiskScore;
+
+  const legacyDirectScore = toFiniteNumber(applicationSecurity?.Risk?.score);
+  if (legacyDirectScore !== null) return legacyDirectScore;
+
+  return null;
+}
+
+function calculateApplicationRiskFromAlerts(alerts = []) {
+  if (!Array.isArray(alerts) || alerts.length === 0) {
+    return null;
+  }
+
+  const riskWeights = {
+    informational: 0.25,
+    low: 3,
+    medium: 5,
+    high: 10,
+  };
+
+  const totalAlerts = alerts.length;
+  if (!totalAlerts) {
+    return null;
+  }
+
+  const totalWeightedScore = alerts.reduce((sum, alert) => {
+    const key = String(alert?.risk || '').trim().toLowerCase();
+    return sum + (riskWeights[key] || 0);
+  }, 0);
+
+  const maxPossibleScore = Object.values(riskWeights).reduce((a, b) => a + b, 0) * totalAlerts;
+  if (!maxPossibleScore) {
+    return null;
+  }
+
+  const score = Number(((totalWeightedScore / maxPossibleScore) * 100).toFixed(2));
+
+  let level = 'Minimal';
+  if (score >= 8) level = 'Critical';
+  else if (score >= 6) level = 'High';
+  else if (score >= 4) level = 'Medium';
+  else if (score >= 2) level = 'Low';
+
+  return { score, level };
+}
 
 /**
  * addScan
@@ -148,6 +213,44 @@ async function stopScan(req, res) {
 }
 
 /**
+ * deleteScan
+ * Permanently removes a scan and its linked result document so it disappears from the UI.
+ */
+async function deleteScan(req, res) {
+  try {
+    const { scanId } = req.params;
+    if (!scanId) return res.status(400).json({ error: 'Scan ID is required.' });
+
+    const scan = await Scan.findOne({ _id: scanId, user: req.user._id });
+    if (!scan) {
+      return res.status(404).json({ error: 'Scan not found or not yours.' });
+    }
+
+    const targetId = scan.target;
+
+    const scansForTarget = await Scan.find({ target: targetId, user: req.user._id });
+    const resultIds = scansForTarget
+      .map((item) => item.results)
+      .filter(Boolean)
+      .map((id) => id.toString());
+
+    if (resultIds.length > 0) {
+      await Result.deleteMany({ _id: { $in: resultIds } });
+    }
+
+    await Scan.deleteMany({ target: targetId, user: req.user._id });
+
+    await User.findByIdAndUpdate(req.user._id, { $pull: { targets: targetId } }, { new: true });
+
+    await Target.findByIdAndDelete(targetId);
+
+    return res.status(200).json({ message: 'Scan and target removed successfully.' });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Internal Server Error' });
+  }
+}
+
+/**
  * postResults
  * Processes scan results from the request body and updates the appropriate documents.
  */
@@ -255,12 +358,27 @@ const postResults = async (req, res) => {
     // Map overall metrics using new key names.
     let networkSecurityData = {};
     if (results.network_risk && typeof results.network_risk === "object") {
-      networkSecurityData["Overall Average Risk Factor (%)"] =
-        results.network_risk["Overall Average Risk Factor (%)"];
-      networkSecurityData["Total Vulnerabilities"] =
-        results.network_risk["Total Vulnerabilities"];
-      networkSecurityData["Average Vulnerability Time (AVT)"] =
-        results.network_risk["Average Vulnerability Time (AVT)"];
+      const networkOverallRisk = toFiniteNumber(results.network_risk["Overall Average Risk Factor (%)"]);
+      if (networkOverallRisk !== null) {
+        networkSecurityData["Overall Average Risk Factor (%)"] = networkOverallRisk;
+      }
+
+      const totalVulnerabilities = toFiniteNumber(results.network_risk["Total Vulnerabilities"]);
+      if (totalVulnerabilities !== null) {
+        networkSecurityData["Total Vulnerabilities"] = totalVulnerabilities;
+      }
+
+      const averageVulnerabilityTime = toFiniteNumber(results.network_risk["Average Vulnerability Time (AVT)"]);
+      if (averageVulnerabilityTime !== null) {
+        networkSecurityData["Average Vulnerability Time (AVT)"] = averageVulnerabilityTime;
+      }
+
+      if (results.network_risk.status) {
+        networkSecurityData.status = String(results.network_risk.status);
+      }
+      if (results.network_risk.reason) {
+        networkSecurityData.reason = String(results.network_risk.reason);
+      }
 
       let ipVariableIds = [];
       if (results.network_risk["IP Variables"] && Array.isArray(results.network_risk["IP Variables"])) {
@@ -304,7 +422,7 @@ const postResults = async (req, res) => {
     // Expected structure: { status, result: { Domain, risk, Alerts, Report } }
     let applicationSecurityDoc;
     if (results.application) {
-      const appSec = results.application.result; // Note: the result is now directly under application.
+      const appSec = results.application.result || results.application; // Note: support both wrapped and direct structures.
       let alertIds = [];
       if (appSec.Alerts && Array.isArray(appSec.Alerts)) {
         for (const alert of appSec.Alerts) {
@@ -317,9 +435,16 @@ const postResults = async (req, res) => {
         const reportDoc = await ApplicationReports.create(appSec.Report);
         reportIds.push(reportDoc._id);
       }
+      const appRisk = appSec?.risk
+        ?? appSec?.Risk
+        ?? (() => {
+          const fallbackRisk = calculateApplicationRiskFromAlerts(appSec?.Alerts || []);
+          return fallbackRisk ? { risk: fallbackRisk } : undefined;
+        })();
+
       const appSecData = {
         Domain: appSec.Domain,
-        risk: appSec.risk ? appSec.risk : undefined,
+        risk: appRisk ? appRisk : undefined,
         alerts: alertIds,
         reports: reportIds
       };
@@ -430,6 +555,8 @@ async function getScan(req, res, next) {
       return res.status(404).json({ success: false, message: 'Scan not found' });
     }
 
+    let scanStages = null;
+
     // Only poll external progress if the scan is still actively running (not cancelled or complete)
     if (scan.status !== 'Cancelled' && scan.progress < 100) {
       try {
@@ -444,6 +571,10 @@ async function getScan(req, res, next) {
             progress: response.data.progress
           });
           scan.progress = response.data.progress;
+        }
+
+        if (response.data?.scan_stages) {
+          scanStages = response.data.scan_stages;
         }
       } catch (error) {
         console.error('Error getting scan progress:', error);
@@ -460,14 +591,22 @@ async function getScan(req, res, next) {
     };
 
     // Network Security Risk
-    if (scan.results?.networkSecurity?.["Overall Average Risk Factor (%)"]) {
-      riskFactors.network = scan.results.networkSecurity["Overall Average Risk Factor (%)"]/10;
+    const networkRiskValue = toFiniteNumber(scan.results?.networkSecurity?.["Overall Average Risk Factor (%)"]);
+    if (networkRiskValue !== null) {
+      riskFactors.network = networkRiskValue / 10;
       riskFactors.count++;
     }
 
     // Application Security Risk
-    if (scan.results?.applicationSecurity?.risk?.score) {
-      riskFactors.application = scan.results.applicationSecurity.risk.score;
+    let applicationRiskScore = getApplicationRiskScore(scan.results?.applicationSecurity);
+    if (applicationRiskScore === null) {
+      const fallbackRisk = calculateApplicationRiskFromAlerts(scan.results?.applicationSecurity?.alerts || []);
+      if (fallbackRisk) {
+        applicationRiskScore = fallbackRisk.score;
+      }
+    }
+    if (applicationRiskScore !== null) {
+      riskFactors.application = applicationRiskScore;
       riskFactors.count++;
     }
 
@@ -495,6 +634,7 @@ async function getScan(req, res, next) {
       success: true,
       data: {
         ...scan.toObject(),
+        scanStages,
         riskFactors: {
           network: riskFactors.network,
           application: riskFactors.application,
@@ -696,6 +836,8 @@ async function getScans(req, res, next) {
       .populate('target', 'domainOrIP riskFactor')
       .sort({ createdAt: -1 });
 
+    const scanStagesById = {};
+
     for (const scan of scans) {
       if (scan.progress >= 100 || scan.status === 'Cancelled' || !scan.target?.domainOrIP) continue;
 
@@ -711,14 +853,24 @@ async function getScans(req, res, next) {
             progress: response.data.progress
           });
         }
+
+        if (response.data?.scan_stages) {
+          scanStagesById[scan._id.toString()] = response.data.scan_stages;
+        }
       } catch (error) {
         console.error(`Error refreshing scan progress for ${scan._id}:`, error.message);
       }
     }
 
+    const scansPayload = scans.map((scan) => {
+      const scanObject = scan.toObject();
+      scanObject.scanStages = scanStagesById[scan._id.toString()] || null;
+      return scanObject;
+    });
+
     return res.status(200).json({
       success: true,
-      data: scans
+      data: scansPayload
     });
   } catch (error) {
     next(error);
@@ -727,6 +879,7 @@ async function getScans(req, res, next) {
 
 module.exports = {
   stopScan,
+  deleteScan,
   addScan,
   getScan,
   getScanApplicationSecurity,

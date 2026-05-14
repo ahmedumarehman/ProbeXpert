@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { CompanyIcon, DashboardIcon, PluginIcon, ProbeXpertIcon, ProfileIcon, ResultsIcon, ScanIcon } from '../../Components/Icons/Icons';
+import { CompanyIcon, DashboardIcon, PluginIcon, Sentinal360Icon, ProfileIcon, ResultsIcon, ScanIcon } from '../../Components/Icons/Icons';
 import { createTheme } from '@mui/material/styles';
 import { AppProvider } from '@toolpad/core/AppProvider';
 import { DashboardLayout } from '@toolpad/core/DashboardLayout';
@@ -14,6 +14,9 @@ import { UserContext } from '../../Contexts/UserProvider';
 import AddPlugin from '../../Components/AddPlugin/AddPlugin';
 import Plugins from '../../Components/Plugins/Plugins';
 import Companies from '../../Components/Companies/Companies';
+import About from '../About/About';
+import Partners from '../Partners/Partners';
+import ContactUs from '../ContactUs/ContactUs';
 
 const customTheme = createTheme({
     cssVariables: {
@@ -135,9 +138,18 @@ function Dashboard() {
                 { segment: 'account-activity', title: 'Account Activity' },
             ],
         },
+        {
+            segment: 'px-admin/company',
+            title: 'Company',
+            icon: <CompanyIcon />,
+            children: [
+                { segment: 'px-admin/company/about', title: 'About' },
+                { segment: 'px-admin/company/partners', title: 'Partners' },
+                { segment: 'px-admin/company/contact-us', title: 'Contact Us' },
+            ],
+        },
     ];
 
-    // Define navigation for standard user role
     const userNavigation = [
         {
             segment: 'px-admin/dashboard/home',
@@ -169,6 +181,16 @@ function Dashboard() {
             icon: <ResultsIcon />,
             children: [],
         },
+        {
+            segment: 'px-admin/company',
+            title: 'Company',
+            icon: <CompanyIcon />,
+            children: [
+                { segment: 'px-admin/company/about', title: 'About' },
+                { segment: 'px-admin/company/partners', title: 'Partners' },
+                { segment: 'px-admin/company/contact-us', title: 'Contact Us' },
+            ],
+        },
     ];
 
     const [NAVIGATION, setNAVIGATION] = useState(user?.role === 'admin' ? adminNavigation : userNavigation);
@@ -182,7 +204,7 @@ function Dashboard() {
             navigation={NAVIGATION.map(item => ({
                 ...item,
                 element: (
-                    <NavLink to={item.segment} className={isCollapsed ? 'collapsed-nav' : ''}>
+                    <NavLink to={`/${item.segment}`} className={isCollapsed ? 'collapsed-nav' : ''}>
                         {item.icon}
                         {!isCollapsed && <span className="nav-title">{item.title}</span>}
                     </NavLink>
@@ -190,13 +212,13 @@ function Dashboard() {
                 children: item.children?.map(subItem => ({
                     ...subItem,
                     element: (
-                        <NavLink to={subItem.segment} className={isCollapsed ? 'collapsed-nav' : ''}>
+                        <NavLink to={`/${subItem.segment}`} className={isCollapsed ? 'collapsed-nav' : ''}>
                             {!isCollapsed && subItem.title}
                         </NavLink>
                     )
                 }))
             }))}
-            branding={{ logo: <ProbeXpertIcon />, title: "" }}
+            branding={{ logo: <Sentinal360Icon />, title: "" }}
             theme={customTheme}
         >
             <DashboardLayout 
@@ -225,6 +247,10 @@ function Dashboard() {
                     <Route path="/results/:scanId" element={<ResultOverview />} />
                     <Route path="/plugins/add-plugin" element={<AddPlugin />} />
                     <Route path="/plugins/installed-plugins" element={<Plugins />} />
+                    <Route path="/px-admin/company" element={<About />} />
+                    <Route path="/px-admin/company/about" element={<About />} />
+                    <Route path="/px-admin/company/partners" element={<Partners />} />
+                    <Route path="/px-admin/company/contact-us" element={<ContactUs />} />
                     <Route path="/*" element={<Uauamnmt />} />
                 </Routes>
             </DashboardLayout>

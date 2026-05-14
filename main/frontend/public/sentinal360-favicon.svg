@@ -1,0 +1,22 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sgrad" x1="52" y1="22" x2="168" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93F0F4"/>
+      <stop offset="1" stop-color="#2E9FE2"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 22C164 22 195 42 201 72V117C201 154 171 188 128 208C85 188 55 154 55 117V72C61 42 92 22 128 22Z" fill="url(#sgrad)"/>
+  <path d="M128 38C152 38 170 56 170 79V90H86V79C86 56 104 38 128 38Z" fill="#2C2A75"/>
+  <path d="M128 48C144 48 156 60 156 76V82H100V76C100 60 112 48 128 48Z" fill="#FFFFFF"/>
+  <path d="M128 56C137 56 144 63 144 72V77H112V72C112 63 119 56 128 56Z" fill="#2C2A75"/>
+  <circle cx="128" cy="121" r="53" fill="#FFFFFF"/>
+  <circle cx="128" cy="121" r="47" fill="#EFFFFF"/>
+  <path d="M128 83c-21 0-38 17-38 38 0 14 6 26 16 35v-12c-6-7-10-15-10-23 0-18 14-32 32-32s32 14 32 32c0 8-4 16-10 23v12c10-9 16-21 16-35 0-21-17-38-38-38z" fill="#6DDCF7"/>
+  <path d="M128 92c-15 0-27 12-27 27 0 10 4 19 11 26v-11c-3-4-5-8-5-15 0-12 9-21 21-21s21 9 21 21c0 7-2 11-5 15v11c7-7 11-16 11-26 0-15-12-27-27-27z" fill="#42BFEF"/>
+  <path d="M128 101c-10 0-18 8-18 18 0 7 3 13 8 17v-12c0-4 4-7 10-7s10 3 10 7v12c5-4 8-10 8-17 0-10-8-18-18-18z" fill="#2EA8E6"/>
+  <path d="M106 109c2 0 4 2 4 4v29c0 2-2 4-4 4s-4-2-4-4v-29c0-2 2-4 4-4z" fill="#42BFEF"/>
+  <path d="M118 104c2 0 4 2 4 4v38c0 2-2 4-4 4s-4-2-4-4v-38c0-2 2-4 4-4z" fill="#42BFEF"/>
+  <path d="M128 100c2 0 4 2 4 4v46c0 2-2 4-4 4s-4-2-4-4v-46c0-2 2-4 4-4z" fill="#42BFEF"/>
+  <path d="M138 104c2 0 4 2 4 4v38c0 2-2 4-4 4s-4-2-4-4v-38c0-2 2-4 4-4z" fill="#42BFEF"/>
+  <path d="M150 109c2 0 4 2 4 4v29c0 2-2 4-4 4s-4-2-4-4v-29c0-2 2-4 4-4z" fill="#42BFEF"/>
+</svg>

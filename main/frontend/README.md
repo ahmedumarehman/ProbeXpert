@@ -1,6 +1,6 @@
-# Getting Started with Create React App
+# Sentinal360 Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project powers the Sentinal360 security scanning platform.
 
 ## Available Scripts
 

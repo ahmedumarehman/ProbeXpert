@@ -32,6 +32,17 @@ function NewScan() {
     const [validationError, setValidationError] = useState('');
     const [nowTs, setNowTs] = useState(Date.now());
 
+    const buildAuthHeaders = () => {
+        const token = Cookies.get("token");
+        if (!token || token === "undefined" || token === "null") {
+            return null;
+        }
+
+        return {
+            Authorization: `Bearer ${token}`,
+        };
+    };
+
     useEffect(() => {
         const timer = setInterval(() => setNowTs(Date.now()), 1000);
         return () => clearInterval(timer);
@@ -52,37 +63,31 @@ function NewScan() {
     };
 
     useEffect(() => {
-        const refreshScans = async () => {
+        const fetchScans = async () => {
+            const headers = buildAuthHeaders();
+            if (!headers) return;
+
             try {
-                const token = Cookies.get("token");
-
-                const response = await axios.get('http://localhost:8000/api/v1/scans/getScans', {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
-
-                const { data } = response;
-                setPreviousScans(data?.data || []);
-                if (data && data.data && data.data.length > 0 && typeof data.data[0].progress === 'number') {
-                    setProgress(data.data[0].progress);
-                } else {
-                    setProgress(0);
-                }
+                const response = await axios.get('http://localhost:8000/api/v1/scans/getScans', { headers });
+                const scans = response.data.data || [];
+                setPreviousScans(scans);
             } catch (error) {
-                console.error('Error fetching scan progress:', error);
+                console.error("Error fetching scans:", error);
             }
         };
 
-        const interval = setInterval(() => {
-            if (progress < 100) {
-                refreshScans();
-            }
-        }, 5000);
+        let pollingInterval = setInterval(fetchScans, 5000); // Poll every 5 seconds
 
-        refreshScans();
-        return () => clearInterval(interval);
-    }, [progress]);
+        // Initial fetch
+        fetchScans();
+
+        // Cleanup on unmount
+        return () => {
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+            }
+        };
+    }, []); // This effect runs once on mount
 
     const getPreviousScans = async () => {
         try {
@@ -118,7 +123,12 @@ function NewScan() {
         setProgress(0);
         setErr('');
         setIsSubmitting(true);
-        const token = Cookies.get("token");
+        const authHeaders = buildAuthHeaders();
+        if (!authHeaders) {
+            setErr('Please log in again before starting a scan.');
+            setIsSubmitting(false);
+            return;
+        }
         try {
             await axios.post(
                 "http://localhost:8000/api/v1/scans/initiateScan",
@@ -126,7 +136,7 @@ function NewScan() {
                 {
                     headers: {
                         "Content-Type": "application/json",
-                        Authorization: `Bearer ${token}`,
+                        ...authHeaders,
                     },
                 }
             );
@@ -143,9 +153,13 @@ function NewScan() {
         if (!scanId) return;
         setIsStopping(true);
         try {
-            const token = Cookies.get('token');
+            const authHeaders = buildAuthHeaders();
+            if (!authHeaders) {
+                setErr('Please log in again before stopping a scan.');
+                return;
+            }
             await axios.delete(`http://localhost:8000/api/v1/scans/cancelScan/${scanId}`, {
-                headers: { Authorization: `Bearer ${token}` },
+                headers: authHeaders,
             });
             setErr('');
             await getPreviousScans();
@@ -160,6 +174,46 @@ function NewScan() {
     const totalScans = previousScans.length;
     const completedScans = previousScans.filter((scan) => scan.progress === 100).length;
     const runningScan = previousScans.find((scan) => scan.progress < 100);
+    const stageDisplayOrder = ['BaseScan', 'FnFScan', 'DiscoveryScan', 'HostScan', 'SystemScan'];
+    const stageLabelMap = {
+        BaseScan: 'Base',
+        FnFScan: 'Full & Fast',
+        DiscoveryScan: 'Discovery',
+        HostScan: 'Host',
+        SystemScan: 'System',
+    };
+
+    const getStageProgress = (stageData) => {
+        if (!stageData || typeof stageData !== 'object') return 0;
+        const status = (stageData.Status || '').toLowerCase();
+        const rawProgress = Number(stageData.Progress);
+
+        if (status === 'done') return 100;
+        if (Number.isFinite(rawProgress)) {
+            if (rawProgress < 0) return 100;
+            if (rawProgress > 100) return 100;
+            if (rawProgress < 0) return 0;
+            return rawProgress;
+        }
+        return 0;
+    };
+
+    const getStageStatus = (stageData) => {
+        if (!stageData || typeof stageData !== 'object') return 'Queued';
+        const status = (stageData.Status || '').trim();
+        return status || 'Queued';
+    };
+
+    const activeScanStages = stageDisplayOrder.map((stageKey) => {
+        const stageData = activeScan?.scanStages?.[stageKey] || null;
+        return {
+            key: stageKey,
+            label: stageLabelMap[stageKey],
+            progress: getStageProgress(stageData),
+            status: getStageStatus(stageData),
+        };
+    });
+
     const activeScanElapsed = activeScan
         ? formatElapsed(
             activeScan.createdAt,
@@ -292,6 +346,24 @@ function NewScan() {
                                 <span>Elapsed</span>
                                 <strong>{activeScanElapsed}</strong>
                             </div>
+
+                            {activeScan && activeScan.scanType === 'Deep' && (
+                                <div className='scan-stage-progress'>
+                                    <div className='scan-stage-progress-head'>Deep Task Progress</div>
+                                    {activeScanStages.map((stage) => (
+                                        <div className='scan-stage-item' key={stage.key}>
+                                            <div className='scan-stage-meta'>
+                                                <span>{stage.label}</span>
+                                                <span>{stage.status} • {Math.round(stage.progress)}%</span>
+                                            </div>
+                                            <ProgressBar
+                                                animated={stage.progress > 0 && stage.progress < 100}
+                                                now={stage.progress}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                         {err !== "" && (<Alert variant='danger' className='mt-4'>
                             {err}

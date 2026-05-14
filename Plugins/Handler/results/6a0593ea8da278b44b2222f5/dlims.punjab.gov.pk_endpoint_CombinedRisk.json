@@ -1,0 +1,4 @@
+{
+    "status": "unavailable",
+    "reason": "Network enrichment failed: 'NoneType' object is not iterable"
+}

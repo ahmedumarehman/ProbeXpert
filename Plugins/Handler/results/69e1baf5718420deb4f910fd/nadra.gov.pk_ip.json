@@ -1,0 +1,1401 @@
+[
+    {
+        "Domain": "mobid.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ecprts-dev-api.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ecprts-mgt.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "cis.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "damfund.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "fijiweb.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "onlinemrp.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "av.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ecprts-training-api.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "cnrs.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nsisb-excas01.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "svpn.nadra.gov.pk",
+        "IP": "58.27.228.25",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "58.27.228.25",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "National Wimax/IMS environment",
+            "Domain": "wateen.com",
+            "Hostnames": [
+                "58-27-228-25.wateen.net"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "smtp.nadra.gov.pk",
+        "IP": "115.186.143.3",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.3",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "smtp.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "smtp02.nadra.gov.pk",
+        "IP": "115.186.143.3",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.3",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "smtp.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "family.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "mrp-personalization.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nphp.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "overseasvoting1.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "verisys.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "palp.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "cmsfia.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "payslip.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "sindhsuccession.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ksmg2out.nadra.gov.pk",
+        "IP": "115.186.143.28",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.28",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "ksmg2out.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "rcmsapi.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "bvs.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "overseasvoting.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "careers.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "rtir.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nishan.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "visa.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ecprts-training-mgt.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "webcon.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "pals.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "fatatdp.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "hbltracking.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "taxnet.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nims.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "casarray.nadra.gov.pk",
+        "IP": "115.186.143.228",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.228",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "115-186-143-228.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "fijiapi.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "access.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "acc.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "overseasvoting2.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "sda.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "tenders.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "govtemployee.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "rcmsapibeta.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ecprts-training-ops.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ecprts-training.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "esahulat-cms.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "mail1.nadra.gov.pk",
+        "IP": "58.27.228.219",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "58.27.228.219",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "National Wimax/IMS environment",
+            "Domain": "wateen.com",
+            "Hostnames": [
+                "58-27-228-219.wateen.net"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "rcms.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "e-visa.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "esahulat.nadra.gov.pk",
+        "IP": "199.46.39.166",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "199.46.39.166",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "US",
+            "CountryName": "United States of America",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "id.nadra.gov.pk",
+        "IP": "199.46.39.31",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "199.46.39.31",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "US",
+            "CountryName": "United States of America",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "www.nadra.gov.pk",
+        "IP": "23.61.202.108",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.108",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-108.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ehsaaslabour.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nphpws.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nsisb-excas02.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "crms.nadra.gov.pk",
+        "IP": "58.27.228.105",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "58.27.228.105",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "National Wimax/IMS environment",
+            "Domain": "wateen.com",
+            "Hostnames": [
+                "58-27-228-105.wateen.net"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "e-sahulat.nadra.gov.pk",
+        "IP": "23.213.43.209",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.213.43.209",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-213-43-209.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "pal.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "nphp-portal.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "gps.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "fc.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "kpsuccession.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ecprts-api.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "rtsapi.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "unhcr.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "smtp01.nadra.gov.pk",
+        "IP": "115.186.143.3",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.3",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "smtp.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ebil.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "rcmsbeta.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "supremecourt.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "www.email.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ehsaas.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "ictsuccession.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ns.nadra.gov.pk",
+        "IP": "115.186.143.221",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.221",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "ns.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "legalcms.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "as.nadra.gov.pk",
+        "IP": "115.186.143.205",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.205",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "115-186-143-205.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "rts.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "fmdirect.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "autodiscover.nadra.gov.pk",
+        "IP": "199.46.39.165",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "199.46.39.165",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "US",
+            "CountryName": "United States of America",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "complaints.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "pakidtracking.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "verification.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "identity.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "pmnhp.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "email.nadra.gov.pk",
+        "IP": "199.46.39.165",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "199.46.39.165",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "US",
+            "CountryName": "United States of America",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ns1.nadra.gov.pk",
+        "IP": "115.186.143.217",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "115.186.143.217",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "Nayatel (Pvt) Ltd",
+            "Domain": "nayatel.com",
+            "Hostnames": [
+                "ns1.nadra.gov.pk"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ecprts-ops.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "mail.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nser.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "cdcp.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "poa.nadra.gov.pk",
+        "IP": "23.61.202.111",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "23.61.202.111",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "SG",
+            "CountryName": "Singapore",
+            "UsageType": "Data Center/Web Hosting/Transit",
+            "ISP": "Akamai Technologies, Inc.",
+            "Domain": "akamai.com",
+            "Hostnames": [
+                "a23-61-202-111.deploy.static.akamaitechnologies.com"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "ecp.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "nphp-ws.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    },
+    {
+        "Domain": "generic.nadra.gov.pk",
+        "IP": "58.27.228.187",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "58.27.228.187",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Fixed Line ISP",
+            "ISP": "National Wimax/IMS environment",
+            "Domain": "wateen.com",
+            "Hostnames": [
+                "58-27-228-187.wateen.net"
+            ],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    },
+    {
+        "Domain": "cpr.nadra.gov.pk",
+        "error": "Unable to resolve domain to an IP"
+    }
+]

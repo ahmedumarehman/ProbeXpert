@@ -1,0 +1,1794 @@
+[
+    {
+        "Domain": "mobid.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-dev-api.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-mgt.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "cis.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "damfund.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "fijiweb.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "onlinemrp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "av.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-training-api.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "cnrs.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nsisb-excas01.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "svpn.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "58.27.228.25"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "smtp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.3"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "smtp02.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.3"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "family.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "mrp-personalization.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nphp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "overseasvoting1.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "verisys.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "palp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "cmsfia.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "payslip.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "sindhsuccession.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "sindhsuccession.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ksmg2out.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.28"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rcmsapi.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "bvs.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "overseasvoting.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "careers.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.113",
+                "104.88.70.129"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "careers.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rtir.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nishan.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "nishan.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "visa.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "visa.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-training-mgt.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "webcon.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "pals.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "fatatdp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.113",
+                "104.88.70.129"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "fatatdp.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "hbltracking.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "taxnet.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nims.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "23.213.43.218",
+                "23.213.43.209"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "edge-nims.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "casarray.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.228"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "fijiapi.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "access.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "acc.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "overseasvoting2.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "sda.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "tenders.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.129",
+                "104.88.70.113"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "tenders.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "govtemployee.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rcmsapibeta.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-training-ops.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-training.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "esahulat-cms.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.113",
+                "104.88.70.129"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "esahulat-cms.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "mail1.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "58.27.228.219"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rcms.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "e-visa.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "esahulat.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "199.46.39.166"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "c08b86e1140914dd26d2677deffefecd-esahulat.prolexic.nadra.gov.pk.akadns.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "id.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "199.46.39.31"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "dcae4b219006031b8ad2323de12f68b7-id.prolexic.nadra.gov.pk.akadns.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "www.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "edge-www.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ehsaaslabour.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nphpws.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nsisb-excas02.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "crms.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "58.27.228.105"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "2ce81c88c4f185f6c57cfd46a604ed31-crms.nadra.gov.pk.akadns.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "e-sahulat.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.129",
+                "104.88.70.113"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "e-sahulat.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "pal.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "pal.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nphp-portal.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "gps.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "fc.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "kpsuccession.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.129",
+                "104.88.70.113"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "kpsuccession.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-api.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rtsapi.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "96.17.96.29",
+                "96.17.96.5"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "rtsapi.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "unhcr.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "smtp01.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.3"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ebil.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "23.213.43.209",
+                "23.213.43.218"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "ebil.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rcmsbeta.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "supremecourt.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "23.213.43.218",
+                "23.213.43.209"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "supremecourt.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "www.email.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ehsaas.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ictsuccession.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.113",
+                "104.88.70.129"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "ictsuccession.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ns.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.221"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "legalcms.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "as.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.205"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "rts.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "fmdirect.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "autodiscover.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "199.46.39.165"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "email.nadra.gov.pk."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "complaints.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "104.88.70.129",
+                "104.88.70.113"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "complaints.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "pakidtracking.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "verification.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "identity.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "pmnhp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "96.17.96.5",
+                "96.17.96.29",
+                "23.213.43.209",
+                "23.213.43.218"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "pmnhp.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "email.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "199.46.39.165"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "0eba891391055e0d295e0369e898ab03-email.prolexic.nadra.gov.pk.akadns.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ns1.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "115.186.143.217"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecprts-ops.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "mail.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nser.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "cdcp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "poa.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "23.61.202.108",
+                "23.61.202.111",
+                "23.213.43.218",
+                "23.213.43.209"
+            ],
+            "AAAA": [
+                "2600:1413:5000:12::1737:27ea",
+                "2600:1413:5000:12::1737:27eb"
+            ],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [
+                "poa.nadra.gov.pk.edgekey.net."
+            ],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.1,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "ecp.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "nphp-ws.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "generic.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "58.27.228.187"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 7.4,
+        "Health_Status": "High Severity"
+    },
+    {
+        "Domain": "cpr.nadra.gov.pk",
+        "Dns_Records": {
+            "A": [],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 8.9,
+        "Health_Status": "High Severity"
+    }
+]

@@ -1,0 +1,24 @@
+[
+    {
+        "Domain": "dlims.punjab.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "103.111.161.189",
+                "103.226.216.124"
+            ],
+            "AAAA": [],
+            "MX": [],
+            "NS": [],
+            "TXT": [
+                "\"google-site-verification=abcdef123_456wx789yz\"",
+                "\"v=spf1 include:_spf.punjab.gov.pk -all\""
+            ],
+            "CNAME": [],
+            "SOA": [],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 6.0,
+        "Health_Status": "Medium severity"
+    }
+]

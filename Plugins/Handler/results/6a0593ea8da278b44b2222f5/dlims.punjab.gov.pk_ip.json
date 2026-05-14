@@ -1,0 +1,33 @@
+[
+    {
+        "Domain": "dlims.punjab.gov.pk",
+        "IP": "103.111.161.189",
+        "Risk_Factor": 0,
+        "Health_Status": "Excelent",
+        "VirusTotal": {
+            "MaliciousVotes": 0,
+            "SuspiciousVotes": 0
+        },
+        "AbuseIPDB": {
+            "IPAddress": "103.111.161.189",
+            "IsPublic": true,
+            "IPVersion": 4,
+            "IsWhitelisted": false,
+            "AbuseConfidenceScore": 0,
+            "CountryCode": "PK",
+            "CountryName": "Pakistan",
+            "UsageType": "Government",
+            "ISP": "Punjab Information Technology Board",
+            "Domain": "pitb.gov.pk",
+            "Hostnames": [],
+            "IsTOR": false,
+            "TotalReports": 0,
+            "NumberofDistinct Users": 0,
+            "LastReportedAt": null,
+            "DetailedReports": []
+        },
+        "StatData": null,
+        "LineChart": null,
+        "BarChart": []
+    }
+]

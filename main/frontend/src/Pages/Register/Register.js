@@ -74,7 +74,7 @@ const Register = () => {
                 headers: { "Content-Type": "application/json" },
             });
             if (response.status === 201) {
-                Cookies.set("token", response.data.token, { expires: 7 });
+                Cookies.set("token", response.data.token, { expires: 7, path: "/" });
                 refreshUserData();
                 navigate("/");
             }
@@ -95,7 +95,7 @@ const Register = () => {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
-                        ProbXpert
+                        Sentinal360
                     </Link>
                     <h2>Join the platform</h2>
                     <p>Create your account and start securing your infrastructure with enterprise-grade vulnerability scanning.</p>

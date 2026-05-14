@@ -76,12 +76,14 @@ def get_scan_progress(data: ScanProgressRequest):
             return {
                 "scan_id": scan_id,
                 "progress": 100,
+                "scan_stages": {},
                 "results": response_data
             }
 
         return {
             "scan_id": scan_id,
             "progress": 0,
+            "scan_stages": {},
             "results": {}
         }
 
@@ -122,5 +124,7 @@ def get_scan_progress(data: ScanProgressRequest):
     return {
         "scan_id": scan_id,
         "progress": average_progress,
+        "scan_stages": progress_result,
+        "task_ids": task_ids,
         "results": response_data
     }

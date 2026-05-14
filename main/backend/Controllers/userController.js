@@ -1,15 +1,18 @@
 const jwt = require("jsonwebtoken");
 const User = require("../Models/User");
 
+const getBearerToken = (req) => {
+  if (req.headers.authorization && req.headers.authorization.startsWith("Bearer ")) {
+    const token = req.headers.authorization.split(" ")[1];
+    return token && token !== "undefined" && token !== "null" ? token : null;
+  }
+
+  return null;
+};
+
 const getuserbyId = async (req, res) => {
   try {
-    let token;
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer")
-    ) {
-      token = req.headers.authorization.split(" ")[1];
-    }
+    const token = getBearerToken(req);
 
     if (!token) {
       return res.status(401).json({
@@ -17,7 +20,15 @@ const getuserbyId = async (req, res) => {
         message: "Token must be provided",
       });
     }
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    let decoded;
+    try {
+      decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (err) {
+      return res.status(401).json({
+        status: "Failed",
+        message: "Invalid or expired session",
+      });
+    }
     const userId = decoded.id;
     // Find the user and the cart item with the given product
 

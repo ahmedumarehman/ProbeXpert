@@ -24,7 +24,7 @@ const HomePage = () => {
                     </h1>
                     <p className="hero-subtitle">
                         Discover vulnerabilities across your entire attack surface. 
-                        ProbeXpert combines endpoint scanning, application security, 
+                        Sentinal360 combines endpoint scanning, application security, 
                         DNS health checks, and IP reputation analysis in one unified platform.
                     </p>
                     <div className="hero-actions">
@@ -116,7 +116,7 @@ const HomePage = () => {
                 <div className="cta-glow" />
                 <div className="cta-content">
                     <h2>Ready to secure your infrastructure?</h2>
-                    <p>Get started with ProbeXpert in minutes. No complex setup required.</p>
+                    <p>Get started with Sentinal360 in minutes. No complex setup required.</p>
                     <div className="cta-actions">
                         <a href="/register" className="btn-hero-primary">Create Free Account</a>
                         <a href="/login" className="btn-hero-secondary">Sign In</a>
@@ -127,7 +127,7 @@ const HomePage = () => {
             {/* ═══ FOOTER ═══ */}
             <footer className="home-footer">
                 <div className="footer-content">
-                    <p>&copy; {new Date().getFullYear()} ProbeXpert. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Sentinal360. All rights reserved.</p>
                 </div>
             </footer>
         </div>

@@ -1,0 +1,36 @@
+[
+    {
+        "Domain": "punjab.gov.pk",
+        "Dns_Records": {
+            "A": [
+                "103.226.216.120"
+            ],
+            "AAAA": [],
+            "MX": [
+                "mx1.punjab.gov.pk. 0"
+            ],
+            "NS": [
+                "ns1.pitb.gov.pk.",
+                "ns2.pitb.gov.pk."
+            ],
+            "TXT": [
+                "\"google-site-verification=f88uOC5INzuuDOu1yND7iuWxgN8Zudf6Nm7iaDr_DoM\"",
+                "\"h1vw4jtgsw4t1ngn4wdjz3tzt6fw9m2n\"",
+                "\"v=spf1 include:_spf.punjab.gov.pk -all\"",
+                "\"google-site-verification=dlgL7PospMbrxPjJou1Ktg6chZOMnzObDOBzF8K7YJo\"",
+                "\"MS=BBAF24FBFFAD6CACBCFF25FCF2DB4F018718D5F9\"",
+                "\"google-site-verification=Iy6z-rW2Ao2sXFZ1lkozSjIPdi1jvTbdBVl26mnaWBs\"",
+                "\"google-gws-recovery-domain-verification=66621328\"",
+                "\"google-site-verification=sWt2jrRYO525afSL8uOSBv0GRsgoR30KWBStmoRApiQ\""
+            ],
+            "CNAME": [],
+            "SOA": [
+                "ns1.pitb.gov.pk. hostmaster.pitb.gov.pk. 2026041504 7200 3600 604800 3600"
+            ],
+            "DS": [],
+            "DNSKEY": []
+        },
+        "Risk_Factor": 3.1,
+        "Health_Status": "Good"
+    }
+]

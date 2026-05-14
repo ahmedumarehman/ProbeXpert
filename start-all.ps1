@@ -49,6 +49,10 @@ $handlerDir = Join-Path $projectRoot "Plugins\Handler"
 $backendDir = Join-Path $projectRoot "main\backend"
 $frontendDir = Join-Path $projectRoot "main\frontend"
 
+# Set NVD_FILE environment variable for network enrichment (Windows-compatible path)
+$nvdFile = Join-Path $projectRoot "data\CVE-all.json"
+$env:NVD_FILE = $nvdFile
+
 $pythonExe = "C:/Users/ahmed/AppData/Local/Programs/Python/Python314/python.exe"
 if (-not (Test-Path $pythonExe)) {
     $pythonExe = "python"
@@ -57,7 +61,7 @@ if (-not (Test-Path $pythonExe)) {
 Start-Process powershell -ArgumentList @(
     "-NoExit",
     "-Command",
-    "Set-Location '$handlerDir'; & '$pythonExe' run.py"
+    "`$env:NVD_FILE='$nvdFile'; Set-Location '$handlerDir'; & '$pythonExe' run.py"
 )
 
 Start-Process powershell -ArgumentList @(

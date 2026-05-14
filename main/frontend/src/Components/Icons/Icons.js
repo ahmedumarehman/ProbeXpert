@@ -1,10 +1,11 @@
 import React from 'react'
-import logo from './images/final logo.png'
+import logo from './images/file.svg'
 import commandLine from './images/command-line.png'
 import target from './images/target (1).png'
 import security from './images/security.png'
 import securityAudit from './images/security-audit.png'
-import logoDark from './images/final logo for light@4x.png'
+import logoDark from './images/sentinal360-logo-dark.svg'
+import logoLight from './images/sentinal360-logo-light.svg'
 
 
 function DashboardIcon() {
@@ -70,15 +71,15 @@ function ChevronUp() {
     )
 }
 
-function ProbeXpertIcon() {
+function Sentinal360Icon() {
     return (
-        <img src={logo} style={{ "maxWidth": "250px" }} alt='ProbeXpert Logo' />
+        <img src={logoLight} style={{ width: "150px", height: "auto", objectFit: "contain" }} alt='Sentinal360 Logo' />
     )
 }
 
-function ProbeXpertIconDark() {
+function Sentinal360IconDark() {
     return (
-        <img src={logoDark} width={250} alt='ProbeXpert Logo Dark' />
+        <img src={logoDark} style={{ width: "150px", height: "auto", objectFit: "contain" }} alt='Sentinal360 Logo Dark' />
     )
 }
 
@@ -100,4 +101,4 @@ function SecurityAuditIcon() {
     )
 }
 
-export { DashboardIcon, PluginIcon, ScanIcon, ResultsIcon, ProfileIcon, ProbeXpertIcon, ProbeXpertIconDark, CommandIcon, ChevronDown, ChevronUp, TargetIcon, SecurityIcon, SecurityAuditIcon, CompanyIcon };
+export { DashboardIcon, PluginIcon, ScanIcon, ResultsIcon, ProfileIcon, Sentinal360Icon, Sentinal360IconDark, CommandIcon, ChevronDown, ChevronUp, TargetIcon, SecurityIcon, SecurityAuditIcon, CompanyIcon };

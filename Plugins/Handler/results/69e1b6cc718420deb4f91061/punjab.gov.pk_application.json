@@ -1,0 +1,93 @@
+{
+    "status": "success",
+    "result": {
+        "Domain": "https://punjab.gov.pk",
+        "Risk": {
+            "risk": {
+                "score": 16.44,
+                "level": "Critical"
+            }
+        },
+        "Discovered URLs": [
+            "https://punjab.gov.pk/",
+            "https://punjab.gov.pk",
+            "https://punjab.gov.pk/robots.txt"
+        ],
+        "Alerts": [
+            {
+                "sourceid": "3",
+                "other": "The latest version of ZAP is 2.17.0",
+                "method": "GET",
+                "evidence": "",
+                "pluginId": "10116",
+                "cweid": "1104",
+                "confidence": "High",
+                "sourceMessageId": 1,
+                "wascid": "45",
+                "description": "The version of ZAP you are using to test your app is out of date and is no longer being updated.\nThe risk level is set based on how out of date your ZAP version is.",
+                "messageId": "1",
+                "inputVector": "",
+                "url": "https://punjab.gov.pk/",
+                "tags": {
+                    "CWE-1104": "https://cwe.mitre.org/data/definitions/1104.html"
+                },
+                "reference": "https://www.zaproxy.org/download/",
+                "solution": "Download the latest version of ZAP from https://www.zaproxy.org/download/ and install it.",
+                "alert": "ZAP is Out of Date",
+                "param": "",
+                "attack": "",
+                "name": "ZAP is Out of Date",
+                "risk": "Low",
+                "id": "0",
+                "alertRef": "10116"
+            }
+        ],
+        "Report": {
+            "@programName": "ZAP",
+            "@version": "2.16.0",
+            "@generated": "Fri, 17 Apr 2026 04:30:42",
+            "created": "2026-04-17T04:30:42.887559143Z",
+            "site": [
+                {
+                    "@name": "https://punjab.gov.pk",
+                    "@host": "punjab.gov.pk",
+                    "@port": "443",
+                    "@ssl": "true",
+                    "alerts": [
+                        {
+                            "pluginid": "10116",
+                            "alertRef": "10116",
+                            "alert": "ZAP is Out of Date",
+                            "name": "ZAP is Out of Date",
+                            "riskcode": "1",
+                            "confidence": "3",
+                            "riskdesc": "Low (High)",
+                            "desc": "<p>The version of ZAP you are using to test your app is out of date and is no longer being updated.</p><p>The risk level is set based on how out of date your ZAP version is.</p>",
+                            "instances": [
+                                {
+                                    "id": "0",
+                                    "uri": "https://punjab.gov.pk/",
+                                    "nodeName": null,
+                                    "method": "GET",
+                                    "param": "",
+                                    "attack": "",
+                                    "evidence": "",
+                                    "otherinfo": "The latest version of ZAP is 2.17.0"
+                                }
+                            ],
+                            "count": "1",
+                            "systemic": false,
+                            "solution": "<p>Download the latest version of ZAP from https://www.zaproxy.org/download/ and install it.</p>",
+                            "otherinfo": "<p>The latest version of ZAP is 2.17.0</p>",
+                            "reference": "<p>https://www.zaproxy.org/download/</p>",
+                            "cweid": "1104",
+                            "wascid": "45",
+                            "sourceid": "1"
+                        }
+                    ]
+                }
+            ],
+            "sequences": []
+        }
+    }
+}

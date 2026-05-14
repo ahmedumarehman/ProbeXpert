@@ -75,6 +75,16 @@
 .company-card h5 { color: var(--color-white); font-weight: 600; }
 .company-card .badge { font-weight: 500; padding: 0.5em 1em; border-radius: 6px; }
 
+.company-action-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.company-action-row .btn {
+    flex: 1 1 140px;
+}
+
 .risk-label-wrap {
     margin-top: 0.75rem;
     display: flex;

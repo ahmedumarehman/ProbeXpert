@@ -1,6 +1,6 @@
-# ProbXpert
+# Sentinal360
 
-ProbXpert is a modular cybersecurity scanning platform for discovering and assessing risks across domains, infrastructure, IP/DNS, and web applications.
+Sentinal360 is a modular cybersecurity scanning platform for discovering and assessing risks across domains, infrastructure, IP/DNS, and web applications.
 
 It combines:
 
