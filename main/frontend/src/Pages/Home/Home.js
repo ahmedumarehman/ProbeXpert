@@ -2,136 +2,318 @@ import React from 'react';
 import Header from '../../Components/Header/Header';
 import './Home.css';
 
+const ArrowIcon = () => (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path
+            d="M3.5 9h11m0 0-4.5-4.5M14.5 9l-4.5 4.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
+const ShieldIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M12 3 20 6v5c0 5.2-3.2 8.4-8 10-4.8-1.6-8-4.8-8-10V6l8-3Z" />
+        <path d="m8.5 12 2.2 2.2 4.8-5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+const GlobeIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-6.5-3.5-9S9.7 5.5 12 3Z" />
+    </svg>
+);
+
+const RadarIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M12 3.5V12l6.5 6.5M4.8 19.2 12 12" strokeLinecap="round" />
+    </svg>
+);
+
+const CodeIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+const StackIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+    </svg>
+);
+
+const ReportIcon = () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M5 3h10l4 4v14H5V3Z" />
+        <path d="M14 3v5h5M8 12h8M8 16h6" strokeLinecap="round" />
+    </svg>
+);
+
 const HomePage = () => {
+    const features = [
+        {
+            icon: <ShieldIcon />,
+            tone: 'cyan',
+            eyebrow: '01',
+            title: 'Network Vulnerability',
+            description: 'OpenVAS-powered assessment to identify exposed services, vulnerabilities, and security weaknesses.',
+        },
+        {
+            icon: <GlobeIcon />,
+            tone: 'purple',
+            eyebrow: '02',
+            title: 'Web Application Security',
+            description: 'OWASP ZAP-based application scanning for common web security risks and attack-surface visibility.',
+        },
+        {
+            icon: <RadarIcon />,
+            tone: 'orange',
+            eyebrow: '03',
+            title: 'Attack Surface Discovery',
+            description: 'Discover subdomains, inspect DNS information, and expand visibility across internet-facing assets.',
+        },
+        {
+            icon: <ShieldIcon />,
+            tone: 'green',
+            eyebrow: '04',
+            title: 'IP & DNS Intelligence',
+            description: 'Analyze IP and DNS information to surface configuration issues and useful security context.',
+        },
+        {
+            icon: <CodeIcon />,
+            tone: 'cyan',
+            eyebrow: '05',
+            title: 'Modular Scanner Architecture',
+            description: 'Use independent scanner services that can be extended without redesigning the core platform.',
+        },
+        {
+            icon: <ReportIcon />,
+            tone: 'purple',
+            eyebrow: '06',
+            title: 'Centralized Results',
+            description: 'Bring scan findings into one interface for review, investigation, and report generation.',
+        },
+    ];
+
     return (
         <div className="home-page">
             <Header />
 
-            {/* ═══ HERO SECTION ═══ */}
-            <section className="hero-section">
-                <div className="hero-bg-grid" />
-                <div className="hero-glow hero-glow-1" />
-                <div className="hero-glow hero-glow-2" />
-                <div className="hero-content">
-                    <div className="hero-badge">
-                        <span className="hero-badge-dot" />
-                        Next-Gen Security Platform
+            <main>
+                <section className="hero-section">
+                    <div className="hero-bg-grid" />
+                    <div className="hero-noise" />
+                    <div className="hero-glow hero-glow-1" />
+                    <div className="hero-glow hero-glow-2" />
+                    <div className="hero-scan-line" />
+
+                    <div className="hero-content">
+                        <div className="hero-badge">
+                            <span className="hero-badge-dot" />
+                            Unified Vulnerability Assessment
+                        </div>
+
+                        <div className="hero-kicker">
+                            <span className="hero-kicker-line" />
+                            <span>DISCOVER • ASSESS • REPORT</span>
+                            <span className="hero-kicker-line" />
+                        </div>
+
+                        <h1 className="hero-title">
+                            See your attack surface.
+                            <span className="text-gradient-hero"> Find what matters.</span>
+                        </h1>
+
+                        <p className="hero-subtitle">
+                            ProbeXpert brings network, web application, DNS, IP, and subdomain
+                            assessment into one security-focused platform.
+                        </p>
+
+                        <div className="hero-actions">
+                            <a href="/register" className="btn-hero-primary">
+                                Start a Security Scan
+                                <ArrowIcon />
+                            </a>
+                            <a href="/login" className="btn-hero-secondary">
+                                Open Dashboard
+                            </a>
+                        </div>
+
+                        <div className="hero-proof">
+                            <div className="hero-proof-item">
+                                <span className="hero-proof-dot" />
+                                Modular scanner services
+                            </div>
+                            <div className="hero-proof-item">
+                                <span className="hero-proof-dot" />
+                                Docker-ready architecture
+                            </div>
+                            <div className="hero-proof-item">
+                                <span className="hero-proof-dot" />
+                                Centralized findings
+                            </div>
+                        </div>
                     </div>
-                    <h1 className="hero-title">
-                        Comprehensive<br />
-                        <span className="text-gradient-hero">Vulnerability Assessment</span><br />
-                        Platform
-                    </h1>
-                    <p className="hero-subtitle">
-                        Discover vulnerabilities across your entire attack surface. 
-                        Sentinal360 combines endpoint scanning, application security, 
-                        DNS health checks, and IP reputation analysis in one unified platform.
-                    </p>
-                    <div className="hero-actions">
-                        <a href="/register" className="btn-hero-primary">
-                            Start Free Scan
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                        </a>
-                        <a href="/login" className="btn-hero-secondary">
-                            View Dashboard
-                        </a>
+
+                    <div className="hero-terminal" aria-hidden="true">
+                        <div className="terminal-header">
+                            <div className="terminal-dots">
+                                <span />
+                                <span />
+                                <span />
+                            </div>
+                            <span className="terminal-title">probxpert / security-engine</span>
+                            <span className="terminal-status">ONLINE</span>
+                        </div>
+                        <div className="terminal-body">
+                            <div><span className="terminal-muted">$</span> <span className="terminal-command">scan</span> --target example.com</div>
+                            <div className="terminal-row"><span className="terminal-ok">✓</span> Subdomain discovery <span>completed</span></div>
+                            <div className="terminal-row"><span className="terminal-ok">✓</span> DNS & IP analysis <span>completed</span></div>
+                            <div className="terminal-row"><span className="terminal-warn">!</span> Application scan <span>in progress</span></div>
+                            <div className="terminal-progress"><span /></div>
+                        </div>
                     </div>
+
                     <div className="hero-stats">
                         <div className="hero-stat">
-                            <span className="hero-stat-number">50K+</span>
-                            <span className="hero-stat-label">Vulnerabilities Found</span>
+                            <span className="hero-stat-number">4+</span>
+                            <span className="hero-stat-label">Core scanner services</span>
                         </div>
                         <div className="hero-stat-divider" />
                         <div className="hero-stat">
-                            <span className="hero-stat-number">99.9%</span>
-                            <span className="hero-stat-label">Uptime SLA</span>
+                            <span className="hero-stat-number">5</span>
+                            <span className="hero-stat-label">Service endpoints</span>
                         </div>
                         <div className="hero-stat-divider" />
                         <div className="hero-stat">
-                            <span className="hero-stat-number">6</span>
-                            <span className="hero-stat-label">Scan Plugins</span>
+                            <span className="hero-stat-number">1</span>
+                            <span className="hero-stat-label">Unified platform</span>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ═══ FEATURES SECTION ═══ */}
-            <section className="features-section">
-                <div className="features-container">
-                    <div className="section-header">
-                        <span className="section-tag">Capabilities</span>
-                        <h2 className="section-title">Everything you need to<br /><span className="text-gradient-hero">secure your infrastructure</span></h2>
-                    </div>
-                    <div className="features-grid">
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-cyan">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <section className="features-section" id="capabilities">
+                    <div className="section-orb section-orb-left" />
+                    <div className="features-container">
+                        <div className="section-header">
+                            <div className="section-label">
+                                <span>CAPABILITIES</span>
                             </div>
-                            <h3>Endpoint Security</h3>
-                            <p>Deep vulnerability scanning powered by OpenVAS. Detect CVEs, misconfigurations, and security weaknesses across your network.</p>
+                            <h2 className="section-title">
+                                Security visibility from
+                                <span className="text-gradient-hero"> one place.</span>
+                            </h2>
+                            <p className="section-description">
+                                A modular assessment workflow designed to turn multiple security
+                                checks into one understandable view of your attack surface.
+                            </p>
                         </div>
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-purple">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            </div>
-                            <h3>Application Scanning</h3>
-                            <p>OWASP ZAP-powered web application scanning. Identify XSS, SQL injection, CSRF, and other application-layer risks.</p>
-                        </div>
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-orange">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" strokeLinecap="round"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                            </div>
-                            <h3>DNS Health & IP Rep</h3>
-                            <p>Analyze DNS configuration health and IP reputation scores. Detect blacklisted IPs and DNS misconfigurations before they impact you.</p>
-                        </div>
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-green">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" strokeLinecap="round"/></svg>
-                            </div>
-                            <h3>Subdomain Discovery</h3>
-                            <p>Automatically enumerate subdomains to expand your attack surface visibility. Find shadow IT and forgotten assets.</p>
-                        </div>
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-cyan">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                            </div>
-                            <h3>Plugin Architecture</h3>
-                            <p>Extend scanning capabilities with a modular plugin system. Add custom Docker-based scanners to meet your specific needs.</p>
-                        </div>
-                        <div className="feature-card">
-                            <div className="feature-icon feature-icon-purple">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            </div>
-                            <h3>Unified Reporting</h3>
-                            <p>Grafana-powered dashboards with real-time scan progress, risk scoring, and exportable reports for compliance needs.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
-            {/* ═══ CTA SECTION ═══ */}
-            <section className="cta-section">
-                <div className="cta-glow" />
-                <div className="cta-content">
-                    <h2>Ready to secure your infrastructure?</h2>
-                    <p>Get started with Sentinal360 in minutes. No complex setup required.</p>
-                    <div className="cta-actions">
-                        <a href="/register" className="btn-hero-primary">Create Free Account</a>
-                        <a href="/login" className="btn-hero-secondary">Sign In</a>
+                        <div className="features-grid">
+                            {features.map((feature) => (
+                                <article className="feature-card" key={feature.eyebrow}>
+                                    <div className={`feature-icon feature-icon-${feature.tone}`}>
+                                        {feature.icon}
+                                    </div>
+                                    <div className="feature-number">{feature.eyebrow}</div>
+                                    <h3>{feature.title}</h3>
+                                    <p>{feature.description}</p>
+                                    <span className="feature-arrow" aria-hidden="true">↗</span>
+                                </article>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ═══ FOOTER ═══ */}
+                <section className="workflow-section">
+                    <div className="workflow-container">
+                        <div className="workflow-copy">
+                            <div className="section-label">
+                                <span>HOW IT WORKS</span>
+                            </div>
+                            <h2 className="section-title">
+                                From target to
+                                <span className="text-gradient-hero"> actionable findings.</span>
+                            </h2>
+                            <p className="section-description">
+                                ProbeXpert orchestrates multiple scanning capabilities through a
+                                single workflow, giving you a clear path from target discovery to
+                                results.
+                            </p>
+                        </div>
+
+                        <div className="workflow-steps">
+                            <div className="workflow-step">
+                                <span className="workflow-step-number">01</span>
+                                <div>
+                                    <h3>Define the target</h3>
+                                    <p>Add the asset or domain you want to assess.</p>
+                                </div>
+                            </div>
+                            <div className="workflow-connector" />
+                            <div className="workflow-step">
+                                <span className="workflow-step-number">02</span>
+                                <div>
+                                    <h3>Run the scanners</h3>
+                                    <p>Use the available modules for discovery and assessment.</p>
+                                </div>
+                            </div>
+                            <div className="workflow-connector" />
+                            <div className="workflow-step">
+                                <span className="workflow-step-number">03</span>
+                                <div>
+                                    <h3>Review the findings</h3>
+                                    <p>Inspect centralized results and prioritize investigation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="cta-section">
+                    <div className="cta-glow" />
+                    <div className="cta-grid" />
+                    <div className="cta-content">
+                        <div className="cta-badge">READY TO EXPLORE?</div>
+                        <h2>Make your attack surface visible.</h2>
+                        <p>
+                            Start exploring ProbeXpert and bring your security assessment workflow
+                            into one focused interface.
+                        </p>
+                        <div className="cta-actions">
+                            <a href="/register" className="btn-hero-primary">
+                                Create an Account
+                                <ArrowIcon />
+                            </a>
+                            <a href="/login" className="btn-hero-secondary">
+                                Sign In
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
             <footer className="home-footer">
-                <div className="footer-content">
-                    <p>&copy; {new Date().getFullYear()} Sentinal360. All rights reserved.</p>
+                <div className="footer-inner">
+                    <div className="footer-brand">
+                        <span className="footer-brand-mark">PX</span>
+                        <div>
+                            <strong>ProbeXpert</strong>
+                            <span>Security assessment platform</span>
+                        </div>
+                    </div>
+                    <p>&copy; {new Date().getFullYear()} ProbeXpert. Built for security assessment and research.</p>
                 </div>
             </footer>
         </div>
     );
-}
+};
 
 export default HomePage;

@@ -1,51 +1,161 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+:root {
+    --color-primary: #06b6d4;
+    --color-primary-light: #22d3ee;
+    --color-primary-dark: #0891b2;
+    --color-primary-hover: #67e8f9;
+    --color-primary-glow: rgba(6, 182, 212, 0.15);
+    --color-primary-border: rgba(6, 182, 212, 0.3);
+
+    --color-secondary: #8b5cf6;
+    --color-secondary-light: #a78bfa;
+    --color-secondary-dark: #7c3aed;
+    --color-secondary-glow: rgba(139, 92, 246, 0.15);
+
+    --color-tertiary: #f97316;
+    --color-tertiary-light: #fb923c;
+    --color-tertiary-dark: #ea580c;
+
+    --color-critical: #ef4444;
+    --color-high: #f97316;
+    --color-medium: #eab308;
+    --color-low: #22c55e;
+    --color-info: #3b82f6;
+    --color-success: #22c55e;
+    --color-error: #ef4444;
+    --color-warning: #eab308;
+
+    --color-white: #ffffff;
+    --color-black: #0a0e1a;
+    --color-text: #e2e8f0;
+    --color-text-secondary: #94a3b8;
+    --color-text-muted: #64748b;
+
+    --surface-base: #080c17;
+    --surface-raised: #0f172a;
+    --surface-overlay: #172033;
+    --surface-card: rgba(15, 23, 42, 0.78);
+    --surface-card-hover: rgba(30, 41, 59, 0.92);
+    --surface-input: #0c1424;
+
+    --border-default: rgba(71, 85, 105, 0.38);
+    --border-hover: rgba(100, 116, 139, 0.58);
+    --border-active: var(--color-primary);
+    --border-glow: var(--color-primary-border);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.22);
+    --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.34);
+    --shadow-glow: 0 0 24px rgba(6, 182, 212, 0.08);
+    --shadow-glow-lg: 0 0 50px rgba(6, 182, 212, 0.1);
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms ease;
+}
+
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    background: var(--surface-base);
 }
 
 body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #0a0e1a;
-  color: #e2e8f0;
-  line-height: 1.6;
-  overflow-x: hidden;
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--color-text);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.025), transparent 28%),
+        var(--surface-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
 }
 
-code {
-  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+code,
+pre {
+    font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
+
+#root {
+    min-height: 100vh;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f1629;
+    background: #0b1220;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2d3748;
-  border-radius: 4px;
+    background: #26354b;
+    border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a5568;
+    background: #3a4d67;
 }
 
 ::selection {
-  background-color: rgba(6, 182, 212, 0.3);
-  color: #fff;
+    color: #fff;
+    background: rgba(6, 182, 212, 0.3);
+}
+
+:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.75);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
 }
