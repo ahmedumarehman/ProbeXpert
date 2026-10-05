@@ -4,6 +4,8 @@ services:
     image: mongo:7
     ports:
       - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
 
   subdomains:
     image: pr0b3xp3rt/subdomains:latest
@@ -24,3 +26,6 @@ services:
     image: pr0b3xp3rt/zap-scanner:latest
     ports:
       - "8005:8005"
+
+volumes:
+  mongo_data:
