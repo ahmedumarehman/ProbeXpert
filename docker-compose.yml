@@ -2,6 +2,7 @@ services:
 
   mongo:
     image: mongo:7
+    restart: unless-stopped
     ports:
       - "27017:27017"
     volumes:
@@ -9,21 +10,25 @@ services:
 
   subdomains:
     image: pr0b3xp3rt/subdomains:latest
+    restart: unless-stopped
     ports:
       - "8002:8002"
 
   openvas:
     image: pr0b3xp3rt/hamara_openvas
+    restart: unless-stopped
     ports:
       - "8003:8003"
 
   ipdns:
     image: pr0b3xp3rt/ip_dns:latest
+    restart: unless-stopped
     ports:
       - "8004:8004"
 
   application:
     image: pr0b3xp3rt/zap-scanner:latest
+    restart: unless-stopped
     ports:
       - "8005:8005"
 
