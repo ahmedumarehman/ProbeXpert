@@ -10,6 +10,13 @@ pipeline {
             }
         }
 
+        stage('Validate Docker Compose') {
+            steps {
+                echo 'Validating Docker Compose configuration...'
+                sh 'docker compose config'
+            }
+        }
+
         stage('CI Success') {
             steps {
                 echo 'ProbeXpert CI validation passed.'
