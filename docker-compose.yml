@@ -25,10 +25,14 @@ services:
     restart: unless-stopped
     ports:
       - "8004:8004"
-
   application:
-    image: pr0b3xp3rt/zap-scanner:latest
+    build:
+      context: ./Plugins/Application
+      dockerfile: Dockerfile
+    image: probexpert/zap-scanner:local
     restart: unless-stopped
+    environment:
+      ZAP_API_KEY: ${ZAP_API_KEY:?Set ZAP_API_KEY in your environment}
     ports:
       - "8005:8005"
 

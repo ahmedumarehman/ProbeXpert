@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 
 RUN apt-get update && \
-    apt-get install -y wget openjdk-17-jre-headless apt-utils && \
+    apt-get install -y wget openjdk-21-jre-headless apt-utils && \
     rm -rf /var/lib/apt/lists/*
 
 RUN wget https://github.com/zaproxy/zaproxy/releases/download/v2.16.0/ZAP_2.16.0_Linux.tar.gz && \

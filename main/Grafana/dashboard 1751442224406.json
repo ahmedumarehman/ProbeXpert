@@ -3383,19 +3383,19 @@
     "list": [
       {
         "current": {
-          "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw"
+          "text": "REPLACE_WITH_TOKEN",
+          "value": "REPLACE_WITH_TOKEN"
         },
         "hide": 2,
         "name": "bearerToken",
         "options": [
           {
             "selected": true,
-            "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
-            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw"
+            "text": "REPLACE_WITH_TOKEN",
+            "value": "REPLACE_WITH_TOKEN"
           }
         ],
-        "query": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3OWYyNGRmYWJmMTU5MjQyZWMzZTMxNCIsImlhdCI6MTc0MjQ4ODYyOSwiZXhwIjoxNzQyNTc1MDI5fQ.32D44oB6UKJglksAtX_7kbnVV9EhY-sTxP-nbAlTfPw",
+        "query": "REPLACE_WITH_TOKEN",
         "type": "textbox"
       },
       {
