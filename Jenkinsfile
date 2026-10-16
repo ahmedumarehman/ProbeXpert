@@ -6,8 +6,7 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
-
-
+    stages {
         stage('Validate Repository') {
             steps {
                 echo 'Validating ProbeXpert repository...'
