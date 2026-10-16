@@ -2,10 +2,6 @@
 pipeline {
     agent any
 
-    options {
-        skipDefaultCheckout(true)
-    }
-
     stages {
         stage('Validate Repository') {
             steps {
@@ -18,7 +14,7 @@ pipeline {
         stage('Gitleaks Security Scan') {
             steps {
                 echo 'Scanning repository for exposed secrets...'
-                sh 'docker run --rm -v "$WORKSPACE:/repo" -w /repo zricethezav/gitleaks:latest dir --redact .'
+                sh 'docker run --rm -v "jenkins_home:/repo:ro" -w "/repo/workspace/ProbeXpert-CI" zricethezav/gitleaks:latest dir --redact .'
             }
         }
 
