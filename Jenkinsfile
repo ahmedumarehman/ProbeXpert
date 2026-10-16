@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+    ZAP_API_KEY = credentials('ZAP_API_KEY')
+}
+
     stages {
         stage('Validate Repository') {
             steps {
