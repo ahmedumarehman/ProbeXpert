@@ -10,58 +10,18 @@ raw : json
 }
 <br />
 
-# For OpenVas Scan
-docker run -t -p 8003:8003 --privileged --workdir /usr --name kali-openvas openvas /bin/bash -c "./start_openvas.sh"
-<br />
-### http://192.168.18.102:8003/api/initiate-scan
-<br />
-{
-  "target": "nu.edu.pk",
-  "ports": "Shallow",
-  "target_name": "1",
-  "task_name": "1"
-}
-<br />
-{
-  "target": "nu.edu.pk",
-  "ports": "Deep",
-  "target_name": "1",
-  "task_name": "1"
-}
-<br />
-{
-    "targets": ["nu.edu.pk", "isb.nu.edu.pk", "flexstudent.nu.edu.pk", "slate.nu.edu.pk"],
-    "ports": "Deep",
-    "task_name": "MultiHostScan",
-    "target_name": "MultiHostTarget"
-}
-<br />
-{
-  "target": "nu.edu.pk",
-  "ports": "1-1024",
-  "target_name": "1",
-  "task_name": "1"
-}
-<br />
+# OpenVAS (deferred)
 
-### http://192.168.18.102:8003/api/list-scans
+The OpenVAS plugin source and Docker image/container are retained for later recovery.
+OpenVAS is currently disabled in the active application workflow and is not started
+by docker-compose.yml or start-all.ps1.
 
-<br />
+The Handler uses OPENVAS_ENABLED=false by default. Do not enable it until the
+original Greenbone service and database have been repaired and verified.
 
-### http://192.168.18.102:8003/api/export-csv-report
-
-<br />
-{
-  "report_id": "cf19d446-fde8-479b-a1e5-22fe796e13a1"
-}
-
-### http://192.168.18.102:8003/api/get-progress
-
-<br />
-{
-  "Task_id": "e0f788c3-90b0-4682-b664-a6d203f09aa3"
-}
-
+Plugin implementation remains under:
+- Plugins/OpenVas/
+- Plugins/OpenVas_FP/
 
 # For IP Reputitaion & Dns Health Check
 
