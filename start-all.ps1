@@ -35,7 +35,7 @@ if (-not (Test-Path $pythonExe)) {
 Start-Process powershell -ArgumentList @(
     "-NoExit",
     "-Command",
-    "\`$env:OPENVAS_ENABLED='false'; \`$env:NVD_FILE='$nvdFile'; Set-Location '$handlerDir'; & '$pythonExe' run.py"
+    "`$env:OPENVAS_ENABLED='false'; `$env:NVD_FILE='$nvdFile'; Set-Location '$handlerDir'; & '$pythonExe' run.py"
 )
 
 Start-Process powershell -ArgumentList @(
