@@ -14,6 +14,12 @@ load_dotenv()
 BASE_IP = os.getenv("BASE_IP")
 REMOTE_IP = os.getenv("REMOTE_IP")
 
+# OpenVAS is retained in the repository but disabled in the active workflow by default.
+# Set OPENVAS_ENABLED=true only after the OpenVAS service and database are restored.
+OPENVAS_ENABLED = os.getenv("OPENVAS_ENABLED", "false").strip().lower() in {
+    "1", "true", "yes", "on"
+}
+
 # API Endpoints
 # SubDomains
 SUBDOMAIN_API = f"http://{BASE_IP}:8002/api/discover-subdomains"
@@ -196,20 +202,23 @@ def get_scan_results(scan_id: str, target: str, report_ids: dict[str, str]) -> d
                       "DiscoveryScan", "HostScan", "SystemScan"]
     endpoint_results = {}
 
-    for scan_type in expected_types:
-        # Get the report id for this scan type from report_ids dictionary
-        report_id = report_ids.get(scan_type)
-        if report_id:
-            export_csv_response = requests.post(
-                EXPORT_CSV_REPORT_API, json={"report_id": report_id}
-            )
-            if export_csv_response.status_code == 200:
-                scan_file = export_csv_response.json()
-                endpoint_results[scan_type] = scan_file
+    if OPENVAS_ENABLED:
+        for scan_type in expected_types:
+            # Get the report id for this scan type from report_ids dictionary
+            report_id = report_ids.get(scan_type)
+            if report_id:
+                export_csv_response = requests.post(
+                    EXPORT_CSV_REPORT_API, json={"report_id": report_id}
+                )
+                if export_csv_response.status_code == 200:
+                    scan_file = export_csv_response.json()
+                    endpoint_results[scan_type] = scan_file
+                else:
+                    endpoint_results[scan_type] = None
             else:
                 endpoint_results[scan_type] = None
-        else:
-            endpoint_results[scan_type] = None
+    else:
+        endpoint_results = {scan_type: None for scan_type in expected_types}
 
     results["endpoint"] = endpoint_results
 
@@ -252,7 +261,12 @@ def get_scan_results(scan_id: str, target: str, report_ids: dict[str, str]) -> d
         "status": "unavailable",
         "reason": "Network enrichment was not executed."
     }
-    if os.path.exists(nvd_file):
+    if not OPENVAS_ENABLED:
+        combined_result = {
+            "status": "unavailable",
+            "reason": "OpenVAS network scanning is disabled (OPENVAS_ENABLED=false)."
+        }
+    elif os.path.exists(nvd_file):
         try:
             enrich_results = []
             for scan_type in expected_types:
@@ -325,34 +339,37 @@ def initiate_scan(scan_id: str, task_name: str, target: str, target_name: str, p
         "SystemScan": None
     }
 
-    # Initiate BASE scan
-    openvas_available = True
-    try:
-        scan_response = requests.post(SCAN_API, json=Base_scan_payload, timeout=30)
-        if scan_response.status_code != 200:
-            print(f"[WARN] Base scan failed: {scan_response.json()} – continuing without OpenVAS")
+    # Initiate OpenVAS network scans only when explicitly enabled.
+    if OPENVAS_ENABLED:
+        openvas_available = True
+        try:
+            scan_response = requests.post(SCAN_API, json=Base_scan_payload, timeout=30)
+            if scan_response.status_code != 200:
+                print(f"[WARN] Base scan failed: {scan_response.json()} – continuing without OpenVAS")
+                openvas_available = False
+            else:
+                scan_result["BaseScan"] = scan_response.json()
+        except Exception as e:
+            print(f"[WARN] OpenVAS unreachable for Base scan: {e} – continuing without OpenVAS")
             openvas_available = False
-        else:
-            scan_result["BaseScan"] = scan_response.json()
-    except Exception as e:
-        print(f"[WARN] OpenVAS unreachable for Base scan: {e} – continuing without OpenVAS")
-        openvas_available = False
 
-    if openvas_available:
-        for name, payload, key in [
-            ("FnF",       FnF_scan_payload,       "FnFScan"),
-            ("Discovery", Discovery_scan_payload,  "DiscoveryScan"),
-            ("Host",      Host_scan_payload,       "HostScan"),
-            ("System",    System_scan_payload,     "SystemScan"),
-        ]:
-            try:
-                r = requests.post(SCAN_API, json=payload, timeout=30)
-                if r.status_code == 200:
-                    scan_result[key] = r.json()
-                else:
-                    print(f"[WARN] {name} scan failed: {r.json()}")
-            except Exception as e:
-                print(f"[WARN] {name} scan error: {e}")
+        if openvas_available:
+            for name, payload, key in [
+                ("FnF",       FnF_scan_payload,       "FnFScan"),
+                ("Discovery", Discovery_scan_payload, "DiscoveryScan"),
+                ("Host",      Host_scan_payload,      "HostScan"),
+                ("System",    System_scan_payload,    "SystemScan"),
+            ]:
+                try:
+                    r = requests.post(SCAN_API, json=payload, timeout=30)
+                    if r.status_code == 200:
+                        scan_result[key] = r.json()
+                    else:
+                        print(f"[WARN] {name} scan failed: {r.json()}")
+                except Exception as e:
+                    print(f"[WARN] {name} scan error: {e}")
+    else:
+        print("[INFO] OpenVAS is disabled (OPENVAS_ENABLED=false); skipping network vulnerability scans.")
 
     web_app_scan_results = None
     try:
@@ -383,6 +400,9 @@ def get_progress(base_task_name: str):
 
     # Initialize progress_result with None for each scan type
     progress_result = {label: None for label in expected_scans.values()}
+
+    if not OPENVAS_ENABLED:
+        return progress_result, {}
 
     # Fetch all scans from the API
     scans_response = requests.get(LIST_SCANS_API)
