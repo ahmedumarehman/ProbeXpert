@@ -31,7 +31,7 @@ This repository has been partially stabilized for local development on Windows.
 ### Still not fully completed
 
 - Grafana is not fully integrated into the startup flow
-- OpenVAS remains heavy and may not be practical on all machines
+- OpenVAS is deferred from the active local workflow while its original Greenbone database is recovered
 - some services may still fail to auto-start depending on local Python/Node environment
 - production deployment, security hardening, and full QA are not done yet
 - README files inside subfolders were not comprehensively rewritten
@@ -62,7 +62,7 @@ OpenVAS (:8003) remains an optional plugin but is disabled from the active workf
 - **Backend**: auth, targets, scan persistence, APIs, result aggregation
 - **Handler**: orchestrates plugins and reports scan progress/results
 - **SubDomains plugin**: subdomain discovery
-- **OpenVAS plugin**: network and vulnerability scanning
+- **OpenVAS plugin**: optional network and vulnerability scanning; deferred and disabled by default
 - **IP&DNS plugin**: DNS health and IP reputation checks
 - **Application plugin**: application scanning using ZAP
 - **Grafana**: optional dashboards, not required for current result viewing
