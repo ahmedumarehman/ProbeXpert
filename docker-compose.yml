@@ -14,11 +14,8 @@ services:
     ports:
       - "8002:8002"
 
-  openvas:
-    image: pr0b3xp3rt/hamara_openvas
-    restart: unless-stopped
-    ports:
-      - "8003:8003"
+  # OpenVAS is intentionally deferred from active Compose startup.
+  # Its existing container, image, and data are retained outside this service list.
 
   ipdns:
     image: pr0b3xp3rt/ip_dns:latest

@@ -17,22 +17,13 @@ function Stop-ListenerProcess {
     }
 }
 
-Write-Host "Stopping app services by port..."
+Write-Host "Stopping local application processes..."
 Stop-ListenerProcess -Port 3000
 Stop-ListenerProcess -Port 8000
 Stop-ListenerProcess -Port 8001
 
-Write-Host "Stopping plugin/database containers..."
-$containers = @(
-    "probxpert-subdomains",
-    "probxpert-ipdns",
-    "probxpert-application",
-    "probxpert-openvas",
-    "probxpert-mongo"
-)
+Write-Host "Stopping active Docker Compose services (OpenVAS is intentionally excluded)..."
+& docker compose stop mongo subdomains ipdns application
 
-foreach ($name in $containers) {
-    docker stop $name | Out-Null
-}
-
-Write-Host "All known services stopped."
+Write-Host "Active ProbeXpert services stopped."
+Write-Host "The OpenVAS container, image, and data were not stopped, removed, or modified."

@@ -30,9 +30,9 @@ Express API (main/backend)
    +--> Python Handler (scan orchestration)
             |
             +--> SubDomains plugin
-            +--> OpenVAS plugin
             +--> IP&DNS plugin
             +--> Application/ZAP plugin
+            +--> OpenVAS plugin (optional; deferred and disabled by default)
 ```
 
 ---

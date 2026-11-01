@@ -31,7 +31,7 @@ This repository has been partially stabilized for local development on Windows.
 ### Still not fully completed
 
 - Grafana is not fully integrated into the startup flow
-- OpenVAS remains heavy and may not be practical on all machines
+- OpenVAS is deferred from the active local workflow while its original Greenbone database is recovered
 - some services may still fail to auto-start depending on local Python/Node environment
 - production deployment, security hardening, and full QA are not done yet
 - README files inside subfolders were not comprehensively rewritten
@@ -48,10 +48,12 @@ Backend API (Node/Express, :8000)
         |
         v
 Handler (Python/FastAPI, :8001)
-   |        |         |         |
-   v        v         v         v
-SubDomains OpenVAS   IP&DNS   Application/ZAP
- :8002      :8003     :8004      :8005
+   |          |          |
+   v          v          v
+SubDomains  IP&DNS   Application/ZAP
+ :8002       :8004      :8005
+
+OpenVAS (:8003) remains an optional plugin but is disabled from the active workflow.
 ```
 
 ### Responsibilities
@@ -60,7 +62,7 @@ SubDomains OpenVAS   IP&DNS   Application/ZAP
 - **Backend**: auth, targets, scan persistence, APIs, result aggregation
 - **Handler**: orchestrates plugins and reports scan progress/results
 - **SubDomains plugin**: subdomain discovery
-- **OpenVAS plugin**: network and vulnerability scanning
+- **OpenVAS plugin**: optional network and vulnerability scanning; deferred and disabled by default
 - **IP&DNS plugin**: DNS health and IP reputation checks
 - **Application plugin**: application scanning using ZAP
 - **Grafana**: optional dashboards, not required for current result viewing
@@ -96,7 +98,7 @@ ProbXpert/
 | Backend | 8000 |
 | Handler | 8001 |
 | SubDomains | 8002 |
-| OpenVAS | 8003 |
+| OpenVAS (deferred; not started by default) | 8003 |
 | IP & DNS | 8004 |
 | Application | 8005 |
 | Grafana | 3030 |
@@ -183,6 +185,7 @@ DEBUG_CHK=0
 REMOTE_API_KEY=your-key
 BASE_IP=127.0.0.1
 REMOTE_IP=127.0.0.1
+OPENVAS_ENABLED=false
 ```
 
 Meaning:
@@ -229,8 +232,10 @@ powershell -ExecutionPolicy Bypass -File .\start-all.ps1
 
 This script:
 
-- starts or creates Docker containers for SubDomains, IP&DNS, Application, OpenVAS, and MongoDB
+- starts the active Docker Compose services for MongoDB, SubDomains, IP&DNS, and Application/ZAP
+- starts Handler with OPENVAS_ENABLED=false
 - opens separate PowerShell windows for Handler, Backend, and Frontend
+- deliberately does not start or modify the existing OpenVAS container
 
 Expected URLs:
 
@@ -288,15 +293,14 @@ docker build -t probxpert-application .
 docker run -d -p 8005:8005 --name probxpert-application probxpert-application
 ```
 
-#### OpenVAS
+#### OpenVAS (deferred)
 
-```powershell
-cd Plugins/OpenVas
-docker build -t probxpert-openvas .
-docker run -dt --privileged -p 8003:8003 --name probxpert-openvas probxpert-openvas /bin/bash -c "./start_openvas.sh"
-```
+OpenVAS source code and the existing Docker image/container are retained, but OpenVAS is disabled in the active local workflow because its original Greenbone database still needs recovery.
 
-> OpenVAS is optional for local development and may be very slow.
+- The Compose file and startup scripts do not start OpenVAS.
+- Handler skips OpenVAS scan initiation, progress polling, report export, and network-risk enrichment while `OPENVAS_ENABLED=false`.
+- Do not remove the existing OpenVAS container or image if you intend to resume recovery later.
+- After the original Greenbone service has been repaired and verified, set `OPENVAS_ENABLED=true` and deliberately reintroduce the service into the Compose/startup workflow.
 
 ### 3. Start Handler
 
@@ -330,7 +334,7 @@ After startup, these should respond:
 - Handler: http://localhost:8001/docs
 - SubDomains: http://localhost:8002
 - IP&DNS: http://localhost:8004
-- Application: http://localhost:8005
+- Application/ZAP: http://localhost:8005
 
 ---
 
@@ -425,7 +429,8 @@ Check:
 
 - Docker Desktop is running
 - the containers are actually up
-- ports `8002` to `8005` are not blocked
+- ports `8002`, `8004`, and `8005` are not blocked
+- OpenVAS on `8003` is intentionally deferred and is not required for the active local workflow
 - WSL2 / Docker resources are sufficient
 
 ---
